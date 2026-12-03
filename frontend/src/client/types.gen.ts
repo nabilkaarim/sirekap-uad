@@ -45,74 +45,6 @@ export type HTTPValidationError = {
 };
 
 /**
- * ItemCreate
- */
-export type ItemCreate = {
-    /**
-     * Title
-     */
-    title: string;
-    /**
-     * Description
-     */
-    description?: string | null;
-};
-
-/**
- * ItemPublic
- */
-export type ItemPublic = {
-    /**
-     * Title
-     */
-    title: string;
-    /**
-     * Description
-     */
-    description?: string | null;
-    /**
-     * Id
-     */
-    id: string;
-    /**
-     * Owner Id
-     */
-    owner_id: string;
-    /**
-     * Created At
-     */
-    created_at?: string | null;
-};
-
-/**
- * ItemUpdate
- */
-export type ItemUpdate = {
-    /**
-     * Title
-     */
-    title?: string | null;
-    /**
-     * Description
-     */
-    description?: string | null;
-};
-
-/**
- * ItemsPublic
- */
-export type ItemsPublic = {
-    /**
-     * Data
-     */
-    data: Array<ItemPublic>;
-    /**
-     * Count
-     */
-    count: number;
-};
-
-/**
  * Message
  */
 export type Message = {
@@ -157,6 +89,110 @@ export type PrivateUserCreate = {
      */
     is_verified?: boolean;
 };
+
+/**
+ * SimilarityCheckCreate
+ */
+export type SimilarityCheckCreate = {
+    /**
+     * Check Date
+     */
+    check_date: string;
+    /**
+     * Requester Name
+     */
+    requester_name: string;
+    /**
+     * Study Program
+     */
+    study_program: string;
+    tool: SimilarityTool;
+    /**
+     * Similarity Percent
+     */
+    similarity_percent: number;
+};
+
+/**
+ * SimilarityCheckPublic
+ */
+export type SimilarityCheckPublic = {
+    /**
+     * Check Date
+     */
+    check_date: string;
+    /**
+     * Requester Name
+     */
+    requester_name: string;
+    /**
+     * Study Program
+     */
+    study_program: string;
+    tool: SimilarityTool;
+    /**
+     * Similarity Percent
+     */
+    similarity_percent: number;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Checker Id
+     */
+    checker_id: string;
+    /**
+     * Checker Name
+     */
+    checker_name?: string | null;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * SimilarityCheckUpdate
+ */
+export type SimilarityCheckUpdate = {
+    /**
+     * Check Date
+     */
+    check_date?: string | null;
+    /**
+     * Requester Name
+     */
+    requester_name?: string | null;
+    /**
+     * Study Program
+     */
+    study_program?: string | null;
+    tool?: SimilarityTool | null;
+    /**
+     * Similarity Percent
+     */
+    similarity_percent?: number | null;
+};
+
+/**
+ * SimilarityChecksPublic
+ */
+export type SimilarityChecksPublic = {
+    /**
+     * Data
+     */
+    data: Array<SimilarityCheckPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * SimilarityTool
+ */
+export type SimilarityTool = 'turnitin' | 'compilatio';
 
 /**
  * Token
@@ -240,24 +276,6 @@ export type UserPublic = {
      * Created At
      */
     created_at?: string | null;
-};
-
-/**
- * UserRegister
- */
-export type UserRegister = {
-    /**
-     * Email
-     */
-    email: string;
-    /**
-     * Password
-     */
-    password: string;
-    /**
-     * Full Name
-     */
-    full_name?: string | null;
 };
 
 /**
@@ -609,31 +627,6 @@ export type usersUpdatePasswordMeResponses = {
 
 export type usersUpdatePasswordMeResponse = usersUpdatePasswordMeResponses[keyof usersUpdatePasswordMeResponses];
 
-export type usersRegisterUserData = {
-    body: UserRegister;
-    path?: never;
-    query?: never;
-    url: '/api/v1/users/signup';
-};
-
-export type usersRegisterUserErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type usersRegisterUserError = usersRegisterUserErrors[keyof usersRegisterUserErrors];
-
-export type usersRegisterUserResponses = {
-    /**
-     * Successful Response
-     */
-    200: UserPublic;
-};
-
-export type usersRegisterUserResponse = usersRegisterUserResponses[keyof usersRegisterUserResponses];
-
 export type usersDeleteUserData = {
     body?: never;
     path: {
@@ -772,7 +765,7 @@ export type utilsHealthCheckResponses = {
 
 export type utilsHealthCheckResponse = utilsHealthCheckResponses[keyof utilsHealthCheckResponses];
 
-export type itemsReadItemsData = {
+export type similarityChecksReadSimilarityChecksData = {
     body?: never;
     path?: never;
     query?: {
@@ -784,54 +777,70 @@ export type itemsReadItemsData = {
          * Limit
          */
         limit?: number;
+        /**
+         * Study Program
+         */
+        study_program?: string | null;
+        /**
+         * Tool
+         */
+        tool?: SimilarityTool | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
     };
-    url: '/api/v1/items/';
+    url: '/api/v1/similarity-checks/';
 };
 
-export type itemsReadItemsErrors = {
+export type similarityChecksReadSimilarityChecksErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsReadItemsError = itemsReadItemsErrors[keyof itemsReadItemsErrors];
+export type similarityChecksReadSimilarityChecksError = similarityChecksReadSimilarityChecksErrors[keyof similarityChecksReadSimilarityChecksErrors];
 
-export type itemsReadItemsResponses = {
+export type similarityChecksReadSimilarityChecksResponses = {
     /**
      * Successful Response
      */
-    200: ItemsPublic;
+    200: SimilarityChecksPublic;
 };
 
-export type itemsReadItemsResponse = itemsReadItemsResponses[keyof itemsReadItemsResponses];
+export type similarityChecksReadSimilarityChecksResponse = similarityChecksReadSimilarityChecksResponses[keyof similarityChecksReadSimilarityChecksResponses];
 
-export type itemsCreateItemData = {
-    body: ItemCreate;
+export type similarityChecksCreateSimilarityCheckData = {
+    body: SimilarityCheckCreate;
     path?: never;
     query?: never;
-    url: '/api/v1/items/';
+    url: '/api/v1/similarity-checks/';
 };
 
-export type itemsCreateItemErrors = {
+export type similarityChecksCreateSimilarityCheckErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsCreateItemError = itemsCreateItemErrors[keyof itemsCreateItemErrors];
+export type similarityChecksCreateSimilarityCheckError = similarityChecksCreateSimilarityCheckErrors[keyof similarityChecksCreateSimilarityCheckErrors];
 
-export type itemsCreateItemResponses = {
+export type similarityChecksCreateSimilarityCheckResponses = {
     /**
      * Successful Response
      */
-    200: ItemPublic;
+    200: SimilarityCheckPublic;
 };
 
-export type itemsCreateItemResponse = itemsCreateItemResponses[keyof itemsCreateItemResponses];
+export type similarityChecksCreateSimilarityCheckResponse = similarityChecksCreateSimilarityCheckResponses[keyof similarityChecksCreateSimilarityCheckResponses];
 
-export type itemsDeleteItemData = {
+export type similarityChecksDeleteSimilarityCheckData = {
     body?: never;
     path: {
         /**
@@ -840,28 +849,28 @@ export type itemsDeleteItemData = {
         id: string;
     };
     query?: never;
-    url: '/api/v1/items/{id}';
+    url: '/api/v1/similarity-checks/{id}';
 };
 
-export type itemsDeleteItemErrors = {
+export type similarityChecksDeleteSimilarityCheckErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsDeleteItemError = itemsDeleteItemErrors[keyof itemsDeleteItemErrors];
+export type similarityChecksDeleteSimilarityCheckError = similarityChecksDeleteSimilarityCheckErrors[keyof similarityChecksDeleteSimilarityCheckErrors];
 
-export type itemsDeleteItemResponses = {
+export type similarityChecksDeleteSimilarityCheckResponses = {
     /**
      * Successful Response
      */
     200: Message;
 };
 
-export type itemsDeleteItemResponse = itemsDeleteItemResponses[keyof itemsDeleteItemResponses];
+export type similarityChecksDeleteSimilarityCheckResponse = similarityChecksDeleteSimilarityCheckResponses[keyof similarityChecksDeleteSimilarityCheckResponses];
 
-export type itemsReadItemData = {
+export type similarityChecksReadSimilarityCheckData = {
     body?: never;
     path: {
         /**
@@ -870,29 +879,29 @@ export type itemsReadItemData = {
         id: string;
     };
     query?: never;
-    url: '/api/v1/items/{id}';
+    url: '/api/v1/similarity-checks/{id}';
 };
 
-export type itemsReadItemErrors = {
+export type similarityChecksReadSimilarityCheckErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsReadItemError = itemsReadItemErrors[keyof itemsReadItemErrors];
+export type similarityChecksReadSimilarityCheckError = similarityChecksReadSimilarityCheckErrors[keyof similarityChecksReadSimilarityCheckErrors];
 
-export type itemsReadItemResponses = {
+export type similarityChecksReadSimilarityCheckResponses = {
     /**
      * Successful Response
      */
-    200: ItemPublic;
+    200: SimilarityCheckPublic;
 };
 
-export type itemsReadItemResponse = itemsReadItemResponses[keyof itemsReadItemResponses];
+export type similarityChecksReadSimilarityCheckResponse = similarityChecksReadSimilarityCheckResponses[keyof similarityChecksReadSimilarityCheckResponses];
 
-export type itemsUpdateItemData = {
-    body: ItemUpdate;
+export type similarityChecksUpdateSimilarityCheckData = {
+    body: SimilarityCheckUpdate;
     path: {
         /**
          * Id
@@ -900,26 +909,26 @@ export type itemsUpdateItemData = {
         id: string;
     };
     query?: never;
-    url: '/api/v1/items/{id}';
+    url: '/api/v1/similarity-checks/{id}';
 };
 
-export type itemsUpdateItemErrors = {
+export type similarityChecksUpdateSimilarityCheckErrors = {
     /**
      * Validation Error
      */
     422: HTTPValidationError;
 };
 
-export type itemsUpdateItemError = itemsUpdateItemErrors[keyof itemsUpdateItemErrors];
+export type similarityChecksUpdateSimilarityCheckError = similarityChecksUpdateSimilarityCheckErrors[keyof similarityChecksUpdateSimilarityCheckErrors];
 
-export type itemsUpdateItemResponses = {
+export type similarityChecksUpdateSimilarityCheckResponses = {
     /**
      * Successful Response
      */
-    200: ItemPublic;
+    200: SimilarityCheckPublic;
 };
 
-export type itemsUpdateItemResponse = itemsUpdateItemResponses[keyof itemsUpdateItemResponses];
+export type similarityChecksUpdateSimilarityCheckResponse = similarityChecksUpdateSimilarityCheckResponses[keyof similarityChecksUpdateSimilarityCheckResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

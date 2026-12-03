@@ -4,10 +4,14 @@ import {
   Link as RouterLink,
   redirect,
 } from "@tanstack/react-router"
+import { AxiosError } from "axios"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import type { Body_login_login_access_token as AccessToken } from "@/client"
+import {
+  type Body_login_login_access_token as AccessToken,
+  UsersService,
+} from "@/client"
 import { AuthLayout } from "@/components/Common/AuthLayout"
 import {
   Form,
@@ -35,16 +39,28 @@ type FormData = z.infer<typeof formSchema>
 export const Route = createFileRoute("/login")({
   component: Login,
   beforeLoad: async () => {
-    if (isLoggedIn()) {
-      throw redirect({
-        to: "/",
-      })
+    if (!isLoggedIn()) return
+
+    try {
+      await UsersService.readUserMe()
+    } catch (error) {
+      if (
+        error instanceof AxiosError &&
+        [401, 403].includes(error.response?.status ?? 0)
+      ) {
+        localStorage.removeItem("access_token")
+      }
+      return
     }
+
+    throw redirect({
+      to: "/",
+    })
   },
   head: () => ({
     meta: [
       {
-        title: "Log In - FastAPI Template",
+        title: "Log In - Sistem Rekap Perpustakaan UAD",
       },
     ],
   }),
@@ -127,13 +143,6 @@ function Login() {
             <LoadingButton type="submit" loading={loginMutation.isPending}>
               Log In
             </LoadingButton>
-          </div>
-
-          <div className="text-center text-sm">
-            Don't have an account yet?{" "}
-            <RouterLink to="/signup" className="underline underline-offset-4">
-              Sign up
-            </RouterLink>
           </div>
         </form>
       </Form>

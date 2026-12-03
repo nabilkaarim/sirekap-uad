@@ -1,21 +1,23 @@
 import { EllipsisVertical } from "lucide-react"
 import { useState } from "react"
 
-import type { ItemPublic } from "@/client"
+import type { SimilarityCheckPublic } from "@/client"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import DeleteItem from "../Items/DeleteItem"
-import EditItem from "../Items/EditItem"
+import DeleteSimilarityCheck from "./DeleteSimilarityCheck"
+import EditSimilarityCheck from "./EditSimilarityCheck"
 
-interface ItemActionsMenuProps {
-  item: ItemPublic
+interface SimilarityCheckActionsMenuProps {
+  check: SimilarityCheckPublic
 }
 
-export const ItemActionsMenu = ({ item }: ItemActionsMenuProps) => {
+export const SimilarityCheckActionsMenu = ({
+  check,
+}: SimilarityCheckActionsMenuProps) => {
   const [open, setOpen] = useState(false)
 
   return (
@@ -26,8 +28,8 @@ export const ItemActionsMenu = ({ item }: ItemActionsMenuProps) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <EditItem item={item} onSuccess={() => setOpen(false)} />
-        <DeleteItem id={item.id} onSuccess={() => setOpen(false)} />
+        <EditSimilarityCheck check={check} onSuccess={() => setOpen(false)} />
+        <DeleteSimilarityCheck id={check.id} onSuccess={() => setOpen(false)} />
       </DropdownMenuContent>
     </DropdownMenu>
   )

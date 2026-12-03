@@ -162,6 +162,24 @@ def test_login_with_bcrypt_password_upgrades_to_argon2(
     assert updated_hash is None
 
 
+def test_token_for_deleted_user_returns_unauthorized(
+    client: TestClient, db: Session
+) -> None:
+    email = random_email()
+    password = random_lower_string()
+    user_in = UserCreate(email=email, password=password)
+    user = create_user(session=db, user_create=user_in)
+    headers = user_authentication_headers(client=client, email=email, password=password)
+
+    db.delete(user)
+    db.commit()
+
+    r = client.get(f"{settings.API_V1_STR}/users/me", headers=headers)
+    assert r.status_code == 401
+    assert r.json() == {"detail": "User not found"}
+    assert r.headers["WWW-Authenticate"] == "Bearer"
+
+
 def test_login_with_argon2_password_keeps_hash(client: TestClient, db: Session) -> None:
     """Test that logging in with an argon2 password hash does not update it."""
     email = random_email()

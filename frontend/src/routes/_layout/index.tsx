@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { FileSearch } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import useAuth from "@/hooks/useAuth"
 
 export const Route = createFileRoute("/_layout/")({
@@ -7,7 +9,7 @@ export const Route = createFileRoute("/_layout/")({
   head: () => ({
     meta: [
       {
-        title: "Dashboard - FastAPI Template",
+        title: "Dashboard - Sistem Rekap Perpustakaan UAD",
       },
     ],
   }),
@@ -23,8 +25,16 @@ function Dashboard() {
           Hi, {currentUser?.full_name || currentUser?.email} 👋
         </h1>
         <p className="text-muted-foreground">
-          Welcome back, nice to see you again!!!
+          Selamat datang di Sistem Rekap Perpustakaan UAD.
         </p>
+      </div>
+      <div className="mt-6">
+        <Button asChild>
+          <Link to="/similarity-checks">
+            <FileSearch className="mr-2 size-4" />
+            Buka Cek Similarity
+          </Link>
+        </Button>
       </div>
     </div>
   )

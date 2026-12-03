@@ -1,8 +1,9 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
+from enum import StrEnum
 
 from pydantic import EmailStr
-from sqlmodel import Field, Relationship, SQLModel
+from sqlmodel import Field, SQLModel
 
 
 def get_datetime_utc() -> datetime:
@@ -20,12 +21,6 @@ class UserBase(SQLModel):
 # Properties to receive via API on creation
 class UserCreate(UserBase):
     password: str = Field(min_length=8, max_length=128)
-
-
-class UserRegister(SQLModel):
-    email: EmailStr = Field(max_length=255)
-    password: str = Field(min_length=8, max_length=128)
-    full_name: str | None = Field(default=None, max_length=255)
 
 
 # Properties to receive via API on update, all are optional
@@ -52,7 +47,6 @@ class User(UserBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     hashed_password: str
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
-    items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
 
 
 # Properties to return via API, id is always required
@@ -66,42 +60,51 @@ class UsersPublic(SQLModel):
     count: int
 
 
+class SimilarityTool(StrEnum):
+    turnitin = "turnitin"
+    compilatio = "compilatio"
+
+
 # Shared properties
-class ItemBase(SQLModel):
-    title: str = Field(min_length=1, max_length=255)
-    description: str | None = Field(default=None, max_length=255)
+class SimilarityCheckBase(SQLModel):
+    check_date: date
+    requester_name: str = Field(min_length=1, max_length=255)
+    study_program: str = Field(min_length=1, max_length=255)
+    tool: SimilarityTool
+    similarity_percent: float = Field(ge=0, le=100)
 
 
-# Properties to receive on item creation
-class ItemCreate(ItemBase):
+# Properties to receive on similarity check creation
+class SimilarityCheckCreate(SimilarityCheckBase):
     pass
 
 
-# Properties to receive on item update
-class ItemUpdate(SQLModel):
-    title: str | None = Field(default=None, min_length=1, max_length=255)
-    description: str | None = Field(default=None, max_length=255)
+# Properties to receive on similarity check update
+class SimilarityCheckUpdate(SQLModel):
+    check_date: date | None = None
+    requester_name: str | None = Field(default=None, min_length=1, max_length=255)
+    study_program: str | None = Field(default=None, min_length=1, max_length=255)
+    tool: SimilarityTool | None = None
+    similarity_percent: float | None = Field(default=None, ge=0, le=100)
 
 
 # Database model, database table inferred from class name
-class Item(ItemBase, table=True):
+class SimilarityCheck(SimilarityCheckBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    checker_id: uuid.UUID = Field(foreign_key="user.id", index=True)
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
-    owner_id: uuid.UUID = Field(
-        foreign_key="user.id", nullable=False, ondelete="CASCADE"
-    )
-    owner: User | None = Relationship(back_populates="items")
 
 
 # Properties to return via API, id is always required
-class ItemPublic(ItemBase):
+class SimilarityCheckPublic(SimilarityCheckBase):
     id: uuid.UUID
-    owner_id: uuid.UUID
+    checker_id: uuid.UUID
+    checker_name: str | None = None
     created_at: datetime | None = None
 
 
-class ItemsPublic(SQLModel):
-    data: list[ItemPublic]
+class SimilarityChecksPublic(SQLModel):
+    data: list[SimilarityCheckPublic]
     count: int
 
 

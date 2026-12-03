@@ -8,13 +8,16 @@ import {
   TableRow,
 } from "@/components/ui/table"
 
-const PendingItems = () => (
+const PendingSimilarityChecks = () => (
   <Table>
     <TableHeader>
       <TableRow>
-        <TableHead>ID</TableHead>
-        <TableHead>Title</TableHead>
-        <TableHead>Description</TableHead>
+        <TableHead>Tanggal</TableHead>
+        <TableHead>Nama Pemohon</TableHead>
+        <TableHead>Prodi</TableHead>
+        <TableHead>Tools</TableHead>
+        <TableHead>Hasil Cek</TableHead>
+        <TableHead>Pengecek</TableHead>
         <TableHead>
           <span className="sr-only">Actions</span>
         </TableHead>
@@ -24,13 +27,22 @@ const PendingItems = () => (
       {Array.from({ length: 5 }).map((_, index) => (
         <TableRow key={index}>
           <TableCell>
-            <Skeleton className="h-4 w-64 font-mono" />
+            <Skeleton className="h-4 w-24" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-40" />
           </TableCell>
           <TableCell>
             <Skeleton className="h-4 w-32" />
           </TableCell>
           <TableCell>
-            <Skeleton className="h-4 w-48" />
+            <Skeleton className="h-4 w-20" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-16" />
+          </TableCell>
+          <TableCell>
+            <Skeleton className="h-4 w-28" />
           </TableCell>
           <TableCell>
             <div className="flex justify-end">
@@ -43,4 +55,4 @@ const PendingItems = () => (
   </Table>
 )
 
-export default PendingItems
+export default PendingSimilarityChecks
