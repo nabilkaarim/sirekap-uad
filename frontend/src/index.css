@@ -122,3 +122,23 @@
     cursor: pointer;
   }
 }
+
+/* Repositori form: 12-column grid from 1040px so the desktop form fits
+   in two rows; below that the form stays in one or two columns. */
+@media (min-width: 1040px) {
+  .repository-form-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .repository-form-span-6 {
+    grid-column: span 6 / span 6;
+  }
+  .repository-form-span-5 {
+    grid-column: span 5 / span 5;
+  }
+  .repository-form-span-3 {
+    grid-column: span 3 / span 3;
+  }
+  .repository-form-span-2 {
+    grid-column: span 2 / span 2;
+  }
+}

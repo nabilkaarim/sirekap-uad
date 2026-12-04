@@ -23,3 +23,6 @@ export const randomRequesterName = () =>
 
 export const randomStudyProgram = () =>
   `Prodi ${Math.random().toString(36).substring(7)}`
+
+export const randomManuscriptTitle = () =>
+  `Naskah ${Math.random().toString(36).substring(7)}`

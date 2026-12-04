@@ -1,10 +1,16 @@
 import { useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { RotateCcw, Search } from "lucide-react"
-import { useState } from "react"
+import { type FormEvent, useState } from "react"
 
-import { SimilarityChecksService, type SimilarityTool } from "@/client"
+import {
+  SimilarityChecksService,
+  type SimilaritySearchField,
+  type SimilarityTool,
+} from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
+import { DateFilterDialog } from "@/components/Common/DateFilterDialog"
+import { StudyProgramFilter } from "@/components/Common/StudyProgramFilter"
 import AddSimilarityCheck from "@/components/SimilarityChecks/AddSimilarityCheck"
 import { columns } from "@/components/SimilarityChecks/columns"
 import PendingSimilarityChecks from "@/components/SimilarityChecks/PendingSimilarityChecks"
@@ -17,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 
 export const Route = createFileRoute("/_layout/similarity-checks")({
   component: SimilarityChecks,
@@ -30,6 +37,8 @@ export const Route = createFileRoute("/_layout/similarity-checks")({
 })
 
 interface Filters {
+  search: string
+  search_field: SimilaritySearchField
   study_program: string
   tool: string
   date_from: string
@@ -37,6 +46,8 @@ interface Filters {
 }
 
 const emptyFilters: Filters = {
+  search: "",
+  search_field: "requester",
   study_program: "",
   tool: "all",
   date_from: "",
@@ -52,6 +63,8 @@ function SimilarityChecksTable({ filters }: { filters: Filters }) {
           query: {
             skip: 0,
             limit: 100,
+            search: filters.search || undefined,
+            search_field: filters.search_field,
             study_program: filters.study_program || undefined,
             tool:
               filters.tool === "all"
@@ -94,9 +107,24 @@ function SimilarityChecksTable({ filters }: { filters: Filters }) {
 
 function SimilarityChecks() {
   const [filters, setFilters] = useState<Filters>(emptyFilters)
+  const [draftFilters, setDraftFilters] = useState<Filters>(emptyFilters)
+  const { studyPrograms } = useStudyProgramSuggestions()
 
-  const updateFilter = (key: keyof Filters, value: string) => {
-    setFilters((current) => ({ ...current, [key]: value }))
+  const updateDraft = <K extends keyof Filters>(
+    key: K,
+    value: Filters[K],
+  ) => {
+    setDraftFilters((current) => ({ ...current, [key]: value }))
+  }
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setFilters(draftFilters)
+  }
+
+  const handleReset = () => {
+    setDraftFilters(emptyFilters)
+    setFilters(emptyFilters)
   }
 
   return (
@@ -111,81 +139,120 @@ function SimilarityChecks() {
         <AddSimilarityCheck />
       </div>
 
-      <div className="rounded-lg border bg-card p-4">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="flex flex-col gap-1.5">
-            <label
-              className="text-sm font-medium"
-              htmlFor="filter-study-program"
-            >
-              Prodi
-            </label>
-            <Input
-              id="filter-study-program"
-              placeholder="Cari prodi..."
-              value={filters.study_program}
-              onChange={(event) =>
-                updateFilter("study_program", event.target.value)
-              }
-            />
+      <div className="rounded-lg border bg-card p-5 shadow-sm sm:p-6">
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-sm font-medium" htmlFor="filter-search">
+                Cari
+              </label>
+              <div className="relative">
+                <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                <Input
+                  id="filter-search"
+                  placeholder="Cari data cek similarity"
+                  className="h-11 rounded-[10px] pl-9"
+                  value={draftFilters.search}
+                  onChange={(event) =>
+                    updateDraft("search", event.target.value)
+                  }
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label
+                className="text-sm font-medium"
+                htmlFor="filter-search-field"
+              >
+                Jenis Pencarian
+              </label>
+              <Select
+                value={draftFilters.search_field}
+                onValueChange={(value) =>
+                  updateDraft("search_field", value as SimilaritySearchField)
+                }
+              >
+                <SelectTrigger
+                  id="filter-search-field"
+                  className="h-11 w-full rounded-[10px]"
+                >
+                  <SelectValue placeholder="Pilih jenis pencarian" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="requester">Nama pemohon</SelectItem>
+                  <SelectItem value="study_program">Prodi</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium" htmlFor="filter-tool">
-              Tools
-            </label>
-            <Select
-              value={filters.tool}
-              onValueChange={(value) => updateFilter("tool", value)}
-            >
-              <SelectTrigger id="filter-tool">
-                <SelectValue placeholder="Semua tools" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Semua tools</SelectItem>
-                <SelectItem value="turnitin">Turnitin</SelectItem>
-                <SelectItem value="compilatio">Compilatio</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto_auto]">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-sm font-medium">Prodi</span>
+              <StudyProgramFilter
+                value={draftFilters.study_program}
+                options={studyPrograms}
+                onChange={(value) => updateDraft("study_program", value)}
+              />
+            </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium" htmlFor="filter-date-from">
-              Dari Tanggal
-            </label>
-            <Input
-              id="filter-date-from"
-              type="date"
-              value={filters.date_from}
-              onChange={(event) =>
-                updateFilter("date_from", event.target.value)
-              }
-            />
-          </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-sm font-medium" htmlFor="filter-tool">
+                Tools
+              </label>
+              <Select
+                value={draftFilters.tool}
+                onValueChange={(value) => updateDraft("tool", value)}
+              >
+                <SelectTrigger
+                  id="filter-tool"
+                  className="h-11 w-full rounded-[10px]"
+                >
+                  <SelectValue placeholder="Semua tools" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Semua tools</SelectItem>
+                  <SelectItem value="turnitin">Turnitin</SelectItem>
+                  <SelectItem value="compilatio">Compilatio</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium" htmlFor="filter-date-to">
-              Sampai Tanggal
-            </label>
-            <Input
-              id="filter-date-to"
-              type="date"
-              value={filters.date_to}
-              onChange={(event) => updateFilter("date_to", event.target.value)}
-            />
-          </div>
+            <div className="flex items-end">
+              <DateFilterDialog
+                dateFrom={draftFilters.date_from}
+                dateTo={draftFilters.date_to}
+                description="Pilih rentang tanggal pengecekan yang ingin ditampilkan."
+                onApply={(dateFrom, dateTo) => {
+                  setDraftFilters((current) => ({
+                    ...current,
+                    date_from: dateFrom,
+                    date_to: dateTo,
+                  }))
+                }}
+              />
+            </div>
 
-          <div className="flex items-end">
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => setFilters(emptyFilters)}
-            >
-              <RotateCcw className="mr-2 size-4" />
-              Reset
-            </Button>
+            <div className="flex items-end">
+              <Button type="submit" className="h-11 min-w-24 px-8">
+                Cari
+              </Button>
+            </div>
+
+            <div className="flex items-end">
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 min-w-24 px-8"
+                onClick={handleReset}
+              >
+                <RotateCcw className="mr-2 size-4" />
+                Reset
+              </Button>
+            </div>
           </div>
-        </div>
+        </form>
       </div>
 
       <SimilarityChecksTable filters={filters} />

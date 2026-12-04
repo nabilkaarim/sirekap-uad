@@ -19,6 +19,7 @@ import {
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
+import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 import { handleError } from "@/utils"
 import {
   type SimilarityCheckFormData,
@@ -26,7 +27,6 @@ import {
   todayIsoDate,
 } from "./form"
 import SimilarityCheckFields from "./SimilarityCheckFields"
-import { useStudyProgramSuggestions } from "./useStudyProgramSuggestions"
 
 const AddSimilarityCheck = () => {
   const [isOpen, setIsOpen] = useState(false)

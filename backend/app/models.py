@@ -2,7 +2,9 @@ import uuid
 from datetime import UTC, date, datetime
 from enum import StrEnum
 
-from pydantic import EmailStr
+from pydantic import AnyHttpUrl, EmailStr, field_validator
+from sqlalchemy import Column
+from sqlalchemy import Enum as SAEnum
 from sqlmodel import Field, SQLModel
 
 
@@ -65,6 +67,11 @@ class SimilarityTool(StrEnum):
     compilatio = "compilatio"
 
 
+class SimilaritySearchField(StrEnum):
+    requester = "requester"
+    study_program = "study_program"
+
+
 # Shared properties
 class SimilarityCheckBase(SQLModel):
     check_date: date
@@ -105,6 +112,92 @@ class SimilarityCheckPublic(SimilarityCheckBase):
 
 class SimilarityChecksPublic(SQLModel):
     data: list[SimilarityCheckPublic]
+    count: int
+
+
+class ManuscriptType(StrEnum):
+    skripsi = "skripsi"
+    thesis = "thesis"
+    disertasi = "disertasi"
+
+
+class RepositoryStatus(StrEnum):
+    approve = "approve"
+    returned = "return"
+    retire = "retire"
+
+
+class RepositorySearchField(StrEnum):
+    title = "title"
+    author = "author"
+
+
+# Shared properties
+class RepositoryBase(SQLModel):
+    approval_date: date
+    manuscript_title: str = Field(min_length=1, max_length=500)
+    author_name: str = Field(min_length=1, max_length=255)
+    study_program: str = Field(min_length=1, max_length=255)
+    manuscript_type: ManuscriptType
+    status: RepositoryStatus = RepositoryStatus.approve
+    file_url: str = Field(min_length=1, max_length=2048)
+
+    @field_validator("file_url")
+    @classmethod
+    def _validate_file_url(cls, value: str) -> str:
+        return str(AnyHttpUrl(value))
+
+
+# Properties to receive on repository creation
+class RepositoryCreate(RepositoryBase):
+    pass
+
+
+# Properties to receive on repository update
+class RepositoryUpdate(SQLModel):
+    approval_date: date | None = None
+    manuscript_title: str | None = Field(default=None, min_length=1, max_length=500)
+    author_name: str | None = Field(default=None, min_length=1, max_length=255)
+    study_program: str | None = Field(default=None, min_length=1, max_length=255)
+    manuscript_type: ManuscriptType | None = None
+    status: RepositoryStatus | None = None
+    file_url: str | None = Field(default=None, min_length=1, max_length=2048)
+
+    @field_validator("file_url")
+    @classmethod
+    def _validate_file_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return str(AnyHttpUrl(value))
+
+
+# Database model, database table inferred from class name
+class Repository(RepositoryBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    # Store the enum value ("return") instead of the Python member name
+    # ("returned"), which is a Python keyword and cannot be a member name.
+    status: RepositoryStatus = Field(
+        default=RepositoryStatus.approve,
+        sa_column=Column(
+            SAEnum(
+                RepositoryStatus,
+                name="repositorystatus",
+                values_callable=lambda enum_cls: [member.value for member in enum_cls],
+            ),
+            nullable=False,
+        ),
+    )
+
+
+# Properties to return via API, id is always required
+class RepositoryPublic(RepositoryBase):
+    id: uuid.UUID
+    created_at: datetime | None = None
+
+
+class RepositoriesPublic(SQLModel):
+    data: list[RepositoryPublic]
     count: int
 
 

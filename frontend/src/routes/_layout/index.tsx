@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { FileSearch } from "lucide-react"
+import { FileSearch, LibraryBig } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import useAuth from "@/hooks/useAuth"
@@ -28,8 +28,14 @@ function Dashboard() {
           Selamat datang di Sistem Rekap Perpustakaan UAD.
         </p>
       </div>
-      <div className="mt-6">
+      <div className="mt-6 flex flex-wrap gap-2">
         <Button asChild>
+          <Link to="/repositories">
+            <LibraryBig className="mr-2 size-4" />
+            Buka Repositori
+          </Link>
+        </Button>
+        <Button asChild variant="outline">
           <Link to="/similarity-checks">
             <FileSearch className="mr-2 size-4" />
             Buka Cek Similarity

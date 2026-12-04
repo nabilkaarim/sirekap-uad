@@ -45,6 +45,11 @@ export type HTTPValidationError = {
 };
 
 /**
+ * ManuscriptType
+ */
+export type ManuscriptType = 'skripsi' | 'thesis' | 'disertasi';
+
+/**
  * Message
  */
 export type Message = {
@@ -88,6 +93,122 @@ export type PrivateUserCreate = {
      * Is Verified
      */
     is_verified?: boolean;
+};
+
+/**
+ * RepositoriesPublic
+ */
+export type RepositoriesPublic = {
+    /**
+     * Data
+     */
+    data: Array<RepositoryPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * RepositoryCreate
+ */
+export type RepositoryCreate = {
+    /**
+     * Approval Date
+     */
+    approval_date: string;
+    /**
+     * Manuscript Title
+     */
+    manuscript_title: string;
+    /**
+     * Author Name
+     */
+    author_name: string;
+    /**
+     * Study Program
+     */
+    study_program: string;
+    manuscript_type: ManuscriptType;
+    status?: RepositoryStatus;
+    /**
+     * File Url
+     */
+    file_url: string;
+};
+
+/**
+ * RepositoryPublic
+ */
+export type RepositoryPublic = {
+    /**
+     * Approval Date
+     */
+    approval_date: string;
+    /**
+     * Manuscript Title
+     */
+    manuscript_title: string;
+    /**
+     * Author Name
+     */
+    author_name: string;
+    /**
+     * Study Program
+     */
+    study_program: string;
+    manuscript_type: ManuscriptType;
+    status?: RepositoryStatus;
+    /**
+     * File Url
+     */
+    file_url: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * RepositorySearchField
+ */
+export type RepositorySearchField = 'title' | 'author';
+
+/**
+ * RepositoryStatus
+ */
+export type RepositoryStatus = 'approve' | 'return' | 'retire';
+
+/**
+ * RepositoryUpdate
+ */
+export type RepositoryUpdate = {
+    /**
+     * Approval Date
+     */
+    approval_date?: string | null;
+    /**
+     * Manuscript Title
+     */
+    manuscript_title?: string | null;
+    /**
+     * Author Name
+     */
+    author_name?: string | null;
+    /**
+     * Study Program
+     */
+    study_program?: string | null;
+    manuscript_type?: ManuscriptType | null;
+    status?: RepositoryStatus | null;
+    /**
+     * File Url
+     */
+    file_url?: string | null;
 };
 
 /**
@@ -188,6 +309,11 @@ export type SimilarityChecksPublic = {
      */
     count: number;
 };
+
+/**
+ * SimilaritySearchField
+ */
+export type SimilaritySearchField = 'requester' | 'study_program';
 
 /**
  * SimilarityTool
@@ -778,6 +904,14 @@ export type similarityChecksReadSimilarityChecksData = {
          */
         limit?: number;
         /**
+         * Search
+         */
+        search?: string | null;
+        /**
+         * Search Field
+         */
+        search_field?: SimilaritySearchField;
+        /**
          * Study Program
          */
         study_program?: string | null;
@@ -929,6 +1063,183 @@ export type similarityChecksUpdateSimilarityCheckResponses = {
 };
 
 export type similarityChecksUpdateSimilarityCheckResponse = similarityChecksUpdateSimilarityCheckResponses[keyof similarityChecksUpdateSimilarityCheckResponses];
+
+export type repositoriesReadRepositoriesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Search
+         */
+        search?: string | null;
+        /**
+         * Search Field
+         */
+        search_field?: RepositorySearchField;
+        /**
+         * Study Program
+         */
+        study_program?: string | null;
+        /**
+         * Manuscript Type
+         */
+        manuscript_type?: ManuscriptType | null;
+        /**
+         * Status
+         */
+        status?: RepositoryStatus | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
+    };
+    url: '/api/v1/repositories/';
+};
+
+export type repositoriesReadRepositoriesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type repositoriesReadRepositoriesError = repositoriesReadRepositoriesErrors[keyof repositoriesReadRepositoriesErrors];
+
+export type repositoriesReadRepositoriesResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoriesPublic;
+};
+
+export type repositoriesReadRepositoriesResponse = repositoriesReadRepositoriesResponses[keyof repositoriesReadRepositoriesResponses];
+
+export type repositoriesCreateRepositoryData = {
+    body: RepositoryCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/repositories/';
+};
+
+export type repositoriesCreateRepositoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type repositoriesCreateRepositoryError = repositoriesCreateRepositoryErrors[keyof repositoriesCreateRepositoryErrors];
+
+export type repositoriesCreateRepositoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoryPublic;
+};
+
+export type repositoriesCreateRepositoryResponse = repositoriesCreateRepositoryResponses[keyof repositoriesCreateRepositoryResponses];
+
+export type repositoriesDeleteRepositoryData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/repositories/{id}';
+};
+
+export type repositoriesDeleteRepositoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type repositoriesDeleteRepositoryError = repositoriesDeleteRepositoryErrors[keyof repositoriesDeleteRepositoryErrors];
+
+export type repositoriesDeleteRepositoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type repositoriesDeleteRepositoryResponse = repositoriesDeleteRepositoryResponses[keyof repositoriesDeleteRepositoryResponses];
+
+export type repositoriesReadRepositoryData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/repositories/{id}';
+};
+
+export type repositoriesReadRepositoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type repositoriesReadRepositoryError = repositoriesReadRepositoryErrors[keyof repositoriesReadRepositoryErrors];
+
+export type repositoriesReadRepositoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoryPublic;
+};
+
+export type repositoriesReadRepositoryResponse = repositoriesReadRepositoryResponses[keyof repositoriesReadRepositoryResponses];
+
+export type repositoriesUpdateRepositoryData = {
+    body: RepositoryUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/repositories/{id}';
+};
+
+export type repositoriesUpdateRepositoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type repositoriesUpdateRepositoryError = repositoriesUpdateRepositoryErrors[keyof repositoriesUpdateRepositoryErrors];
+
+export type repositoriesUpdateRepositoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoryPublic;
+};
+
+export type repositoriesUpdateRepositoryResponse = repositoriesUpdateRepositoryResponses[keyof repositoriesUpdateRepositoryResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

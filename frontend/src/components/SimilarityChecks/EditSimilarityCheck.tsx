@@ -19,10 +19,10 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
+import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 import { handleError } from "@/utils"
 import { type SimilarityCheckFormData, similarityCheckFormSchema } from "./form"
 import SimilarityCheckFields from "./SimilarityCheckFields"
-import { useStudyProgramSuggestions } from "./useStudyProgramSuggestions"
 
 interface EditSimilarityCheckProps {
   check: SimilarityCheckPublic

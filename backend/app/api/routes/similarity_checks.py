@@ -13,6 +13,7 @@ from app.models import (
     SimilarityCheckPublic,
     SimilarityChecksPublic,
     SimilarityCheckUpdate,
+    SimilaritySearchField,
     SimilarityTool,
     User,
 )
@@ -33,6 +34,8 @@ def read_similarity_checks(
     _current_user: CurrentUser,
     skip: int = 0,
     limit: int = 100,
+    search: str | None = None,
+    search_field: SimilaritySearchField = SimilaritySearchField.requester,
     study_program: str | None = None,
     tool: SimilarityTool | None = None,
     date_from: date | None = None,
@@ -42,6 +45,13 @@ def read_similarity_checks(
     Retrieve similarity checks. Any authenticated staff member can read all records.
     """
     filters: list[Any] = []
+    if search:
+        search_column = (
+            SimilarityCheck.study_program
+            if search_field is SimilaritySearchField.study_program
+            else SimilarityCheck.requester_name
+        )
+        filters.append(col(search_column).ilike(f"%{search}%"))
     if study_program:
         filters.append(col(SimilarityCheck.study_program).ilike(f"%{study_program}%"))
     if tool is not None:

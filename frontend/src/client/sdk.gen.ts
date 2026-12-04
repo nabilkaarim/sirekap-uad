@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -338,6 +338,86 @@ export class SimilarityChecksService {
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/similarity-checks/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class RepositoriesService {
+    /**
+     * Read Repositories
+     *
+     * Retrieve repository entries. Any authenticated staff member can read all records.
+     */
+    public static readRepositories<ThrowOnError extends boolean = true>(options?: Options<repositoriesReadRepositoriesData, ThrowOnError>) {
+        return (options?.client ?? client).get<repositoriesReadRepositoriesResponses, repositoriesReadRepositoriesErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/repositories/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Repository
+     *
+     * Create a new repository entry.
+     */
+    public static createRepository<ThrowOnError extends boolean = true>(options: Options<repositoriesCreateRepositoryData, ThrowOnError>) {
+        return (options.client ?? client).post<repositoriesCreateRepositoryResponses, repositoriesCreateRepositoryErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/repositories/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Repository
+     *
+     * Delete a repository entry. Any authenticated staff member can delete any record.
+     */
+    public static deleteRepository<ThrowOnError extends boolean = true>(options: Options<repositoriesDeleteRepositoryData, ThrowOnError>) {
+        return (options.client ?? client).delete<repositoriesDeleteRepositoryResponses, repositoriesDeleteRepositoryErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/repositories/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Repository
+     *
+     * Get a repository entry by ID.
+     */
+    public static readRepository<ThrowOnError extends boolean = true>(options: Options<repositoriesReadRepositoryData, ThrowOnError>) {
+        return (options.client ?? client).get<repositoriesReadRepositoryResponses, repositoriesReadRepositoryErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/repositories/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Repository
+     *
+     * Update a repository entry. Any authenticated staff member can edit any record.
+     */
+    public static updateRepository<ThrowOnError extends boolean = true>(options: Options<repositoriesUpdateRepositoryData, ThrowOnError>) {
+        return (options.client ?? client).patch<repositoriesUpdateRepositoryResponses, repositoriesUpdateRepositoryErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/repositories/{id}',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
