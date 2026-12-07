@@ -4,6 +4,7 @@ from app.api.routes import (
     login,
     private,
     repositories,
+    room_reservations,
     similarity_checks,
     users,
     utils,
@@ -16,6 +17,7 @@ api_router.include_router(users.router)
 api_router.include_router(utils.router)
 api_router.include_router(similarity_checks.router)
 api_router.include_router(repositories.router)
+api_router.include_router(room_reservations.router)
 
 
 if settings.FASTAPI_ENV == "development":

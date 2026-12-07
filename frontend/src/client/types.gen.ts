@@ -212,6 +212,127 @@ export type RepositoryUpdate = {
 };
 
 /**
+ * RoomName
+ */
+export type RoomName = 'Ruang Literasi' | 'Ruang Rapat';
+
+/**
+ * RoomReservationCreate
+ */
+export type RoomReservationCreate = {
+    room_name: RoomName;
+    /**
+     * Reserver Name
+     */
+    reserver_name: string;
+    /**
+     * Organization
+     */
+    organization: string;
+    /**
+     * Reservation Date
+     */
+    reservation_date: string;
+    /**
+     * Start Time
+     */
+    start_time: string;
+    /**
+     * End Time
+     */
+    end_time: string;
+};
+
+/**
+ * RoomReservationPublic
+ */
+export type RoomReservationPublic = {
+    room_name: RoomName;
+    /**
+     * Reserver Name
+     */
+    reserver_name: string;
+    /**
+     * Organization
+     */
+    organization: string;
+    /**
+     * Reservation Date
+     */
+    reservation_date: string;
+    /**
+     * Start Time
+     */
+    start_time: string;
+    /**
+     * End Time
+     */
+    end_time: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Creator Id
+     */
+    creator_id: string;
+    /**
+     * Creator Name
+     */
+    creator_name?: string | null;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * RoomReservationSearchField
+ */
+export type RoomReservationSearchField = 'reserver_name' | 'organization';
+
+/**
+ * RoomReservationUpdate
+ */
+export type RoomReservationUpdate = {
+    room_name?: RoomName | null;
+    /**
+     * Reserver Name
+     */
+    reserver_name?: string | null;
+    /**
+     * Organization
+     */
+    organization?: string | null;
+    /**
+     * Reservation Date
+     */
+    reservation_date?: string | null;
+    /**
+     * Start Time
+     */
+    start_time?: string | null;
+    /**
+     * End Time
+     */
+    end_time?: string | null;
+};
+
+/**
+ * RoomReservationsPublic
+ */
+export type RoomReservationsPublic = {
+    /**
+     * Data
+     */
+    data: Array<RoomReservationPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
  * SimilarityCheckCreate
  */
 export type SimilarityCheckCreate = {
@@ -907,9 +1028,6 @@ export type similarityChecksReadSimilarityChecksData = {
          * Search
          */
         search?: string | null;
-        /**
-         * Search Field
-         */
         search_field?: SimilaritySearchField;
         /**
          * Study Program
@@ -1080,9 +1198,6 @@ export type repositoriesReadRepositoriesData = {
          * Search
          */
         search?: string | null;
-        /**
-         * Search Field
-         */
         search_field?: RepositorySearchField;
         /**
          * Study Program
@@ -1240,6 +1355,172 @@ export type repositoriesUpdateRepositoryResponses = {
 };
 
 export type repositoriesUpdateRepositoryResponse = repositoriesUpdateRepositoryResponses[keyof repositoriesUpdateRepositoryResponses];
+
+export type roomReservationsReadRoomReservationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Search
+         */
+        search?: string | null;
+        search_field?: RoomReservationSearchField;
+        /**
+         * Room Name
+         */
+        room_name?: RoomName | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
+    };
+    url: '/api/v1/room-reservations/';
+};
+
+export type roomReservationsReadRoomReservationsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type roomReservationsReadRoomReservationsError = roomReservationsReadRoomReservationsErrors[keyof roomReservationsReadRoomReservationsErrors];
+
+export type roomReservationsReadRoomReservationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: RoomReservationsPublic;
+};
+
+export type roomReservationsReadRoomReservationsResponse = roomReservationsReadRoomReservationsResponses[keyof roomReservationsReadRoomReservationsResponses];
+
+export type roomReservationsCreateRoomReservationData = {
+    body: RoomReservationCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/room-reservations/';
+};
+
+export type roomReservationsCreateRoomReservationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type roomReservationsCreateRoomReservationError = roomReservationsCreateRoomReservationErrors[keyof roomReservationsCreateRoomReservationErrors];
+
+export type roomReservationsCreateRoomReservationResponses = {
+    /**
+     * Successful Response
+     */
+    200: RoomReservationPublic;
+};
+
+export type roomReservationsCreateRoomReservationResponse = roomReservationsCreateRoomReservationResponses[keyof roomReservationsCreateRoomReservationResponses];
+
+export type roomReservationsDeleteRoomReservationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/room-reservations/{id}';
+};
+
+export type roomReservationsDeleteRoomReservationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type roomReservationsDeleteRoomReservationError = roomReservationsDeleteRoomReservationErrors[keyof roomReservationsDeleteRoomReservationErrors];
+
+export type roomReservationsDeleteRoomReservationResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type roomReservationsDeleteRoomReservationResponse = roomReservationsDeleteRoomReservationResponses[keyof roomReservationsDeleteRoomReservationResponses];
+
+export type roomReservationsReadRoomReservationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/room-reservations/{id}';
+};
+
+export type roomReservationsReadRoomReservationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type roomReservationsReadRoomReservationError = roomReservationsReadRoomReservationErrors[keyof roomReservationsReadRoomReservationErrors];
+
+export type roomReservationsReadRoomReservationResponses = {
+    /**
+     * Successful Response
+     */
+    200: RoomReservationPublic;
+};
+
+export type roomReservationsReadRoomReservationResponse = roomReservationsReadRoomReservationResponses[keyof roomReservationsReadRoomReservationResponses];
+
+export type roomReservationsUpdateRoomReservationData = {
+    body: RoomReservationUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/room-reservations/{id}';
+};
+
+export type roomReservationsUpdateRoomReservationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type roomReservationsUpdateRoomReservationError = roomReservationsUpdateRoomReservationErrors[keyof roomReservationsUpdateRoomReservationErrors];
+
+export type roomReservationsUpdateRoomReservationResponses = {
+    /**
+     * Successful Response
+     */
+    200: RoomReservationPublic;
+};
+
+export type roomReservationsUpdateRoomReservationResponse = roomReservationsUpdateRoomReservationResponses[keyof roomReservationsUpdateRoomReservationResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

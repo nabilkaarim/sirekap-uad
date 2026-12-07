@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, roomReservationsCreateRoomReservationData, roomReservationsCreateRoomReservationErrors, roomReservationsCreateRoomReservationResponses, roomReservationsDeleteRoomReservationData, roomReservationsDeleteRoomReservationErrors, roomReservationsDeleteRoomReservationResponses, roomReservationsReadRoomReservationData, roomReservationsReadRoomReservationErrors, roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationsData, roomReservationsReadRoomReservationsErrors, roomReservationsReadRoomReservationsResponses, roomReservationsUpdateRoomReservationData, roomReservationsUpdateRoomReservationErrors, roomReservationsUpdateRoomReservationResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -418,6 +418,86 @@ export class RepositoriesService {
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/repositories/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class RoomReservationsService {
+    /**
+     * Read Room Reservations
+     *
+     * Retrieve room reservations. Any authenticated staff member can read all records.
+     */
+    public static readRoomReservations<ThrowOnError extends boolean = true>(options?: Options<roomReservationsReadRoomReservationsData, ThrowOnError>) {
+        return (options?.client ?? client).get<roomReservationsReadRoomReservationsResponses, roomReservationsReadRoomReservationsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/room-reservations/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Room Reservation
+     *
+     * Create a new room reservation. The logged-in user is stored as the creator.
+     */
+    public static createRoomReservation<ThrowOnError extends boolean = true>(options: Options<roomReservationsCreateRoomReservationData, ThrowOnError>) {
+        return (options.client ?? client).post<roomReservationsCreateRoomReservationResponses, roomReservationsCreateRoomReservationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/room-reservations/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Room Reservation
+     *
+     * Delete a room reservation. Any authenticated staff member can delete any record.
+     */
+    public static deleteRoomReservation<ThrowOnError extends boolean = true>(options: Options<roomReservationsDeleteRoomReservationData, ThrowOnError>) {
+        return (options.client ?? client).delete<roomReservationsDeleteRoomReservationResponses, roomReservationsDeleteRoomReservationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/room-reservations/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Room Reservation
+     *
+     * Get a room reservation by ID.
+     */
+    public static readRoomReservation<ThrowOnError extends boolean = true>(options: Options<roomReservationsReadRoomReservationData, ThrowOnError>) {
+        return (options.client ?? client).get<roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/room-reservations/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Room Reservation
+     *
+     * Update a room reservation. Any authenticated staff member can edit any record.
+     */
+    public static updateRoomReservation<ThrowOnError extends boolean = true>(options: Options<roomReservationsUpdateRoomReservationData, ThrowOnError>) {
+        return (options.client ?? client).patch<roomReservationsUpdateRoomReservationResponses, roomReservationsUpdateRoomReservationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/room-reservations/{id}',
             ...options,
             headers: {
                 'Content-Type': 'application/json',

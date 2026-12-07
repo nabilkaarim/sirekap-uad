@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { FileSearch, LibraryBig } from "lucide-react"
+import { CalendarDays, FileSearch, LibraryBig } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import useAuth from "@/hooks/useAuth"
@@ -39,6 +39,12 @@ function Dashboard() {
           <Link to="/similarity-checks">
             <FileSearch className="mr-2 size-4" />
             Buka Cek Similarity
+          </Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link to="/room-reservations">
+            <CalendarDays className="mr-2 size-4" />
+            Buka Reservasi Ruang
           </Link>
         </Button>
       </div>

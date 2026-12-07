@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
 import { Route as LayoutRepositoriesRouteImport } from './routes/_layout/repositories'
+import { Route as LayoutRoomReservationsRouteImport } from './routes/_layout/room-reservations'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutSimilarityChecksRouteImport } from './routes/_layout/similarity-checks'
 
@@ -53,6 +54,11 @@ const LayoutRepositoriesRoute = LayoutRepositoriesRouteImport.update({
   path: '/repositories',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutRoomReservationsRoute = LayoutRoomReservationsRouteImport.update({
+  id: '/room-reservations',
+  path: '/room-reservations',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof LayoutAdminRoute
   '/repositories': typeof LayoutRepositoriesRoute
+  '/room-reservations': typeof LayoutRoomReservationsRoute
   '/settings': typeof LayoutSettingsRoute
   '/similarity-checks': typeof LayoutSimilarityChecksRoute
 }
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof LayoutAdminRoute
   '/repositories': typeof LayoutRepositoriesRoute
+  '/room-reservations': typeof LayoutRoomReservationsRoute
   '/settings': typeof LayoutSettingsRoute
   '/similarity-checks': typeof LayoutSimilarityChecksRoute
   '/': typeof LayoutIndexRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_layout/admin': typeof LayoutAdminRoute
   '/_layout/repositories': typeof LayoutRepositoriesRoute
+  '/_layout/room-reservations': typeof LayoutRoomReservationsRoute
   '/_layout/settings': typeof LayoutSettingsRoute
   '/_layout/similarity-checks': typeof LayoutSimilarityChecksRoute
   '/_layout/': typeof LayoutIndexRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/repositories'
+    | '/room-reservations'
     | '/settings'
     | '/similarity-checks'
   fileRoutesByTo: FileRoutesByTo
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/repositories'
+    | '/room-reservations'
     | '/settings'
     | '/similarity-checks'
     | '/'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_layout/admin'
     | '/_layout/repositories'
+    | '/_layout/room-reservations'
     | '/_layout/settings'
     | '/_layout/similarity-checks'
     | '/_layout/'
@@ -188,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutRepositoriesRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/room-reservations': {
+      id: '/_layout/room-reservations'
+      path: '/room-reservations'
+      fullPath: '/room-reservations'
+      preLoaderRoute: typeof LayoutRoomReservationsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/settings': {
       id: '/_layout/settings'
       path: '/settings'
@@ -208,6 +227,7 @@ declare module '@tanstack/react-router' {
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
   LayoutRepositoriesRoute: typeof LayoutRepositoriesRoute
+  LayoutRoomReservationsRoute: typeof LayoutRoomReservationsRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutSimilarityChecksRoute: typeof LayoutSimilarityChecksRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
@@ -216,6 +236,7 @@ interface LayoutRouteChildren {
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
   LayoutRepositoriesRoute: LayoutRepositoriesRoute,
+  LayoutRoomReservationsRoute: LayoutRoomReservationsRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutSimilarityChecksRoute: LayoutSimilarityChecksRoute,
   LayoutIndexRoute: LayoutIndexRoute,
