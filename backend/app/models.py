@@ -1,8 +1,8 @@
 import uuid
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, time
 from enum import StrEnum
 
-from pydantic import AnyHttpUrl, EmailStr, field_validator
+from pydantic import AnyHttpUrl, EmailStr, ValidationInfo, field_validator
 from sqlalchemy import Column
 from sqlalchemy import Enum as SAEnum
 from sqlmodel import Field, SQLModel
@@ -220,3 +220,70 @@ class TokenPayload(SQLModel):
 class NewPassword(SQLModel):
     token: str
     new_password: str = Field(min_length=8, max_length=128)
+
+
+class RoomName(StrEnum):
+    ruang_literasi = "Ruang Literasi"
+    ruang_rapat = "Ruang Rapat"
+
+
+class RoomReservationBase(SQLModel):
+    room_name: RoomName = Field(
+        sa_column=Column(
+            SAEnum(
+                RoomName,
+                name="roomname",
+                values_callable=lambda cls: [m.value for m in cls],
+            ),
+            nullable=False,
+        )
+    )
+    reserver_name: str = Field(min_length=1, max_length=255)
+    organization: str = Field(min_length=1, max_length=255)
+    reservation_date: date
+    start_time: time
+    end_time: time
+
+    @field_validator("end_time")
+    @classmethod
+    def validate_end_time(cls, value: time, info: ValidationInfo) -> time:
+        start_time = info.data.get("start_time")
+        if start_time is not None and value <= start_time:
+            raise ValueError("Jam selesai harus setelah jam mulai")
+        return value
+
+
+class RoomReservationCreate(RoomReservationBase):
+    pass
+
+
+class RoomReservationUpdate(SQLModel):
+    room_name: RoomName | None = None
+    reserver_name: str | None = Field(default=None, min_length=1, max_length=255)
+    organization: str | None = Field(default=None, min_length=1, max_length=255)
+    reservation_date: date | None = None
+    start_time: time | None = None
+    end_time: time | None = None
+
+
+class RoomReservation(RoomReservationBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    creator_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+
+
+class RoomReservationSearchField(StrEnum):
+    reserver_name = "reserver_name"
+    organization = "organization"
+
+
+class RoomReservationPublic(RoomReservationBase):
+    id: uuid.UUID
+    creator_id: uuid.UUID
+    creator_name: str | None = None
+    created_at: datetime | None = None
+
+
+class RoomReservationsPublic(SQLModel):
+    data: list[RoomReservationPublic]
+    count: int
