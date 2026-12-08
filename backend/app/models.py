@@ -344,5 +344,4 @@ class LibraryOrientationsPublic(SQLModel):
 
 class LibraryOrientationSearchField(StrEnum):
     speaker_name = "speaker_name"
-    method = "method"
     orientation_title = "orientation_title"
