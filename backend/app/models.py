@@ -287,3 +287,9 @@ class RoomReservationPublic(RoomReservationBase):
 class RoomReservationsPublic(SQLModel):
     data: list[RoomReservationPublic]
     count: int
+
+class LibraryOrientationBase(SQLModel):
+    orientation_date: date
+    method: str = Field(sa_column=Column(SAEnum("online", "offline", name="orientationmethod")))
+    speaker_name: str = Field(min_length=1, max_length=255)
+    number_of_participants: int = Field(ge=1)
