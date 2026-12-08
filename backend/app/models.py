@@ -290,6 +290,37 @@ class RoomReservationsPublic(SQLModel):
 
 class LibraryOrientationBase(SQLModel):
     orientation_date: date
+    orientation_title: str = Field(min_length=1, max_length=255)
     method: str = Field(sa_column=Column(SAEnum("online", "offline", name="orientationmethod")))
     speaker_name: str = Field(min_length=1, max_length=255)
     number_of_participants: int = Field(ge=1)
+
+class LibraryOrientationCreate(LibraryOrientationBase):
+    pass    
+
+class LibraryOrientationUpdate(SQLModel):
+    orientation_date: date | None = None
+    orientation_title: str | None = Field(default=None, min_length=1, max_length=255)
+    method: str | None = Field(default=None, sa_column=Column(SAEnum("online", "offline", name="orientationmethod")))
+    speaker_name: str | None = Field(default=None, min_length=1, max_length=255)
+    number_of_participants: int | None = Field(default=None, ge=1)  
+
+class LibraryOrientation(LibraryOrientationBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    creator_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+
+class LibraryOrientationPublic(LibraryOrientationBase):
+    id: uuid.UUID
+    creator_id: uuid.UUID
+    creator_name: str | None = None
+    created_at: datetime | None = None
+
+class LibraryOrientationsPublic(SQLModel):
+    data: list[LibraryOrientationPublic]
+    count: int 
+
+class LibraryOrientationSearchField(StrEnum):
+    speaker_name = "speaker_name"
+    method = "method"
+    orientation_title = "orientation_title"
