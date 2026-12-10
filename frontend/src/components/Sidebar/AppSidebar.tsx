@@ -1,4 +1,11 @@
-import { Briefcase, GraduationCap, Home, Layers, Users } from "lucide-react"
+import {
+  BookOpenCheck,
+  Briefcase,
+  GraduationCap,
+  Home,
+  Layers,
+  Users,
+} from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -31,6 +38,11 @@ const baseItems: Item[] = [
     icon: Briefcase,
     title: "Jabatan Fungsional",
     path: "/functional-positions",
+  },
+  {
+    icon: BookOpenCheck,
+    title: "Pengembangan Kompetensi",
+    path: "/competency-developments",
   },
 ]
 

@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { functionalPositionsCreateFunctionalPositionData, functionalPositionsCreateFunctionalPositionErrors, functionalPositionsCreateFunctionalPositionResponses, functionalPositionsDeleteFunctionalPositionData, functionalPositionsDeleteFunctionalPositionErrors, functionalPositionsDeleteFunctionalPositionResponses, functionalPositionsReadFunctionalPositionData, functionalPositionsReadFunctionalPositionErrors, functionalPositionsReadFunctionalPositionResponses, functionalPositionsReadFunctionalPositionsData, functionalPositionsReadFunctionalPositionsErrors, functionalPositionsReadFunctionalPositionsResponses, functionalPositionsUpdateFunctionalPositionData, functionalPositionsUpdateFunctionalPositionErrors, functionalPositionsUpdateFunctionalPositionResponses, informationLiteraciesCreateInformationLiteracyData, informationLiteraciesCreateInformationLiteracyErrors, informationLiteraciesCreateInformationLiteracyResponses, informationLiteraciesDeleteInformationLiteracyData, informationLiteraciesDeleteInformationLiteracyErrors, informationLiteraciesDeleteInformationLiteracyResponses, informationLiteraciesReadInformationLiteraciesData, informationLiteraciesReadInformationLiteraciesErrors, informationLiteraciesReadInformationLiteraciesResponses, informationLiteraciesReadInformationLiteracyData, informationLiteraciesReadInformationLiteracyErrors, informationLiteraciesReadInformationLiteracyResponses, informationLiteraciesUpdateInformationLiteracyData, informationLiteraciesUpdateInformationLiteracyErrors, informationLiteraciesUpdateInformationLiteracyResponses, libraryOrientationsCreateLibraryOrientationData, libraryOrientationsCreateLibraryOrientationErrors, libraryOrientationsCreateLibraryOrientationResponses, libraryOrientationsDeleteLibraryOrientationData, libraryOrientationsDeleteLibraryOrientationErrors, libraryOrientationsDeleteLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationData, libraryOrientationsReadLibraryOrientationErrors, libraryOrientationsReadLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationsData, libraryOrientationsReadLibraryOrientationsErrors, libraryOrientationsReadLibraryOrientationsResponses, libraryOrientationsUpdateLibraryOrientationData, libraryOrientationsUpdateLibraryOrientationErrors, libraryOrientationsUpdateLibraryOrientationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, roomReservationsCreateRoomReservationData, roomReservationsCreateRoomReservationErrors, roomReservationsCreateRoomReservationResponses, roomReservationsDeleteRoomReservationData, roomReservationsDeleteRoomReservationErrors, roomReservationsDeleteRoomReservationResponses, roomReservationsReadRoomReservationData, roomReservationsReadRoomReservationErrors, roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationsData, roomReservationsReadRoomReservationsErrors, roomReservationsReadRoomReservationsResponses, roomReservationsUpdateRoomReservationData, roomReservationsUpdateRoomReservationErrors, roomReservationsUpdateRoomReservationResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { competencyDevelopmentsCreateCompetencyDevelopmentData, competencyDevelopmentsCreateCompetencyDevelopmentErrors, competencyDevelopmentsCreateCompetencyDevelopmentResponses, competencyDevelopmentsDeleteCompetencyDevelopmentData, competencyDevelopmentsDeleteCompetencyDevelopmentErrors, competencyDevelopmentsDeleteCompetencyDevelopmentResponses, competencyDevelopmentsReadCompetencyDevelopmentData, competencyDevelopmentsReadCompetencyDevelopmentErrors, competencyDevelopmentsReadCompetencyDevelopmentResponses, competencyDevelopmentsReadCompetencyDevelopmentsData, competencyDevelopmentsReadCompetencyDevelopmentsErrors, competencyDevelopmentsReadCompetencyDevelopmentsResponses, competencyDevelopmentsUpdateCompetencyDevelopmentData, competencyDevelopmentsUpdateCompetencyDevelopmentErrors, competencyDevelopmentsUpdateCompetencyDevelopmentResponses, functionalPositionsCreateFunctionalPositionData, functionalPositionsCreateFunctionalPositionErrors, functionalPositionsCreateFunctionalPositionResponses, functionalPositionsDeleteFunctionalPositionData, functionalPositionsDeleteFunctionalPositionErrors, functionalPositionsDeleteFunctionalPositionResponses, functionalPositionsReadFunctionalPositionData, functionalPositionsReadFunctionalPositionErrors, functionalPositionsReadFunctionalPositionResponses, functionalPositionsReadFunctionalPositionsData, functionalPositionsReadFunctionalPositionsErrors, functionalPositionsReadFunctionalPositionsResponses, functionalPositionsUpdateFunctionalPositionData, functionalPositionsUpdateFunctionalPositionErrors, functionalPositionsUpdateFunctionalPositionResponses, informationLiteraciesCreateInformationLiteracyData, informationLiteraciesCreateInformationLiteracyErrors, informationLiteraciesCreateInformationLiteracyResponses, informationLiteraciesDeleteInformationLiteracyData, informationLiteraciesDeleteInformationLiteracyErrors, informationLiteraciesDeleteInformationLiteracyResponses, informationLiteraciesReadInformationLiteraciesData, informationLiteraciesReadInformationLiteraciesErrors, informationLiteraciesReadInformationLiteraciesResponses, informationLiteraciesReadInformationLiteracyData, informationLiteraciesReadInformationLiteracyErrors, informationLiteraciesReadInformationLiteracyResponses, informationLiteraciesUpdateInformationLiteracyData, informationLiteraciesUpdateInformationLiteracyErrors, informationLiteraciesUpdateInformationLiteracyResponses, libraryOrientationsCreateLibraryOrientationData, libraryOrientationsCreateLibraryOrientationErrors, libraryOrientationsCreateLibraryOrientationResponses, libraryOrientationsDeleteLibraryOrientationData, libraryOrientationsDeleteLibraryOrientationErrors, libraryOrientationsDeleteLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationData, libraryOrientationsReadLibraryOrientationErrors, libraryOrientationsReadLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationsData, libraryOrientationsReadLibraryOrientationsErrors, libraryOrientationsReadLibraryOrientationsResponses, libraryOrientationsUpdateLibraryOrientationData, libraryOrientationsUpdateLibraryOrientationErrors, libraryOrientationsUpdateLibraryOrientationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, roomReservationsCreateRoomReservationData, roomReservationsCreateRoomReservationErrors, roomReservationsCreateRoomReservationResponses, roomReservationsDeleteRoomReservationData, roomReservationsDeleteRoomReservationErrors, roomReservationsDeleteRoomReservationResponses, roomReservationsReadRoomReservationData, roomReservationsReadRoomReservationErrors, roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationsData, roomReservationsReadRoomReservationsErrors, roomReservationsReadRoomReservationsResponses, roomReservationsUpdateRoomReservationData, roomReservationsUpdateRoomReservationErrors, roomReservationsUpdateRoomReservationResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,86 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: Record<string, unknown>;
 };
+
+export class CompetencyDevelopmentsService {
+    /**
+     * Read Competency Developments
+     *
+     * Retrieve librarian competency development records. Any authenticated staff member can read all records.
+     */
+    public static readCompetencyDevelopments<ThrowOnError extends boolean = true>(options?: Options<competencyDevelopmentsReadCompetencyDevelopmentsData, ThrowOnError>) {
+        return (options?.client ?? client).get<competencyDevelopmentsReadCompetencyDevelopmentsResponses, competencyDevelopmentsReadCompetencyDevelopmentsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/competency-developments/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Competency Development
+     *
+     * Create a new competency development record. The logged-in user is stored as the creator.
+     */
+    public static createCompetencyDevelopment<ThrowOnError extends boolean = true>(options: Options<competencyDevelopmentsCreateCompetencyDevelopmentData, ThrowOnError>) {
+        return (options.client ?? client).post<competencyDevelopmentsCreateCompetencyDevelopmentResponses, competencyDevelopmentsCreateCompetencyDevelopmentErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/competency-developments/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Competency Development
+     *
+     * Delete a competency development record. Any authenticated staff member can delete any record.
+     */
+    public static deleteCompetencyDevelopment<ThrowOnError extends boolean = true>(options: Options<competencyDevelopmentsDeleteCompetencyDevelopmentData, ThrowOnError>) {
+        return (options.client ?? client).delete<competencyDevelopmentsDeleteCompetencyDevelopmentResponses, competencyDevelopmentsDeleteCompetencyDevelopmentErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/competency-developments/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Competency Development
+     *
+     * Get a competency development record by ID.
+     */
+    public static readCompetencyDevelopment<ThrowOnError extends boolean = true>(options: Options<competencyDevelopmentsReadCompetencyDevelopmentData, ThrowOnError>) {
+        return (options.client ?? client).get<competencyDevelopmentsReadCompetencyDevelopmentResponses, competencyDevelopmentsReadCompetencyDevelopmentErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/competency-developments/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Competency Development
+     *
+     * Update a competency development record. Any authenticated staff member can edit any record.
+     */
+    public static updateCompetencyDevelopment<ThrowOnError extends boolean = true>(options: Options<competencyDevelopmentsUpdateCompetencyDevelopmentData, ThrowOnError>) {
+        return (options.client ?? client).patch<competencyDevelopmentsUpdateCompetencyDevelopmentResponses, competencyDevelopmentsUpdateCompetencyDevelopmentErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/competency-developments/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
 
 export class FunctionalPositionsService {
     /**

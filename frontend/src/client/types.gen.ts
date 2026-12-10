@@ -35,6 +35,115 @@ export type Body_login_login_access_token = {
 };
 
 /**
+ * CompetencyDevelopmentCreate
+ */
+export type CompetencyDevelopmentCreate = {
+    /**
+     * Activity Date
+     */
+    activity_date: string;
+    /**
+     * Activity Title
+     */
+    activity_title: string;
+    /**
+     * Librarian Name
+     */
+    librarian_name: string;
+    competency_type: CompetencyType;
+    /**
+     * Organizer
+     */
+    organizer: string;
+};
+
+/**
+ * CompetencyDevelopmentPublic
+ */
+export type CompetencyDevelopmentPublic = {
+    /**
+     * Activity Date
+     */
+    activity_date: string;
+    /**
+     * Activity Title
+     */
+    activity_title: string;
+    /**
+     * Librarian Name
+     */
+    librarian_name: string;
+    competency_type: CompetencyType;
+    /**
+     * Organizer
+     */
+    organizer: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Creator Id
+     */
+    creator_id: string;
+    /**
+     * Creator Name
+     */
+    creator_name?: string | null;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * CompetencyDevelopmentUpdate
+ */
+export type CompetencyDevelopmentUpdate = {
+    /**
+     * Activity Date
+     */
+    activity_date?: string | null;
+    /**
+     * Activity Title
+     */
+    activity_title?: string | null;
+    /**
+     * Librarian Name
+     */
+    librarian_name?: string | null;
+    competency_type?: CompetencyType | null;
+    /**
+     * Organizer
+     */
+    organizer?: string | null;
+};
+
+/**
+ * CompetencyDevelopmentsPublic
+ */
+export type CompetencyDevelopmentsPublic = {
+    /**
+     * Data
+     */
+    data: Array<CompetencyDevelopmentPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * CompetencySearchField
+ */
+export type CompetencySearchField = 'librarian_name' | 'organizer';
+
+/**
+ * CompetencyType
+ */
+export type CompetencyType = 'workshop' | 'seminar' | 'bimtek' | 'lainnya';
+
+/**
  * FunctionalPositionCreate
  */
 export type FunctionalPositionCreate = {
@@ -915,6 +1024,172 @@ export type ValidationError = {
         [key: string]: unknown;
     };
 };
+
+export type competencyDevelopmentsReadCompetencyDevelopmentsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Search
+         */
+        search?: string | null;
+        search_field?: CompetencySearchField;
+        /**
+         * Competency Type
+         */
+        competency_type?: CompetencyType | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
+    };
+    url: '/api/v1/competency-developments/';
+};
+
+export type competencyDevelopmentsReadCompetencyDevelopmentsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type competencyDevelopmentsReadCompetencyDevelopmentsError = competencyDevelopmentsReadCompetencyDevelopmentsErrors[keyof competencyDevelopmentsReadCompetencyDevelopmentsErrors];
+
+export type competencyDevelopmentsReadCompetencyDevelopmentsResponses = {
+    /**
+     * Successful Response
+     */
+    200: CompetencyDevelopmentsPublic;
+};
+
+export type competencyDevelopmentsReadCompetencyDevelopmentsResponse = competencyDevelopmentsReadCompetencyDevelopmentsResponses[keyof competencyDevelopmentsReadCompetencyDevelopmentsResponses];
+
+export type competencyDevelopmentsCreateCompetencyDevelopmentData = {
+    body: CompetencyDevelopmentCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/competency-developments/';
+};
+
+export type competencyDevelopmentsCreateCompetencyDevelopmentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type competencyDevelopmentsCreateCompetencyDevelopmentError = competencyDevelopmentsCreateCompetencyDevelopmentErrors[keyof competencyDevelopmentsCreateCompetencyDevelopmentErrors];
+
+export type competencyDevelopmentsCreateCompetencyDevelopmentResponses = {
+    /**
+     * Successful Response
+     */
+    200: CompetencyDevelopmentPublic;
+};
+
+export type competencyDevelopmentsCreateCompetencyDevelopmentResponse = competencyDevelopmentsCreateCompetencyDevelopmentResponses[keyof competencyDevelopmentsCreateCompetencyDevelopmentResponses];
+
+export type competencyDevelopmentsDeleteCompetencyDevelopmentData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/competency-developments/{id}';
+};
+
+export type competencyDevelopmentsDeleteCompetencyDevelopmentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type competencyDevelopmentsDeleteCompetencyDevelopmentError = competencyDevelopmentsDeleteCompetencyDevelopmentErrors[keyof competencyDevelopmentsDeleteCompetencyDevelopmentErrors];
+
+export type competencyDevelopmentsDeleteCompetencyDevelopmentResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type competencyDevelopmentsDeleteCompetencyDevelopmentResponse = competencyDevelopmentsDeleteCompetencyDevelopmentResponses[keyof competencyDevelopmentsDeleteCompetencyDevelopmentResponses];
+
+export type competencyDevelopmentsReadCompetencyDevelopmentData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/competency-developments/{id}';
+};
+
+export type competencyDevelopmentsReadCompetencyDevelopmentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type competencyDevelopmentsReadCompetencyDevelopmentError = competencyDevelopmentsReadCompetencyDevelopmentErrors[keyof competencyDevelopmentsReadCompetencyDevelopmentErrors];
+
+export type competencyDevelopmentsReadCompetencyDevelopmentResponses = {
+    /**
+     * Successful Response
+     */
+    200: CompetencyDevelopmentPublic;
+};
+
+export type competencyDevelopmentsReadCompetencyDevelopmentResponse = competencyDevelopmentsReadCompetencyDevelopmentResponses[keyof competencyDevelopmentsReadCompetencyDevelopmentResponses];
+
+export type competencyDevelopmentsUpdateCompetencyDevelopmentData = {
+    body: CompetencyDevelopmentUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/competency-developments/{id}';
+};
+
+export type competencyDevelopmentsUpdateCompetencyDevelopmentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type competencyDevelopmentsUpdateCompetencyDevelopmentError = competencyDevelopmentsUpdateCompetencyDevelopmentErrors[keyof competencyDevelopmentsUpdateCompetencyDevelopmentErrors];
+
+export type competencyDevelopmentsUpdateCompetencyDevelopmentResponses = {
+    /**
+     * Successful Response
+     */
+    200: CompetencyDevelopmentPublic;
+};
+
+export type competencyDevelopmentsUpdateCompetencyDevelopmentResponse = competencyDevelopmentsUpdateCompetencyDevelopmentResponses[keyof competencyDevelopmentsUpdateCompetencyDevelopmentResponses];
 
 export type functionalPositionsReadFunctionalPositionsData = {
     body?: never;

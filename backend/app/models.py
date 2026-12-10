@@ -485,3 +485,63 @@ class FunctionalPositionPublic(FunctionalPositionBase):
 class FunctionalPositionsPublic(SQLModel):
     data: list[FunctionalPositionPublic]
     count: int
+
+
+class CompetencyType(StrEnum):
+    workshop = "workshop"
+    seminar = "seminar"
+    bimtek = "bimtek"
+    lainnya = "lainnya"
+
+
+class CompetencyDevelopmentBase(SQLModel):
+    activity_date: date
+    activity_title: str = Field(min_length=1, max_length=255)
+    librarian_name: str = Field(min_length=1, max_length=255)
+    competency_type: CompetencyType
+    organizer: str = Field(min_length=1, max_length=255)
+
+
+class CompetencyDevelopmentCreate(CompetencyDevelopmentBase):
+    pass
+
+
+class CompetencyDevelopmentUpdate(SQLModel):
+    activity_date: date | None = None
+    activity_title: str | None = Field(default=None, min_length=1, max_length=255)
+    librarian_name: str | None = Field(default=None, min_length=1, max_length=255)
+    competency_type: CompetencyType | None = None
+    organizer: str | None = Field(default=None, min_length=1, max_length=255)
+
+
+class CompetencyDevelopment(CompetencyDevelopmentBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    creator_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    competency_type: CompetencyType = Field(
+        sa_column=Column(
+            SAEnum(
+                CompetencyType,
+                name="competencytype",
+                values_callable=lambda cls: [m.value for m in cls],
+            ),
+            nullable=False,
+        )
+    )
+
+
+class CompetencySearchField(StrEnum):
+    librarian_name = "librarian_name"
+    organizer = "organizer"
+
+
+class CompetencyDevelopmentPublic(CompetencyDevelopmentBase):
+    id: uuid.UUID
+    creator_id: uuid.UUID
+    creator_name: str | None = None
+    created_at: datetime | None = None
+
+
+class CompetencyDevelopmentsPublic(SQLModel):
+    data: list[CompetencyDevelopmentPublic]
+    count: int
