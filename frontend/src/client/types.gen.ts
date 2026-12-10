@@ -35,6 +35,72 @@ export type Body_login_login_access_token = {
 };
 
 /**
+ * FunctionalPositionCreate
+ */
+export type FunctionalPositionCreate = {
+    /**
+     * Librarian Name
+     */
+    librarian_name: string;
+    status_jabfung: JabfungStatus;
+    location: LibraryLocation;
+};
+
+/**
+ * FunctionalPositionPublic
+ */
+export type FunctionalPositionPublic = {
+    /**
+     * Librarian Name
+     */
+    librarian_name: string;
+    status_jabfung: JabfungStatus;
+    location: LibraryLocation;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Creator Id
+     */
+    creator_id: string;
+    /**
+     * Creator Name
+     */
+    creator_name?: string | null;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * FunctionalPositionUpdate
+ */
+export type FunctionalPositionUpdate = {
+    /**
+     * Librarian Name
+     */
+    librarian_name?: string | null;
+    status_jabfung?: JabfungStatus | null;
+    location?: LibraryLocation | null;
+};
+
+/**
+ * FunctionalPositionsPublic
+ */
+export type FunctionalPositionsPublic = {
+    /**
+     * Data
+     */
+    data: Array<FunctionalPositionPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
  * HTTPValidationError
  */
 export type HTTPValidationError = {
@@ -162,6 +228,16 @@ export type InformationLiteracyUpdate = {
      */
     training_title?: string | null;
 };
+
+/**
+ * JabfungStatus
+ */
+export type JabfungStatus = 'staff' | 'kepala_unit';
+
+/**
+ * LibraryLocation
+ */
+export type LibraryLocation = 'kampus_1' | 'kampus_2' | 'kampus_3' | 'kedokteran' | 'kampus_4_timur' | 'kampus_4_barat';
 
 /**
  * LibraryOrientationCreate
@@ -839,6 +915,163 @@ export type ValidationError = {
         [key: string]: unknown;
     };
 };
+
+export type functionalPositionsReadFunctionalPositionsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Search
+         */
+        search?: string | null;
+        /**
+         * Status Jabfung
+         */
+        status_jabfung?: JabfungStatus | null;
+    };
+    url: '/api/v1/functional-positions/';
+};
+
+export type functionalPositionsReadFunctionalPositionsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type functionalPositionsReadFunctionalPositionsError = functionalPositionsReadFunctionalPositionsErrors[keyof functionalPositionsReadFunctionalPositionsErrors];
+
+export type functionalPositionsReadFunctionalPositionsResponses = {
+    /**
+     * Successful Response
+     */
+    200: FunctionalPositionsPublic;
+};
+
+export type functionalPositionsReadFunctionalPositionsResponse = functionalPositionsReadFunctionalPositionsResponses[keyof functionalPositionsReadFunctionalPositionsResponses];
+
+export type functionalPositionsCreateFunctionalPositionData = {
+    body: FunctionalPositionCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/functional-positions/';
+};
+
+export type functionalPositionsCreateFunctionalPositionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type functionalPositionsCreateFunctionalPositionError = functionalPositionsCreateFunctionalPositionErrors[keyof functionalPositionsCreateFunctionalPositionErrors];
+
+export type functionalPositionsCreateFunctionalPositionResponses = {
+    /**
+     * Successful Response
+     */
+    200: FunctionalPositionPublic;
+};
+
+export type functionalPositionsCreateFunctionalPositionResponse = functionalPositionsCreateFunctionalPositionResponses[keyof functionalPositionsCreateFunctionalPositionResponses];
+
+export type functionalPositionsDeleteFunctionalPositionData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/functional-positions/{id}';
+};
+
+export type functionalPositionsDeleteFunctionalPositionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type functionalPositionsDeleteFunctionalPositionError = functionalPositionsDeleteFunctionalPositionErrors[keyof functionalPositionsDeleteFunctionalPositionErrors];
+
+export type functionalPositionsDeleteFunctionalPositionResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type functionalPositionsDeleteFunctionalPositionResponse = functionalPositionsDeleteFunctionalPositionResponses[keyof functionalPositionsDeleteFunctionalPositionResponses];
+
+export type functionalPositionsReadFunctionalPositionData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/functional-positions/{id}';
+};
+
+export type functionalPositionsReadFunctionalPositionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type functionalPositionsReadFunctionalPositionError = functionalPositionsReadFunctionalPositionErrors[keyof functionalPositionsReadFunctionalPositionErrors];
+
+export type functionalPositionsReadFunctionalPositionResponses = {
+    /**
+     * Successful Response
+     */
+    200: FunctionalPositionPublic;
+};
+
+export type functionalPositionsReadFunctionalPositionResponse = functionalPositionsReadFunctionalPositionResponses[keyof functionalPositionsReadFunctionalPositionResponses];
+
+export type functionalPositionsUpdateFunctionalPositionData = {
+    body: FunctionalPositionUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/functional-positions/{id}';
+};
+
+export type functionalPositionsUpdateFunctionalPositionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type functionalPositionsUpdateFunctionalPositionError = functionalPositionsUpdateFunctionalPositionErrors[keyof functionalPositionsUpdateFunctionalPositionErrors];
+
+export type functionalPositionsUpdateFunctionalPositionResponses = {
+    /**
+     * Successful Response
+     */
+    200: FunctionalPositionPublic;
+};
+
+export type functionalPositionsUpdateFunctionalPositionResponse = functionalPositionsUpdateFunctionalPositionResponses[keyof functionalPositionsUpdateFunctionalPositionResponses];
 
 export type informationLiteraciesReadInformationLiteraciesData = {
     body?: never;

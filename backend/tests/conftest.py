@@ -8,6 +8,7 @@ from app.core.config import settings
 from app.core.db import engine, init_db
 from app.main import app
 from app.models import (
+    FunctionalPosition,
     InformationLiteracy,
     LibraryOrientation,
     Repository,
@@ -33,6 +34,8 @@ def db() -> Generator[Session]:
         statement = delete(LibraryOrientation)
         session.execute(statement)
         statement = delete(InformationLiteracy)
+        session.execute(statement)
+        statement = delete(FunctionalPosition)
         session.execute(statement)
         statement = delete(User)
         session.execute(statement)

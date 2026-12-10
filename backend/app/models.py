@@ -417,3 +417,71 @@ class InformationLiteracyPublic(InformationLiteracyBase):
 class InformationLiteraciesPublic(SQLModel):
     data: list[InformationLiteracyPublic]
     count: int
+
+
+class JabfungStatus(StrEnum):
+    staff = "staff"
+    kepala_unit = "kepala_unit"
+
+
+class LibraryLocation(StrEnum):
+    kampus_1 = "kampus_1"
+    kampus_2 = "kampus_2"
+    kampus_3 = "kampus_3"
+    kedokteran = "kedokteran"
+    kampus_4_timur = "kampus_4_timur"
+    kampus_4_barat = "kampus_4_barat"
+
+
+class FunctionalPositionBase(SQLModel):
+    librarian_name: str = Field(min_length=1, max_length=255)
+    status_jabfung: JabfungStatus
+    location: LibraryLocation
+
+
+class FunctionalPositionCreate(FunctionalPositionBase):
+    pass
+
+
+class FunctionalPositionUpdate(SQLModel):
+    librarian_name: str | None = Field(default=None, min_length=1, max_length=255)
+    status_jabfung: JabfungStatus | None = None
+    location: LibraryLocation | None = None
+
+
+class FunctionalPosition(FunctionalPositionBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    creator_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    status_jabfung: JabfungStatus = Field(
+        sa_column=Column(
+            SAEnum(
+                JabfungStatus,
+                name="jabfungstatus",
+                values_callable=lambda cls: [m.value for m in cls],
+            ),
+            nullable=False,
+        )
+    )
+    location: LibraryLocation = Field(
+        sa_column=Column(
+            SAEnum(
+                LibraryLocation,
+                name="librarylocation",
+                values_callable=lambda cls: [m.value for m in cls],
+            ),
+            nullable=False,
+        )
+    )
+
+
+class FunctionalPositionPublic(FunctionalPositionBase):
+    id: uuid.UUID
+    creator_id: uuid.UUID
+    creator_name: str | None = None
+    created_at: datetime | None = None
+
+
+class FunctionalPositionsPublic(SQLModel):
+    data: list[FunctionalPositionPublic]
+    count: int

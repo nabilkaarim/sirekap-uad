@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { informationLiteraciesCreateInformationLiteracyData, informationLiteraciesCreateInformationLiteracyErrors, informationLiteraciesCreateInformationLiteracyResponses, informationLiteraciesDeleteInformationLiteracyData, informationLiteraciesDeleteInformationLiteracyErrors, informationLiteraciesDeleteInformationLiteracyResponses, informationLiteraciesReadInformationLiteraciesData, informationLiteraciesReadInformationLiteraciesErrors, informationLiteraciesReadInformationLiteraciesResponses, informationLiteraciesReadInformationLiteracyData, informationLiteraciesReadInformationLiteracyErrors, informationLiteraciesReadInformationLiteracyResponses, informationLiteraciesUpdateInformationLiteracyData, informationLiteraciesUpdateInformationLiteracyErrors, informationLiteraciesUpdateInformationLiteracyResponses, libraryOrientationsCreateLibraryOrientationData, libraryOrientationsCreateLibraryOrientationErrors, libraryOrientationsCreateLibraryOrientationResponses, libraryOrientationsDeleteLibraryOrientationData, libraryOrientationsDeleteLibraryOrientationErrors, libraryOrientationsDeleteLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationData, libraryOrientationsReadLibraryOrientationErrors, libraryOrientationsReadLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationsData, libraryOrientationsReadLibraryOrientationsErrors, libraryOrientationsReadLibraryOrientationsResponses, libraryOrientationsUpdateLibraryOrientationData, libraryOrientationsUpdateLibraryOrientationErrors, libraryOrientationsUpdateLibraryOrientationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, roomReservationsCreateRoomReservationData, roomReservationsCreateRoomReservationErrors, roomReservationsCreateRoomReservationResponses, roomReservationsDeleteRoomReservationData, roomReservationsDeleteRoomReservationErrors, roomReservationsDeleteRoomReservationResponses, roomReservationsReadRoomReservationData, roomReservationsReadRoomReservationErrors, roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationsData, roomReservationsReadRoomReservationsErrors, roomReservationsReadRoomReservationsResponses, roomReservationsUpdateRoomReservationData, roomReservationsUpdateRoomReservationErrors, roomReservationsUpdateRoomReservationResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { functionalPositionsCreateFunctionalPositionData, functionalPositionsCreateFunctionalPositionErrors, functionalPositionsCreateFunctionalPositionResponses, functionalPositionsDeleteFunctionalPositionData, functionalPositionsDeleteFunctionalPositionErrors, functionalPositionsDeleteFunctionalPositionResponses, functionalPositionsReadFunctionalPositionData, functionalPositionsReadFunctionalPositionErrors, functionalPositionsReadFunctionalPositionResponses, functionalPositionsReadFunctionalPositionsData, functionalPositionsReadFunctionalPositionsErrors, functionalPositionsReadFunctionalPositionsResponses, functionalPositionsUpdateFunctionalPositionData, functionalPositionsUpdateFunctionalPositionErrors, functionalPositionsUpdateFunctionalPositionResponses, informationLiteraciesCreateInformationLiteracyData, informationLiteraciesCreateInformationLiteracyErrors, informationLiteraciesCreateInformationLiteracyResponses, informationLiteraciesDeleteInformationLiteracyData, informationLiteraciesDeleteInformationLiteracyErrors, informationLiteraciesDeleteInformationLiteracyResponses, informationLiteraciesReadInformationLiteraciesData, informationLiteraciesReadInformationLiteraciesErrors, informationLiteraciesReadInformationLiteraciesResponses, informationLiteraciesReadInformationLiteracyData, informationLiteraciesReadInformationLiteracyErrors, informationLiteraciesReadInformationLiteracyResponses, informationLiteraciesUpdateInformationLiteracyData, informationLiteraciesUpdateInformationLiteracyErrors, informationLiteraciesUpdateInformationLiteracyResponses, libraryOrientationsCreateLibraryOrientationData, libraryOrientationsCreateLibraryOrientationErrors, libraryOrientationsCreateLibraryOrientationResponses, libraryOrientationsDeleteLibraryOrientationData, libraryOrientationsDeleteLibraryOrientationErrors, libraryOrientationsDeleteLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationData, libraryOrientationsReadLibraryOrientationErrors, libraryOrientationsReadLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationsData, libraryOrientationsReadLibraryOrientationsErrors, libraryOrientationsReadLibraryOrientationsResponses, libraryOrientationsUpdateLibraryOrientationData, libraryOrientationsUpdateLibraryOrientationErrors, libraryOrientationsUpdateLibraryOrientationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, roomReservationsCreateRoomReservationData, roomReservationsCreateRoomReservationErrors, roomReservationsCreateRoomReservationResponses, roomReservationsDeleteRoomReservationData, roomReservationsDeleteRoomReservationErrors, roomReservationsDeleteRoomReservationResponses, roomReservationsReadRoomReservationData, roomReservationsReadRoomReservationErrors, roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationsData, roomReservationsReadRoomReservationsErrors, roomReservationsReadRoomReservationsResponses, roomReservationsUpdateRoomReservationData, roomReservationsUpdateRoomReservationErrors, roomReservationsUpdateRoomReservationResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,86 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: Record<string, unknown>;
 };
+
+export class FunctionalPositionsService {
+    /**
+     * Read Functional Positions
+     *
+     * Retrieve functional position records. Any authenticated staff member can read all records.
+     */
+    public static readFunctionalPositions<ThrowOnError extends boolean = true>(options?: Options<functionalPositionsReadFunctionalPositionsData, ThrowOnError>) {
+        return (options?.client ?? client).get<functionalPositionsReadFunctionalPositionsResponses, functionalPositionsReadFunctionalPositionsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/functional-positions/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Functional Position
+     *
+     * Create a new functional position record. The logged-in user is stored as the creator.
+     */
+    public static createFunctionalPosition<ThrowOnError extends boolean = true>(options: Options<functionalPositionsCreateFunctionalPositionData, ThrowOnError>) {
+        return (options.client ?? client).post<functionalPositionsCreateFunctionalPositionResponses, functionalPositionsCreateFunctionalPositionErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/functional-positions/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Functional Position
+     *
+     * Delete a functional position record. Any authenticated staff member can delete any record.
+     */
+    public static deleteFunctionalPosition<ThrowOnError extends boolean = true>(options: Options<functionalPositionsDeleteFunctionalPositionData, ThrowOnError>) {
+        return (options.client ?? client).delete<functionalPositionsDeleteFunctionalPositionResponses, functionalPositionsDeleteFunctionalPositionErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/functional-positions/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Functional Position
+     *
+     * Get a functional position record by ID.
+     */
+    public static readFunctionalPosition<ThrowOnError extends boolean = true>(options: Options<functionalPositionsReadFunctionalPositionData, ThrowOnError>) {
+        return (options.client ?? client).get<functionalPositionsReadFunctionalPositionResponses, functionalPositionsReadFunctionalPositionErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/functional-positions/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Functional Position
+     *
+     * Update a functional position record. Any authenticated staff member can edit any record.
+     */
+    public static updateFunctionalPosition<ThrowOnError extends boolean = true>(options: Options<functionalPositionsUpdateFunctionalPositionData, ThrowOnError>) {
+        return (options.client ?? client).patch<functionalPositionsUpdateFunctionalPositionResponses, functionalPositionsUpdateFunctionalPositionErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/functional-positions/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
 
 export class InformationLiteraciesService {
     /**

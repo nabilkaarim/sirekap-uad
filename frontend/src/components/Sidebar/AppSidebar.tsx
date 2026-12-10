@@ -1,4 +1,4 @@
-import { GraduationCap, Home, Layers, Users } from "lucide-react"
+import { Briefcase, GraduationCap, Home, Layers, Users } from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -27,6 +27,11 @@ const baseItems: Item[] = [
   { icon: Home, title: "Dashboard", path: "/" },
   { icon: Layers, title: "Layanan", children: serviceItems },
   { icon: GraduationCap, title: "Pelatihan", children: trainingItems },
+  {
+    icon: Briefcase,
+    title: "Jabatan Fungsional",
+    path: "/functional-positions",
+  },
 ]
 
 export function AppSidebar() {
