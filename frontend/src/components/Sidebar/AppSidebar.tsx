@@ -1,4 +1,11 @@
-import { CalendarDays, FileSearch, Home, LibraryBig, Users } from "lucide-react"
+import {
+  CalendarDays,
+  FileSearch,
+  GraduationCap,
+  Home,
+  LibraryBig,
+  Users,
+} from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -17,6 +24,11 @@ const baseItems: Item[] = [
   { icon: LibraryBig, title: "Repositori", path: "/repositories" },
   { icon: FileSearch, title: "Cek Similarity", path: "/similarity-checks" },
   { icon: CalendarDays, title: "Reservasi Ruang", path: "/room-reservations" },
+  {
+    icon: GraduationCap,
+    title: "Orientasi Perpustakaan",
+    path: "/library-orientations",
+  },
 ]
 
 export function AppSidebar() {

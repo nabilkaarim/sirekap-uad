@@ -15,6 +15,7 @@ import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
+import { Route as LayoutLibraryOrientationsRouteImport } from './routes/_layout/library-orientations'
 import { Route as LayoutRepositoriesRouteImport } from './routes/_layout/repositories'
 import { Route as LayoutRoomReservationsRouteImport } from './routes/_layout/room-reservations'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
@@ -49,6 +50,12 @@ const LayoutAdminRoute = LayoutAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutLibraryOrientationsRoute =
+  LayoutLibraryOrientationsRouteImport.update({
+    id: '/library-orientations',
+    path: '/library-orientations',
+    getParentRoute: () => LayoutRoute,
+  } as any)
 const LayoutRepositoriesRoute = LayoutRepositoriesRouteImport.update({
   id: '/repositories',
   path: '/repositories',
@@ -76,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof LayoutAdminRoute
+  '/library-orientations': typeof LayoutLibraryOrientationsRoute
   '/repositories': typeof LayoutRepositoriesRoute
   '/room-reservations': typeof LayoutRoomReservationsRoute
   '/settings': typeof LayoutSettingsRoute
@@ -86,6 +94,7 @@ export interface FileRoutesByTo {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof LayoutAdminRoute
+  '/library-orientations': typeof LayoutLibraryOrientationsRoute
   '/repositories': typeof LayoutRepositoriesRoute
   '/room-reservations': typeof LayoutRoomReservationsRoute
   '/settings': typeof LayoutSettingsRoute
@@ -99,6 +108,7 @@ export interface FileRoutesById {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_layout/admin': typeof LayoutAdminRoute
+  '/_layout/library-orientations': typeof LayoutLibraryOrientationsRoute
   '/_layout/repositories': typeof LayoutRepositoriesRoute
   '/_layout/room-reservations': typeof LayoutRoomReservationsRoute
   '/_layout/settings': typeof LayoutSettingsRoute
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/admin'
+    | '/library-orientations'
     | '/repositories'
     | '/room-reservations'
     | '/settings'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/admin'
+    | '/library-orientations'
     | '/repositories'
     | '/room-reservations'
     | '/settings'
@@ -135,6 +147,7 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/_layout/admin'
+    | '/_layout/library-orientations'
     | '/_layout/repositories'
     | '/_layout/room-reservations'
     | '/_layout/settings'
@@ -193,6 +206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAdminRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/library-orientations': {
+      id: '/_layout/library-orientations'
+      path: '/library-orientations'
+      fullPath: '/library-orientations'
+      preLoaderRoute: typeof LayoutLibraryOrientationsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/repositories': {
       id: '/_layout/repositories'
       path: '/repositories'
@@ -226,6 +246,7 @@ declare module '@tanstack/react-router' {
 
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
+  LayoutLibraryOrientationsRoute: typeof LayoutLibraryOrientationsRoute
   LayoutRepositoriesRoute: typeof LayoutRepositoriesRoute
   LayoutRoomReservationsRoute: typeof LayoutRoomReservationsRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
@@ -235,6 +256,7 @@ interface LayoutRouteChildren {
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
+  LayoutLibraryOrientationsRoute: LayoutLibraryOrientationsRoute,
   LayoutRepositoriesRoute: LayoutRepositoriesRoute,
   LayoutRoomReservationsRoute: LayoutRoomReservationsRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,

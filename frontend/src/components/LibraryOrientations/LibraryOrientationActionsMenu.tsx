@@ -1,0 +1,42 @@
+import { EllipsisVertical } from "lucide-react"
+import { useState } from "react"
+
+import type { LibraryOrientationPublic } from "@/client"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import DeleteLibraryOrientation from "./DeleteLibraryOrientation"
+import EditLibraryOrientation from "./EditLibraryOrientation"
+
+interface LibraryOrientationActionsMenuProps {
+  orientation: LibraryOrientationPublic
+}
+
+export const LibraryOrientationActionsMenu = ({
+  orientation,
+}: LibraryOrientationActionsMenuProps) => {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <EllipsisVertical />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <EditLibraryOrientation
+          orientation={orientation}
+          onSuccess={() => setOpen(false)}
+        />
+        <DeleteLibraryOrientation
+          id={orientation.id}
+          onSuccess={() => setOpen(false)}
+        />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}

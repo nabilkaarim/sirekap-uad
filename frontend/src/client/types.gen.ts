@@ -45,6 +45,110 @@ export type HTTPValidationError = {
 };
 
 /**
+ * LibraryOrientationCreate
+ */
+export type LibraryOrientationCreate = {
+    /**
+     * Orientation Date
+     */
+    orientation_date: string;
+    /**
+     * Orientation Title
+     */
+    orientation_title: string;
+    method: OrientationMethod;
+    /**
+     * Speaker Name
+     */
+    speaker_name: string;
+    /**
+     * Number Of Participants
+     */
+    number_of_participants: number;
+};
+
+/**
+ * LibraryOrientationPublic
+ */
+export type LibraryOrientationPublic = {
+    /**
+     * Orientation Date
+     */
+    orientation_date: string;
+    /**
+     * Orientation Title
+     */
+    orientation_title: string;
+    method: OrientationMethod;
+    /**
+     * Speaker Name
+     */
+    speaker_name: string;
+    /**
+     * Number Of Participants
+     */
+    number_of_participants: number;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Creator Id
+     */
+    creator_id: string;
+    /**
+     * Creator Name
+     */
+    creator_name?: string | null;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * LibraryOrientationSearchField
+ */
+export type LibraryOrientationSearchField = 'speaker_name' | 'orientation_title';
+
+/**
+ * LibraryOrientationUpdate
+ */
+export type LibraryOrientationUpdate = {
+    /**
+     * Orientation Date
+     */
+    orientation_date?: string | null;
+    /**
+     * Orientation Title
+     */
+    orientation_title?: string | null;
+    method?: OrientationMethod | null;
+    /**
+     * Speaker Name
+     */
+    speaker_name?: string | null;
+    /**
+     * Number Of Participants
+     */
+    number_of_participants?: number | null;
+};
+
+/**
+ * LibraryOrientationsPublic
+ */
+export type LibraryOrientationsPublic = {
+    /**
+     * Data
+     */
+    data: Array<LibraryOrientationPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
  * ManuscriptType
  */
 export type ManuscriptType = 'skripsi' | 'thesis' | 'disertasi';
@@ -72,6 +176,11 @@ export type NewPassword = {
      */
     new_password: string;
 };
+
+/**
+ * OrientationMethod
+ */
+export type OrientationMethod = 'online' | 'offline';
 
 /**
  * PrivateUserCreate
@@ -606,6 +715,172 @@ export type ValidationError = {
         [key: string]: unknown;
     };
 };
+
+export type libraryOrientationsReadLibraryOrientationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Search
+         */
+        search?: string | null;
+        search_field?: LibraryOrientationSearchField;
+        /**
+         * Method
+         */
+        method?: OrientationMethod | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
+    };
+    url: '/api/v1/library-orientations/';
+};
+
+export type libraryOrientationsReadLibraryOrientationsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type libraryOrientationsReadLibraryOrientationsError = libraryOrientationsReadLibraryOrientationsErrors[keyof libraryOrientationsReadLibraryOrientationsErrors];
+
+export type libraryOrientationsReadLibraryOrientationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibraryOrientationsPublic;
+};
+
+export type libraryOrientationsReadLibraryOrientationsResponse = libraryOrientationsReadLibraryOrientationsResponses[keyof libraryOrientationsReadLibraryOrientationsResponses];
+
+export type libraryOrientationsCreateLibraryOrientationData = {
+    body: LibraryOrientationCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/library-orientations/';
+};
+
+export type libraryOrientationsCreateLibraryOrientationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type libraryOrientationsCreateLibraryOrientationError = libraryOrientationsCreateLibraryOrientationErrors[keyof libraryOrientationsCreateLibraryOrientationErrors];
+
+export type libraryOrientationsCreateLibraryOrientationResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibraryOrientationPublic;
+};
+
+export type libraryOrientationsCreateLibraryOrientationResponse = libraryOrientationsCreateLibraryOrientationResponses[keyof libraryOrientationsCreateLibraryOrientationResponses];
+
+export type libraryOrientationsDeleteLibraryOrientationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/library-orientations/{id}';
+};
+
+export type libraryOrientationsDeleteLibraryOrientationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type libraryOrientationsDeleteLibraryOrientationError = libraryOrientationsDeleteLibraryOrientationErrors[keyof libraryOrientationsDeleteLibraryOrientationErrors];
+
+export type libraryOrientationsDeleteLibraryOrientationResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type libraryOrientationsDeleteLibraryOrientationResponse = libraryOrientationsDeleteLibraryOrientationResponses[keyof libraryOrientationsDeleteLibraryOrientationResponses];
+
+export type libraryOrientationsReadLibraryOrientationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/library-orientations/{id}';
+};
+
+export type libraryOrientationsReadLibraryOrientationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type libraryOrientationsReadLibraryOrientationError = libraryOrientationsReadLibraryOrientationErrors[keyof libraryOrientationsReadLibraryOrientationErrors];
+
+export type libraryOrientationsReadLibraryOrientationResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibraryOrientationPublic;
+};
+
+export type libraryOrientationsReadLibraryOrientationResponse = libraryOrientationsReadLibraryOrientationResponses[keyof libraryOrientationsReadLibraryOrientationResponses];
+
+export type libraryOrientationsUpdateLibraryOrientationData = {
+    body: LibraryOrientationUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/library-orientations/{id}';
+};
+
+export type libraryOrientationsUpdateLibraryOrientationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type libraryOrientationsUpdateLibraryOrientationError = libraryOrientationsUpdateLibraryOrientationErrors[keyof libraryOrientationsUpdateLibraryOrientationErrors];
+
+export type libraryOrientationsUpdateLibraryOrientationResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibraryOrientationPublic;
+};
+
+export type libraryOrientationsUpdateLibraryOrientationResponse = libraryOrientationsUpdateLibraryOrientationResponses[keyof libraryOrientationsUpdateLibraryOrientationResponses];
 
 export type loginLoginAccessTokenData = {
     body: Body_login_login_access_token;
