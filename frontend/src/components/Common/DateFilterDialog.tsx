@@ -67,10 +67,7 @@ export function DateFilterDialog({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <label
-              className="text-sm font-medium"
-              htmlFor="filter-date-from"
-            >
+            <label className="text-sm font-medium" htmlFor="filter-date-from">
               Dari Tanggal
             </label>
             <Input

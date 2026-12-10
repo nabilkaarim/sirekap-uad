@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_layout/room-reservations")({
   head: () => ({
     meta: [
       {
-        title: "Reservasi Ruang - Sistem Rekap Perpustakaan UAD",
+        title: "Peminjaman Ruangan - Sistem Rekap Perpustakaan UAD",
       },
     ],
   }),
@@ -123,7 +123,9 @@ function RoomReservations() {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Reservasi Ruang</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            Peminjaman Ruangan
+          </h1>
           <p className="text-muted-foreground">
             Rekap pemesanan ruang perpustakaan
           </p>

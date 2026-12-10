@@ -67,7 +67,7 @@ const DeleteRoomReservation = ({
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Hapus Data Reservasi Ruang</DialogTitle>
+            <DialogTitle>Hapus Data Peminjaman Ruangan</DialogTitle>
             <DialogDescription>
               Data ini akan dihapus permanen. Apakah Anda yakin? Tindakan ini
               tidak dapat dibatalkan.

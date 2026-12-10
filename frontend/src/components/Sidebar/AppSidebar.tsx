@@ -1,11 +1,4 @@
-import {
-  CalendarDays,
-  FileSearch,
-  GraduationCap,
-  Home,
-  LibraryBig,
-  Users,
-} from "lucide-react"
+import { GraduationCap, Home, Layers, Users } from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -16,19 +9,24 @@ import {
   SidebarHeader,
 } from "@/components/ui/sidebar"
 import useAuth from "@/hooks/useAuth"
-import { type Item, Main } from "./Main"
+import { type Item, Main, type NavSubItem } from "./Main"
 import { User } from "./User"
+
+const serviceItems: NavSubItem[] = [
+  { title: "Cek Similarity", path: "/similarity-checks" },
+  { title: "Repositori", path: "/repositories" },
+  { title: "Peminjaman Ruangan", path: "/room-reservations" },
+]
+
+const trainingItems: NavSubItem[] = [
+  { title: "Library Orientation", path: "/library-orientations" },
+  { title: "Literasi Informasi", path: "/information-literacies" },
+]
 
 const baseItems: Item[] = [
   { icon: Home, title: "Dashboard", path: "/" },
-  { icon: LibraryBig, title: "Repositori", path: "/repositories" },
-  { icon: FileSearch, title: "Cek Similarity", path: "/similarity-checks" },
-  { icon: CalendarDays, title: "Reservasi Ruang", path: "/room-reservations" },
-  {
-    icon: GraduationCap,
-    title: "Orientasi Perpustakaan",
-    path: "/library-orientations",
-  },
+  { icon: Layers, title: "Layanan", children: serviceItems },
+  { icon: GraduationCap, title: "Pelatihan", children: trainingItems },
 ]
 
 export function AppSidebar() {

@@ -44,7 +44,7 @@ function Dashboard() {
         <Button asChild variant="outline">
           <Link to="/room-reservations">
             <CalendarDays className="mr-2 size-4" />
-            Buka Reservasi Ruang
+            Buka Peminjaman Ruangan
           </Link>
         </Button>
       </div>

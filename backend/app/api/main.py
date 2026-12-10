@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.routes import (
+    information_literacies,
     library_orientations,
     login,
     private,
@@ -13,6 +14,7 @@ from app.api.routes import (
 from app.core.config import settings
 
 api_router = APIRouter()
+api_router.include_router(information_literacies.router)
 api_router.include_router(library_orientations.router)
 api_router.include_router(login.router)
 api_router.include_router(users.router)

@@ -98,7 +98,7 @@ const EditRoomReservation = ({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <DialogHeader>
-              <DialogTitle>Edit Data Reservasi Ruang</DialogTitle>
+              <DialogTitle>Edit Data Peminjaman Ruangan</DialogTitle>
               <DialogDescription>
                 Perbarui detail pemesanan ruang perpustakaan.
               </DialogDescription>

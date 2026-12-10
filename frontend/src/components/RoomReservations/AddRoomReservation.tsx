@@ -88,7 +88,7 @@ const AddRoomReservation = () => {
         className="sm:max-w-[min(720px,calc(100%-2rem))] max-h-[90vh] overflow-y-auto px-8"
       >
         <DialogHeader>
-          <DialogTitle>Tambah Data Reservasi Ruang</DialogTitle>
+          <DialogTitle>Tambah Data Peminjaman Ruangan</DialogTitle>
           <DialogDescription>
             Isi detail pemesanan ruang perpustakaan.
           </DialogDescription>

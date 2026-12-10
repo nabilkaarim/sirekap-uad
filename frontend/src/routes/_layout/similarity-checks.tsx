@@ -110,10 +110,7 @@ function SimilarityChecks() {
   const [draftFilters, setDraftFilters] = useState<Filters>(emptyFilters)
   const { studyPrograms } = useStudyProgramSuggestions()
 
-  const updateDraft = <K extends keyof Filters>(
-    key: K,
-    value: Filters[K],
-  ) => {
+  const updateDraft = <K extends keyof Filters>(key: K, value: Filters[K]) => {
     setDraftFilters((current) => ({ ...current, [key]: value }))
   }
 

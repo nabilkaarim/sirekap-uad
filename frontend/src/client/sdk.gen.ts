@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { libraryOrientationsCreateLibraryOrientationData, libraryOrientationsCreateLibraryOrientationErrors, libraryOrientationsCreateLibraryOrientationResponses, libraryOrientationsDeleteLibraryOrientationData, libraryOrientationsDeleteLibraryOrientationErrors, libraryOrientationsDeleteLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationData, libraryOrientationsReadLibraryOrientationErrors, libraryOrientationsReadLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationsData, libraryOrientationsReadLibraryOrientationsErrors, libraryOrientationsReadLibraryOrientationsResponses, libraryOrientationsUpdateLibraryOrientationData, libraryOrientationsUpdateLibraryOrientationErrors, libraryOrientationsUpdateLibraryOrientationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, roomReservationsCreateRoomReservationData, roomReservationsCreateRoomReservationErrors, roomReservationsCreateRoomReservationResponses, roomReservationsDeleteRoomReservationData, roomReservationsDeleteRoomReservationErrors, roomReservationsDeleteRoomReservationResponses, roomReservationsReadRoomReservationData, roomReservationsReadRoomReservationErrors, roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationsData, roomReservationsReadRoomReservationsErrors, roomReservationsReadRoomReservationsResponses, roomReservationsUpdateRoomReservationData, roomReservationsUpdateRoomReservationErrors, roomReservationsUpdateRoomReservationResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { informationLiteraciesCreateInformationLiteracyData, informationLiteraciesCreateInformationLiteracyErrors, informationLiteraciesCreateInformationLiteracyResponses, informationLiteraciesDeleteInformationLiteracyData, informationLiteraciesDeleteInformationLiteracyErrors, informationLiteraciesDeleteInformationLiteracyResponses, informationLiteraciesReadInformationLiteraciesData, informationLiteraciesReadInformationLiteraciesErrors, informationLiteraciesReadInformationLiteraciesResponses, informationLiteraciesReadInformationLiteracyData, informationLiteraciesReadInformationLiteracyErrors, informationLiteraciesReadInformationLiteracyResponses, informationLiteraciesUpdateInformationLiteracyData, informationLiteraciesUpdateInformationLiteracyErrors, informationLiteraciesUpdateInformationLiteracyResponses, libraryOrientationsCreateLibraryOrientationData, libraryOrientationsCreateLibraryOrientationErrors, libraryOrientationsCreateLibraryOrientationResponses, libraryOrientationsDeleteLibraryOrientationData, libraryOrientationsDeleteLibraryOrientationErrors, libraryOrientationsDeleteLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationData, libraryOrientationsReadLibraryOrientationErrors, libraryOrientationsReadLibraryOrientationResponses, libraryOrientationsReadLibraryOrientationsData, libraryOrientationsReadLibraryOrientationsErrors, libraryOrientationsReadLibraryOrientationsResponses, libraryOrientationsUpdateLibraryOrientationData, libraryOrientationsUpdateLibraryOrientationErrors, libraryOrientationsUpdateLibraryOrientationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, repositoriesCreateRepositoryData, repositoriesCreateRepositoryErrors, repositoriesCreateRepositoryResponses, repositoriesDeleteRepositoryData, repositoriesDeleteRepositoryErrors, repositoriesDeleteRepositoryResponses, repositoriesReadRepositoriesData, repositoriesReadRepositoriesErrors, repositoriesReadRepositoriesResponses, repositoriesReadRepositoryData, repositoriesReadRepositoryErrors, repositoriesReadRepositoryResponses, repositoriesUpdateRepositoryData, repositoriesUpdateRepositoryErrors, repositoriesUpdateRepositoryResponses, roomReservationsCreateRoomReservationData, roomReservationsCreateRoomReservationErrors, roomReservationsCreateRoomReservationResponses, roomReservationsDeleteRoomReservationData, roomReservationsDeleteRoomReservationErrors, roomReservationsDeleteRoomReservationResponses, roomReservationsReadRoomReservationData, roomReservationsReadRoomReservationErrors, roomReservationsReadRoomReservationResponses, roomReservationsReadRoomReservationsData, roomReservationsReadRoomReservationsErrors, roomReservationsReadRoomReservationsResponses, roomReservationsUpdateRoomReservationData, roomReservationsUpdateRoomReservationErrors, roomReservationsUpdateRoomReservationResponses, similarityChecksCreateSimilarityCheckData, similarityChecksCreateSimilarityCheckErrors, similarityChecksCreateSimilarityCheckResponses, similarityChecksDeleteSimilarityCheckData, similarityChecksDeleteSimilarityCheckErrors, similarityChecksDeleteSimilarityCheckResponses, similarityChecksReadSimilarityCheckData, similarityChecksReadSimilarityCheckErrors, similarityChecksReadSimilarityCheckResponses, similarityChecksReadSimilarityChecksData, similarityChecksReadSimilarityChecksErrors, similarityChecksReadSimilarityChecksResponses, similarityChecksUpdateSimilarityCheckData, similarityChecksUpdateSimilarityCheckErrors, similarityChecksUpdateSimilarityCheckResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,86 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: Record<string, unknown>;
 };
+
+export class InformationLiteraciesService {
+    /**
+     * Read Information Literacies
+     *
+     * Retrieve information literacy records. Any authenticated staff member can read all records.
+     */
+    public static readInformationLiteracies<ThrowOnError extends boolean = true>(options?: Options<informationLiteraciesReadInformationLiteraciesData, ThrowOnError>) {
+        return (options?.client ?? client).get<informationLiteraciesReadInformationLiteraciesResponses, informationLiteraciesReadInformationLiteraciesErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/information-literacies/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Information Literacy
+     *
+     * Create a new information literacy record. The logged-in user is stored as the creator.
+     */
+    public static createInformationLiteracy<ThrowOnError extends boolean = true>(options: Options<informationLiteraciesCreateInformationLiteracyData, ThrowOnError>) {
+        return (options.client ?? client).post<informationLiteraciesCreateInformationLiteracyResponses, informationLiteraciesCreateInformationLiteracyErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/information-literacies/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Information Literacy
+     *
+     * Delete an information literacy record. Any authenticated staff member can delete any record.
+     */
+    public static deleteInformationLiteracy<ThrowOnError extends boolean = true>(options: Options<informationLiteraciesDeleteInformationLiteracyData, ThrowOnError>) {
+        return (options.client ?? client).delete<informationLiteraciesDeleteInformationLiteracyResponses, informationLiteraciesDeleteInformationLiteracyErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/information-literacies/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Information Literacy
+     *
+     * Get an information literacy record by ID.
+     */
+    public static readInformationLiteracy<ThrowOnError extends boolean = true>(options: Options<informationLiteraciesReadInformationLiteracyData, ThrowOnError>) {
+        return (options.client ?? client).get<informationLiteraciesReadInformationLiteracyResponses, informationLiteraciesReadInformationLiteracyErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/information-literacies/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Information Literacy
+     *
+     * Update an information literacy record. Any authenticated staff member can edit any record.
+     */
+    public static updateInformationLiteracy<ThrowOnError extends boolean = true>(options: Options<informationLiteraciesUpdateInformationLiteracyData, ThrowOnError>) {
+        return (options.client ?? client).patch<informationLiteraciesUpdateInformationLiteracyResponses, informationLiteraciesUpdateInformationLiteracyErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/information-literacies/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
 
 export class LibraryOrientationsService {
     /**

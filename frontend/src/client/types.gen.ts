@@ -45,6 +45,125 @@ export type HTTPValidationError = {
 };
 
 /**
+ * InformationLiteraciesPublic
+ */
+export type InformationLiteraciesPublic = {
+    /**
+     * Data
+     */
+    data: Array<InformationLiteracyPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * InformationLiteracyCreate
+ */
+export type InformationLiteracyCreate = {
+    /**
+     * Implementation Date
+     */
+    implementation_date: string;
+    training_type: TrainingType;
+    method: OrientationMethod;
+    /**
+     * Material Type
+     */
+    material_type: string;
+    /**
+     * Speaker Name
+     */
+    speaker_name: string;
+    /**
+     * Number Of Participants
+     */
+    number_of_participants: number;
+    /**
+     * Training Title
+     */
+    training_title: string;
+};
+
+/**
+ * InformationLiteracyPublic
+ */
+export type InformationLiteracyPublic = {
+    /**
+     * Implementation Date
+     */
+    implementation_date: string;
+    training_type: TrainingType;
+    method: OrientationMethod;
+    /**
+     * Material Type
+     */
+    material_type: string;
+    /**
+     * Speaker Name
+     */
+    speaker_name: string;
+    /**
+     * Number Of Participants
+     */
+    number_of_participants: number;
+    /**
+     * Training Title
+     */
+    training_title: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Creator Id
+     */
+    creator_id: string;
+    /**
+     * Creator Name
+     */
+    creator_name?: string | null;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * InformationLiteracySearchField
+ */
+export type InformationLiteracySearchField = 'speaker_name' | 'training_title';
+
+/**
+ * InformationLiteracyUpdate
+ */
+export type InformationLiteracyUpdate = {
+    /**
+     * Implementation Date
+     */
+    implementation_date?: string | null;
+    training_type?: TrainingType | null;
+    method?: OrientationMethod | null;
+    /**
+     * Material Type
+     */
+    material_type?: string | null;
+    /**
+     * Speaker Name
+     */
+    speaker_name?: string | null;
+    /**
+     * Number Of Participants
+     */
+    number_of_participants?: number | null;
+    /**
+     * Training Title
+     */
+    training_title?: string | null;
+};
+
+/**
  * LibraryOrientationCreate
  */
 export type LibraryOrientationCreate = {
@@ -565,6 +684,11 @@ export type Token = {
 };
 
 /**
+ * TrainingType
+ */
+export type TrainingType = 'reguler' | 'request';
+
+/**
  * UpdatePassword
  */
 export type UpdatePassword = {
@@ -715,6 +839,176 @@ export type ValidationError = {
         [key: string]: unknown;
     };
 };
+
+export type informationLiteraciesReadInformationLiteraciesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Search
+         */
+        search?: string | null;
+        search_field?: InformationLiteracySearchField;
+        /**
+         * Training Type
+         */
+        training_type?: TrainingType | null;
+        /**
+         * Method
+         */
+        method?: OrientationMethod | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
+    };
+    url: '/api/v1/information-literacies/';
+};
+
+export type informationLiteraciesReadInformationLiteraciesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type informationLiteraciesReadInformationLiteraciesError = informationLiteraciesReadInformationLiteraciesErrors[keyof informationLiteraciesReadInformationLiteraciesErrors];
+
+export type informationLiteraciesReadInformationLiteraciesResponses = {
+    /**
+     * Successful Response
+     */
+    200: InformationLiteraciesPublic;
+};
+
+export type informationLiteraciesReadInformationLiteraciesResponse = informationLiteraciesReadInformationLiteraciesResponses[keyof informationLiteraciesReadInformationLiteraciesResponses];
+
+export type informationLiteraciesCreateInformationLiteracyData = {
+    body: InformationLiteracyCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/information-literacies/';
+};
+
+export type informationLiteraciesCreateInformationLiteracyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type informationLiteraciesCreateInformationLiteracyError = informationLiteraciesCreateInformationLiteracyErrors[keyof informationLiteraciesCreateInformationLiteracyErrors];
+
+export type informationLiteraciesCreateInformationLiteracyResponses = {
+    /**
+     * Successful Response
+     */
+    200: InformationLiteracyPublic;
+};
+
+export type informationLiteraciesCreateInformationLiteracyResponse = informationLiteraciesCreateInformationLiteracyResponses[keyof informationLiteraciesCreateInformationLiteracyResponses];
+
+export type informationLiteraciesDeleteInformationLiteracyData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/information-literacies/{id}';
+};
+
+export type informationLiteraciesDeleteInformationLiteracyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type informationLiteraciesDeleteInformationLiteracyError = informationLiteraciesDeleteInformationLiteracyErrors[keyof informationLiteraciesDeleteInformationLiteracyErrors];
+
+export type informationLiteraciesDeleteInformationLiteracyResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type informationLiteraciesDeleteInformationLiteracyResponse = informationLiteraciesDeleteInformationLiteracyResponses[keyof informationLiteraciesDeleteInformationLiteracyResponses];
+
+export type informationLiteraciesReadInformationLiteracyData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/information-literacies/{id}';
+};
+
+export type informationLiteraciesReadInformationLiteracyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type informationLiteraciesReadInformationLiteracyError = informationLiteraciesReadInformationLiteracyErrors[keyof informationLiteraciesReadInformationLiteracyErrors];
+
+export type informationLiteraciesReadInformationLiteracyResponses = {
+    /**
+     * Successful Response
+     */
+    200: InformationLiteracyPublic;
+};
+
+export type informationLiteraciesReadInformationLiteracyResponse = informationLiteraciesReadInformationLiteracyResponses[keyof informationLiteraciesReadInformationLiteracyResponses];
+
+export type informationLiteraciesUpdateInformationLiteracyData = {
+    body: InformationLiteracyUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/information-literacies/{id}';
+};
+
+export type informationLiteraciesUpdateInformationLiteracyErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type informationLiteraciesUpdateInformationLiteracyError = informationLiteraciesUpdateInformationLiteracyErrors[keyof informationLiteraciesUpdateInformationLiteracyErrors];
+
+export type informationLiteraciesUpdateInformationLiteracyResponses = {
+    /**
+     * Successful Response
+     */
+    200: InformationLiteracyPublic;
+};
+
+export type informationLiteraciesUpdateInformationLiteracyResponse = informationLiteraciesUpdateInformationLiteracyResponses[keyof informationLiteraciesUpdateInformationLiteracyResponses];
 
 export type libraryOrientationsReadLibraryOrientationsData = {
     body?: never;

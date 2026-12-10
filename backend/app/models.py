@@ -345,3 +345,75 @@ class LibraryOrientationsPublic(SQLModel):
 class LibraryOrientationSearchField(StrEnum):
     speaker_name = "speaker_name"
     orientation_title = "orientation_title"
+
+
+class TrainingType(StrEnum):
+    reguler = "reguler"
+    request = "request"
+
+
+class InformationLiteracyBase(SQLModel):
+    implementation_date: date
+    training_type: TrainingType
+    method: OrientationMethod
+    material_type: str = Field(min_length=1, max_length=255)
+    speaker_name: str = Field(min_length=1, max_length=255)
+    number_of_participants: int = Field(ge=1)
+    training_title: str = Field(min_length=1, max_length=255)
+
+
+class InformationLiteracyCreate(InformationLiteracyBase):
+    pass
+
+
+class InformationLiteracyUpdate(SQLModel):
+    implementation_date: date | None = None
+    training_type: TrainingType | None = None
+    method: OrientationMethod | None = None
+    material_type: str | None = Field(default=None, min_length=1, max_length=255)
+    speaker_name: str | None = Field(default=None, min_length=1, max_length=255)
+    number_of_participants: int | None = Field(default=None, ge=1)
+    training_title: str | None = Field(default=None, min_length=1, max_length=255)
+
+
+class InformationLiteracy(InformationLiteracyBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    creator_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    training_type: TrainingType = Field(
+        sa_column=Column(
+            SAEnum(
+                TrainingType,
+                name="trainingtype",
+                values_callable=lambda cls: [m.value for m in cls],
+            ),
+            nullable=False,
+        )
+    )
+    method: OrientationMethod = Field(
+        sa_column=Column(
+            SAEnum(
+                OrientationMethod,
+                name="orientationmethod",
+                values_callable=lambda cls: [m.value for m in cls],
+            ),
+            nullable=False,
+        )
+    )
+
+
+class InformationLiteracySearchField(StrEnum):
+    speaker_name = "speaker_name"
+    training_title = "training_title"
+
+
+class InformationLiteracyPublic(InformationLiteracyBase):
+    id: uuid.UUID
+    creator_id: uuid.UUID
+    creator_name: str | None = None
+    created_at: datetime | None = None
+
+
+class InformationLiteraciesPublic(SQLModel):
+    data: list[InformationLiteracyPublic]
+    count: int
