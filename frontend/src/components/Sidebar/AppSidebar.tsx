@@ -1,4 +1,5 @@
 import {
+  Award,
   BookOpenCheck,
   Briefcase,
   GraduationCap,
@@ -43,6 +44,11 @@ const baseItems: Item[] = [
     icon: BookOpenCheck,
     title: "Pengembangan Kompetensi",
     path: "/competency-developments",
+  },
+  {
+    icon: Award,
+    title: "Sertifikasi Pustakawan",
+    path: "/librarian-certifications",
   },
 ]
 

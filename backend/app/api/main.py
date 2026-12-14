@@ -4,6 +4,7 @@ from app.api.routes import (
     competency_developments,
     functional_positions,
     information_literacies,
+    librarian_certifications,
     library_orientations,
     login,
     private,
@@ -19,6 +20,7 @@ api_router = APIRouter()
 api_router.include_router(competency_developments.router)
 api_router.include_router(functional_positions.router)
 api_router.include_router(information_literacies.router)
+api_router.include_router(librarian_certifications.router)
 api_router.include_router(library_orientations.router)
 api_router.include_router(login.router)
 api_router.include_router(users.router)

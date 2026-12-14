@@ -11,6 +11,7 @@ from app.models import (
     CompetencyDevelopment,
     FunctionalPosition,
     InformationLiteracy,
+    LibrarianCertification,
     LibraryOrientation,
     Repository,
     RoomReservation,
@@ -39,6 +40,8 @@ def db() -> Generator[Session]:
         statement = delete(FunctionalPosition)
         session.execute(statement)
         statement = delete(CompetencyDevelopment)
+        session.execute(statement)
+        statement = delete(LibrarianCertification)
         session.execute(statement)
         statement = delete(User)
         session.execute(statement)

@@ -35,6 +35,16 @@ export type Body_login_login_access_token = {
 };
 
 /**
+ * CertificationSearchField
+ */
+export type CertificationSearchField = 'librarian_name' | 'cluster';
+
+/**
+ * CertificationStatus
+ */
+export type CertificationStatus = 'lulus' | 'belum_lulus';
+
+/**
  * CompetencyDevelopmentCreate
  */
 export type CompetencyDevelopmentCreate = {
@@ -342,6 +352,93 @@ export type InformationLiteracyUpdate = {
  * JabfungStatus
  */
 export type JabfungStatus = 'staff' | 'kepala_unit';
+
+/**
+ * LibrarianCertificationCreate
+ */
+export type LibrarianCertificationCreate = {
+    /**
+     * Librarian Name
+     */
+    librarian_name: string;
+    /**
+     * Certification Date
+     */
+    certification_date: string;
+    /**
+     * Cluster
+     */
+    cluster: string;
+    status: CertificationStatus;
+};
+
+/**
+ * LibrarianCertificationPublic
+ */
+export type LibrarianCertificationPublic = {
+    /**
+     * Librarian Name
+     */
+    librarian_name: string;
+    /**
+     * Certification Date
+     */
+    certification_date: string;
+    /**
+     * Cluster
+     */
+    cluster: string;
+    status: CertificationStatus;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Creator Id
+     */
+    creator_id: string;
+    /**
+     * Creator Name
+     */
+    creator_name?: string | null;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * LibrarianCertificationUpdate
+ */
+export type LibrarianCertificationUpdate = {
+    /**
+     * Librarian Name
+     */
+    librarian_name?: string | null;
+    /**
+     * Certification Date
+     */
+    certification_date?: string | null;
+    /**
+     * Cluster
+     */
+    cluster?: string | null;
+    status?: CertificationStatus | null;
+};
+
+/**
+ * LibrarianCertificationsPublic
+ */
+export type LibrarianCertificationsPublic = {
+    /**
+     * Data
+     */
+    data: Array<LibrarianCertificationPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
 
 /**
  * LibraryLocation
@@ -1517,6 +1614,172 @@ export type informationLiteraciesUpdateInformationLiteracyResponses = {
 };
 
 export type informationLiteraciesUpdateInformationLiteracyResponse = informationLiteraciesUpdateInformationLiteracyResponses[keyof informationLiteraciesUpdateInformationLiteracyResponses];
+
+export type librarianCertificationsReadLibrarianCertificationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Search
+         */
+        search?: string | null;
+        search_field?: CertificationSearchField;
+        /**
+         * Status
+         */
+        status?: CertificationStatus | null;
+        /**
+         * Date From
+         */
+        date_from?: string | null;
+        /**
+         * Date To
+         */
+        date_to?: string | null;
+    };
+    url: '/api/v1/librarian-certifications/';
+};
+
+export type librarianCertificationsReadLibrarianCertificationsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type librarianCertificationsReadLibrarianCertificationsError = librarianCertificationsReadLibrarianCertificationsErrors[keyof librarianCertificationsReadLibrarianCertificationsErrors];
+
+export type librarianCertificationsReadLibrarianCertificationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibrarianCertificationsPublic;
+};
+
+export type librarianCertificationsReadLibrarianCertificationsResponse = librarianCertificationsReadLibrarianCertificationsResponses[keyof librarianCertificationsReadLibrarianCertificationsResponses];
+
+export type librarianCertificationsCreateLibrarianCertificationData = {
+    body: LibrarianCertificationCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/librarian-certifications/';
+};
+
+export type librarianCertificationsCreateLibrarianCertificationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type librarianCertificationsCreateLibrarianCertificationError = librarianCertificationsCreateLibrarianCertificationErrors[keyof librarianCertificationsCreateLibrarianCertificationErrors];
+
+export type librarianCertificationsCreateLibrarianCertificationResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibrarianCertificationPublic;
+};
+
+export type librarianCertificationsCreateLibrarianCertificationResponse = librarianCertificationsCreateLibrarianCertificationResponses[keyof librarianCertificationsCreateLibrarianCertificationResponses];
+
+export type librarianCertificationsDeleteLibrarianCertificationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/librarian-certifications/{id}';
+};
+
+export type librarianCertificationsDeleteLibrarianCertificationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type librarianCertificationsDeleteLibrarianCertificationError = librarianCertificationsDeleteLibrarianCertificationErrors[keyof librarianCertificationsDeleteLibrarianCertificationErrors];
+
+export type librarianCertificationsDeleteLibrarianCertificationResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type librarianCertificationsDeleteLibrarianCertificationResponse = librarianCertificationsDeleteLibrarianCertificationResponses[keyof librarianCertificationsDeleteLibrarianCertificationResponses];
+
+export type librarianCertificationsReadLibrarianCertificationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/librarian-certifications/{id}';
+};
+
+export type librarianCertificationsReadLibrarianCertificationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type librarianCertificationsReadLibrarianCertificationError = librarianCertificationsReadLibrarianCertificationErrors[keyof librarianCertificationsReadLibrarianCertificationErrors];
+
+export type librarianCertificationsReadLibrarianCertificationResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibrarianCertificationPublic;
+};
+
+export type librarianCertificationsReadLibrarianCertificationResponse = librarianCertificationsReadLibrarianCertificationResponses[keyof librarianCertificationsReadLibrarianCertificationResponses];
+
+export type librarianCertificationsUpdateLibrarianCertificationData = {
+    body: LibrarianCertificationUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/librarian-certifications/{id}';
+};
+
+export type librarianCertificationsUpdateLibrarianCertificationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type librarianCertificationsUpdateLibrarianCertificationError = librarianCertificationsUpdateLibrarianCertificationErrors[keyof librarianCertificationsUpdateLibrarianCertificationErrors];
+
+export type librarianCertificationsUpdateLibrarianCertificationResponses = {
+    /**
+     * Successful Response
+     */
+    200: LibrarianCertificationPublic;
+};
+
+export type librarianCertificationsUpdateLibrarianCertificationResponse = librarianCertificationsUpdateLibrarianCertificationResponses[keyof librarianCertificationsUpdateLibrarianCertificationResponses];
 
 export type libraryOrientationsReadLibraryOrientationsData = {
     body?: never;

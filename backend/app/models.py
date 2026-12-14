@@ -545,3 +545,59 @@ class CompetencyDevelopmentPublic(CompetencyDevelopmentBase):
 class CompetencyDevelopmentsPublic(SQLModel):
     data: list[CompetencyDevelopmentPublic]
     count: int
+
+
+class CertificationStatus(StrEnum):
+    lulus = "lulus"
+    belum_lulus = "belum_lulus"
+
+
+class CertificationSearchField(StrEnum):
+    librarian_name = "librarian_name"
+    cluster = "cluster"
+
+
+class LibrarianCertificationBase(SQLModel):
+    librarian_name: str = Field(min_length=1, max_length=255)
+    certification_date: date
+    cluster: str = Field(min_length=1, max_length=255)
+    status: CertificationStatus
+
+
+class LibrarianCertificationCreate(LibrarianCertificationBase):
+    pass
+
+
+class LibrarianCertificationUpdate(SQLModel):
+    librarian_name: str | None = Field(default=None, min_length=1, max_length=255)
+    certification_date: date | None = None
+    cluster: str | None = Field(default=None, min_length=1, max_length=255)
+    status: CertificationStatus | None = None
+
+
+class LibrarianCertification(LibrarianCertificationBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    creator_id: uuid.UUID = Field(foreign_key="user.id", index=True)
+    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    status: CertificationStatus = Field(
+        sa_column=Column(
+            SAEnum(
+                CertificationStatus,
+                name="certificationstatus",
+                values_callable=lambda cls: [m.value for m in cls],
+            ),
+            nullable=False,
+        )
+    )
+
+
+class LibrarianCertificationPublic(LibrarianCertificationBase):
+    id: uuid.UUID
+    creator_id: uuid.UUID
+    creator_name: str | None = None
+    created_at: datetime | None = None
+
+
+class LibrarianCertificationsPublic(SQLModel):
+    data: list[LibrarianCertificationPublic]
+    count: int
