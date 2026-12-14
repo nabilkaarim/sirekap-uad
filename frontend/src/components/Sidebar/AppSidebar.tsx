@@ -1,12 +1,4 @@
-import {
-  Award,
-  BookOpenCheck,
-  Briefcase,
-  GraduationCap,
-  Home,
-  Layers,
-  Users,
-} from "lucide-react"
+import { Briefcase, GraduationCap, Home, Layers, Users } from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -31,25 +23,17 @@ const trainingItems: NavSubItem[] = [
   { title: "Literasi Informasi", path: "/information-literacies" },
 ]
 
+const sdmItems: NavSubItem[] = [
+  { title: "Jabatan Fungsional", path: "/functional-positions" },
+  { title: "Pengembangan Kompetensi", path: "/competency-developments" },
+  { title: "Sertifikasi Pustakawan", path: "/librarian-certifications" },
+]
+
 const baseItems: Item[] = [
   { icon: Home, title: "Dashboard", path: "/" },
   { icon: Layers, title: "Layanan", children: serviceItems },
   { icon: GraduationCap, title: "Pelatihan", children: trainingItems },
-  {
-    icon: Briefcase,
-    title: "Jabatan Fungsional",
-    path: "/functional-positions",
-  },
-  {
-    icon: BookOpenCheck,
-    title: "Pengembangan Kompetensi",
-    path: "/competency-developments",
-  },
-  {
-    icon: Award,
-    title: "Sertifikasi Pustakawan",
-    path: "/librarian-certifications",
-  },
+  { icon: Briefcase, title: "SDM", children: sdmItems },
 ]
 
 export function AppSidebar() {
