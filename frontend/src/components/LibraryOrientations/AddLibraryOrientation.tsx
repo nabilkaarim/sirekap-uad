@@ -59,7 +59,7 @@ const AddLibraryOrientation = () => {
         },
       }),
     onSuccess: () => {
-      showSuccessToast("Data orientasi perpustakaan berhasil ditambahkan")
+      showSuccessToast("Data library orientation berhasil ditambahkan")
       form.reset(defaultValues)
       setIsOpen(false)
     },
@@ -86,9 +86,9 @@ const AddLibraryOrientation = () => {
         className="sm:max-w-[min(720px,calc(100%-2rem))] max-h-[90vh] overflow-y-auto px-8"
       >
         <DialogHeader>
-          <DialogTitle>Tambah Data Orientasi Perpustakaan</DialogTitle>
+          <DialogTitle>Tambah Data Library Orientation</DialogTitle>
           <DialogDescription>
-            Isi detail kegiatan orientasi perpustakaan.
+            Isi detail kegiatan library orientation.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>

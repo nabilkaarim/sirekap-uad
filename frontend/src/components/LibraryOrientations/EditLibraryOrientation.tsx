@@ -68,7 +68,7 @@ const EditLibraryOrientation = ({
         },
       }),
     onSuccess: () => {
-      showSuccessToast("Data orientasi perpustakaan berhasil diperbarui")
+      showSuccessToast("Data library orientation berhasil diperbarui")
       setIsOpen(false)
       onSuccess()
     },
@@ -98,9 +98,9 @@ const EditLibraryOrientation = ({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <DialogHeader>
-              <DialogTitle>Edit Data Orientasi Perpustakaan</DialogTitle>
+              <DialogTitle>Edit Data Library Orientation</DialogTitle>
               <DialogDescription>
-                Perbarui detail kegiatan orientasi perpustakaan.
+                Perbarui detail kegiatan library orientation.
               </DialogDescription>
             </DialogHeader>
             <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2">

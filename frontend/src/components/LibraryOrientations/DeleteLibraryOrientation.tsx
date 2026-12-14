@@ -40,7 +40,7 @@ const DeleteLibraryOrientation = ({
   const mutation = useMutation({
     mutationFn: deleteOrientation,
     onSuccess: () => {
-      showSuccessToast("Data orientasi perpustakaan berhasil dihapus")
+      showSuccessToast("Data library orientation berhasil dihapus")
       setIsOpen(false)
       onSuccess()
     },
@@ -67,7 +67,7 @@ const DeleteLibraryOrientation = ({
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Hapus Data Orientasi Perpustakaan</DialogTitle>
+            <DialogTitle>Hapus Data Library Orientation</DialogTitle>
             <DialogDescription>
               Data ini akan dihapus permanen. Apakah Anda yakin? Tindakan ini
               tidak dapat dibatalkan.

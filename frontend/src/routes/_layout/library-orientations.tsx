@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_layout/library-orientations")({
   head: () => ({
     meta: [
       {
-        title: "Orientasi Perpustakaan - Sistem Rekap Perpustakaan UAD",
+        title: "Library Orientation - Sistem Rekap Perpustakaan UAD",
       },
     ],
   }),
@@ -85,7 +85,7 @@ function LibraryOrientationsTable({ filters }: { filters: Filters }) {
         </div>
         <h3 className="text-lg font-semibold">Belum ada data</h3>
         <p className="text-muted-foreground">
-          Tambahkan data orientasi perpustakaan atau ubah filter pencarian.
+          Tambahkan data library orientation atau ubah filter pencarian.
         </p>
       </div>
     )
@@ -124,10 +124,10 @@ function LibraryOrientations() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">
-            Orientasi Perpustakaan
+            Library Orientation
           </h1>
           <p className="text-muted-foreground">
-            Rekap kegiatan orientasi perpustakaan
+            Rekap kegiatan library orientation
           </p>
         </div>
         <AddLibraryOrientation />
@@ -144,7 +144,7 @@ function LibraryOrientations() {
                 <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
                 <Input
                   id="filter-search"
-                  placeholder="Cari data orientasi perpustakaan"
+                  placeholder="Cari data library orientation"
                   className="h-11 rounded-[10px] pl-9"
                   value={draftFilters.search}
                   onChange={(event) =>
