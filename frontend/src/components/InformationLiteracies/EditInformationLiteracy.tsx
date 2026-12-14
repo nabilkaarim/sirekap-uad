@@ -107,7 +107,7 @@ const EditInformationLiteracy = ({
                 Perbarui detail kegiatan literasi informasi.
               </DialogDescription>
             </DialogHeader>
-            <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2">
+            <div className="py-4">
               <InformationLiteracyFields form={form} />
             </div>
 

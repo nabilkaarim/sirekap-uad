@@ -1,21 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Plus } from "lucide-react"
-import { useState } from "react"
+import { useNavigate } from "@tanstack/react-router"
+import { Check } from "lucide-react"
 import { useForm } from "react-hook-form"
 
 import { InformationLiteraciesService } from "@/client"
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
@@ -38,7 +28,7 @@ const defaultValues: InformationLiteracyFormData = {
 }
 
 const AddInformationLiteracy = () => {
-  const [isOpen, setIsOpen] = useState(false)
+  const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
 
@@ -64,8 +54,7 @@ const AddInformationLiteracy = () => {
       }),
     onSuccess: () => {
       showSuccessToast("Data literasi informasi berhasil ditambahkan")
-      form.reset(defaultValues)
-      setIsOpen(false)
+      navigate({ to: "/information-literacies" })
     },
     onError: handleError.bind(showErrorToast),
     onSettled: () => {
@@ -78,54 +67,35 @@ const AddInformationLiteracy = () => {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button className="my-4">
-          <Plus className="mr-2" />
-          Tambah Data
-        </Button>
-      </DialogTrigger>
-      <DialogContent
-        closeLabel="Tutup"
-        className="sm:max-w-[min(720px,calc(100%-2rem))] max-h-[90vh] overflow-y-auto px-8"
-      >
-        <DialogHeader>
-          <DialogTitle>Tambah Data Literasi Informasi</DialogTitle>
-          <DialogDescription>
-            Isi detail kegiatan literasi informasi.
-          </DialogDescription>
-        </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2">
-              <InformationLiteracyFields form={form} />
-            </div>
+    <div className="rounded-lg border bg-card shadow-sm">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="p-5 sm:p-6">
+            <InformationLiteracyFields form={form} />
+          </div>
 
-            <DialogFooter className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-muted-foreground">* Wajib diisi</p>
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <DialogClose asChild>
-                  <Button
-                    variant="outline"
-                    disabled={mutation.isPending}
-                    className="h-[46px] rounded-[10px] border-[#8a919c] bg-white text-slate-900 hover:bg-slate-50 dark:bg-white dark:text-slate-900"
-                  >
-                    Batal
-                  </Button>
-                </DialogClose>
-                <LoadingButton
-                  type="submit"
-                  loading={mutation.isPending}
-                  className="h-[46px] rounded-[10px] bg-[#00796b] text-white hover:bg-[#00695c]"
-                >
-                  Simpan
-                </LoadingButton>
-              </div>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogContent>
-    </Dialog>
+          <div className="flex justify-end gap-2 border-t px-5 py-4 sm:px-6">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={mutation.isPending}
+              onClick={() => navigate({ to: "/information-literacies" })}
+              className="h-[46px] rounded-[10px] border-[#8a919c] bg-white text-slate-900 hover:bg-slate-50 dark:bg-white dark:text-slate-900"
+            >
+              Batal
+            </Button>
+            <LoadingButton
+              type="submit"
+              loading={mutation.isPending}
+              className="h-[46px] rounded-[10px] bg-[#00796b] text-white hover:bg-[#00695c]"
+            >
+              <Check className="mr-2 size-4" />
+              Simpan
+            </LoadingButton>
+          </div>
+        </form>
+      </Form>
+    </div>
   )
 }
 

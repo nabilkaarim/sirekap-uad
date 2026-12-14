@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
-import { createFileRoute } from "@tanstack/react-router"
-import { RotateCcw, Search } from "lucide-react"
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { Plus, RotateCcw, Search } from "lucide-react"
 import { type FormEvent, useState } from "react"
 
 import {
@@ -11,7 +11,6 @@ import {
 } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
 import { DateFilterDialog } from "@/components/Common/DateFilterDialog"
-import AddInformationLiteracy from "@/components/InformationLiteracies/AddInformationLiteracy"
 import { columns } from "@/components/InformationLiteracies/columns"
 import {
   methodOptions,
@@ -28,7 +27,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-export const Route = createFileRoute("/_layout/information-literacies")({
+export const Route = createFileRoute("/_layout/information-literacies/")({
   component: InformationLiteracies,
   head: () => ({
     meta: [
@@ -140,7 +139,12 @@ function InformationLiteracies() {
             Rekap kegiatan literasi informasi
           </p>
         </div>
-        <AddInformationLiteracy />
+        <Button asChild className="my-4">
+          <Link to="/information-literacies/new">
+            <Plus className="mr-2" />
+            Tambah Data
+          </Link>
+        </Button>
       </div>
 
       <div className="rounded-lg border bg-card p-5 shadow-sm sm:p-6">

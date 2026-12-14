@@ -17,12 +17,13 @@ import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
 import { Route as LayoutCompetencyDevelopmentsRouteImport } from './routes/_layout/competency-developments'
 import { Route as LayoutFunctionalPositionsRouteImport } from './routes/_layout/functional-positions'
-import { Route as LayoutInformationLiteraciesRouteImport } from './routes/_layout/information-literacies'
 import { Route as LayoutLibrarianCertificationsRouteImport } from './routes/_layout/librarian-certifications'
 import { Route as LayoutRepositoriesRouteImport } from './routes/_layout/repositories'
 import { Route as LayoutRoomReservationsRouteImport } from './routes/_layout/room-reservations'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutSimilarityChecksRouteImport } from './routes/_layout/similarity-checks'
+import { Route as LayoutInformationLiteraciesIndexRouteImport } from './routes/_layout/information-literacies/index'
+import { Route as LayoutInformationLiteraciesNewRouteImport } from './routes/_layout/information-literacies/new'
 import { Route as LayoutLibraryOrientationsIndexRouteImport } from './routes/_layout/library-orientations/index'
 import { Route as LayoutLibraryOrientationsNewRouteImport } from './routes/_layout/library-orientations/new'
 
@@ -67,12 +68,6 @@ const LayoutFunctionalPositionsRoute =
     path: '/functional-positions',
     getParentRoute: () => LayoutRoute,
   } as any)
-const LayoutInformationLiteraciesRoute =
-  LayoutInformationLiteraciesRouteImport.update({
-    id: '/information-literacies',
-    path: '/information-literacies',
-    getParentRoute: () => LayoutRoute,
-  } as any)
 const LayoutLibrarianCertificationsRoute =
   LayoutLibrarianCertificationsRouteImport.update({
     id: '/librarian-certifications',
@@ -99,6 +94,18 @@ const LayoutSimilarityChecksRoute = LayoutSimilarityChecksRouteImport.update({
   path: '/similarity-checks',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutInformationLiteraciesIndexRoute =
+  LayoutInformationLiteraciesIndexRouteImport.update({
+    id: '/information-literacies/',
+    path: '/information-literacies/',
+    getParentRoute: () => LayoutRoute,
+  } as any)
+const LayoutInformationLiteraciesNewRoute =
+  LayoutInformationLiteraciesNewRouteImport.update({
+    id: '/information-literacies/new',
+    path: '/information-literacies/new',
+    getParentRoute: () => LayoutRoute,
+  } as any)
 const LayoutLibraryOrientationsIndexRoute =
   LayoutLibraryOrientationsIndexRouteImport.update({
     id: '/library-orientations/',
@@ -120,13 +127,14 @@ export interface FileRoutesByFullPath {
   '/admin': typeof LayoutAdminRoute
   '/competency-developments': typeof LayoutCompetencyDevelopmentsRoute
   '/functional-positions': typeof LayoutFunctionalPositionsRoute
-  '/information-literacies': typeof LayoutInformationLiteraciesRoute
   '/librarian-certifications': typeof LayoutLibrarianCertificationsRoute
   '/repositories': typeof LayoutRepositoriesRoute
   '/room-reservations': typeof LayoutRoomReservationsRoute
   '/settings': typeof LayoutSettingsRoute
   '/similarity-checks': typeof LayoutSimilarityChecksRoute
+  '/information-literacies/new': typeof LayoutInformationLiteraciesNewRoute
   '/library-orientations/new': typeof LayoutLibraryOrientationsNewRoute
+  '/information-literacies/': typeof LayoutInformationLiteraciesIndexRoute
   '/library-orientations/': typeof LayoutLibraryOrientationsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -136,14 +144,15 @@ export interface FileRoutesByTo {
   '/admin': typeof LayoutAdminRoute
   '/competency-developments': typeof LayoutCompetencyDevelopmentsRoute
   '/functional-positions': typeof LayoutFunctionalPositionsRoute
-  '/information-literacies': typeof LayoutInformationLiteraciesRoute
   '/librarian-certifications': typeof LayoutLibrarianCertificationsRoute
   '/repositories': typeof LayoutRepositoriesRoute
   '/room-reservations': typeof LayoutRoomReservationsRoute
   '/settings': typeof LayoutSettingsRoute
   '/similarity-checks': typeof LayoutSimilarityChecksRoute
   '/': typeof LayoutIndexRoute
+  '/information-literacies/new': typeof LayoutInformationLiteraciesNewRoute
   '/library-orientations/new': typeof LayoutLibraryOrientationsNewRoute
+  '/information-literacies': typeof LayoutInformationLiteraciesIndexRoute
   '/library-orientations': typeof LayoutLibraryOrientationsIndexRoute
 }
 export interface FileRoutesById {
@@ -155,14 +164,15 @@ export interface FileRoutesById {
   '/_layout/admin': typeof LayoutAdminRoute
   '/_layout/competency-developments': typeof LayoutCompetencyDevelopmentsRoute
   '/_layout/functional-positions': typeof LayoutFunctionalPositionsRoute
-  '/_layout/information-literacies': typeof LayoutInformationLiteraciesRoute
   '/_layout/librarian-certifications': typeof LayoutLibrarianCertificationsRoute
   '/_layout/repositories': typeof LayoutRepositoriesRoute
   '/_layout/room-reservations': typeof LayoutRoomReservationsRoute
   '/_layout/settings': typeof LayoutSettingsRoute
   '/_layout/similarity-checks': typeof LayoutSimilarityChecksRoute
   '/_layout/': typeof LayoutIndexRoute
+  '/_layout/information-literacies/new': typeof LayoutInformationLiteraciesNewRoute
   '/_layout/library-orientations/new': typeof LayoutLibraryOrientationsNewRoute
+  '/_layout/information-literacies/': typeof LayoutInformationLiteraciesIndexRoute
   '/_layout/library-orientations/': typeof LayoutLibraryOrientationsIndexRoute
 }
 export interface FileRouteTypes {
@@ -175,13 +185,14 @@ export interface FileRouteTypes {
     | '/admin'
     | '/competency-developments'
     | '/functional-positions'
-    | '/information-literacies'
     | '/librarian-certifications'
     | '/repositories'
     | '/room-reservations'
     | '/settings'
     | '/similarity-checks'
+    | '/information-literacies/new'
     | '/library-orientations/new'
+    | '/information-literacies/'
     | '/library-orientations/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -191,14 +202,15 @@ export interface FileRouteTypes {
     | '/admin'
     | '/competency-developments'
     | '/functional-positions'
-    | '/information-literacies'
     | '/librarian-certifications'
     | '/repositories'
     | '/room-reservations'
     | '/settings'
     | '/similarity-checks'
     | '/'
+    | '/information-literacies/new'
     | '/library-orientations/new'
+    | '/information-literacies'
     | '/library-orientations'
   id:
     | '__root__'
@@ -209,14 +221,15 @@ export interface FileRouteTypes {
     | '/_layout/admin'
     | '/_layout/competency-developments'
     | '/_layout/functional-positions'
-    | '/_layout/information-literacies'
     | '/_layout/librarian-certifications'
     | '/_layout/repositories'
     | '/_layout/room-reservations'
     | '/_layout/settings'
     | '/_layout/similarity-checks'
     | '/_layout/'
+    | '/_layout/information-literacies/new'
     | '/_layout/library-orientations/new'
+    | '/_layout/information-literacies/'
     | '/_layout/library-orientations/'
   fileRoutesById: FileRoutesById
 }
@@ -285,13 +298,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutFunctionalPositionsRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/information-literacies': {
-      id: '/_layout/information-literacies'
-      path: '/information-literacies'
-      fullPath: '/information-literacies'
-      preLoaderRoute: typeof LayoutInformationLiteraciesRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/_layout/librarian-certifications': {
       id: '/_layout/librarian-certifications'
       path: '/librarian-certifications'
@@ -327,6 +333,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutSimilarityChecksRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/information-literacies/': {
+      id: '/_layout/information-literacies/'
+      path: '/information-literacies'
+      fullPath: '/information-literacies/'
+      preLoaderRoute: typeof LayoutInformationLiteraciesIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/information-literacies/new': {
+      id: '/_layout/information-literacies/new'
+      path: '/information-literacies/new'
+      fullPath: '/information-literacies/new'
+      preLoaderRoute: typeof LayoutInformationLiteraciesNewRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/library-orientations/': {
       id: '/_layout/library-orientations/'
       path: '/library-orientations'
@@ -348,14 +368,15 @@ interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
   LayoutCompetencyDevelopmentsRoute: typeof LayoutCompetencyDevelopmentsRoute
   LayoutFunctionalPositionsRoute: typeof LayoutFunctionalPositionsRoute
-  LayoutInformationLiteraciesRoute: typeof LayoutInformationLiteraciesRoute
   LayoutLibrarianCertificationsRoute: typeof LayoutLibrarianCertificationsRoute
   LayoutRepositoriesRoute: typeof LayoutRepositoriesRoute
   LayoutRoomReservationsRoute: typeof LayoutRoomReservationsRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutSimilarityChecksRoute: typeof LayoutSimilarityChecksRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutInformationLiteraciesNewRoute: typeof LayoutInformationLiteraciesNewRoute
   LayoutLibraryOrientationsNewRoute: typeof LayoutLibraryOrientationsNewRoute
+  LayoutInformationLiteraciesIndexRoute: typeof LayoutInformationLiteraciesIndexRoute
   LayoutLibraryOrientationsIndexRoute: typeof LayoutLibraryOrientationsIndexRoute
 }
 
@@ -363,14 +384,15 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
   LayoutCompetencyDevelopmentsRoute: LayoutCompetencyDevelopmentsRoute,
   LayoutFunctionalPositionsRoute: LayoutFunctionalPositionsRoute,
-  LayoutInformationLiteraciesRoute: LayoutInformationLiteraciesRoute,
   LayoutLibrarianCertificationsRoute: LayoutLibrarianCertificationsRoute,
   LayoutRepositoriesRoute: LayoutRepositoriesRoute,
   LayoutRoomReservationsRoute: LayoutRoomReservationsRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutSimilarityChecksRoute: LayoutSimilarityChecksRoute,
   LayoutIndexRoute: LayoutIndexRoute,
+  LayoutInformationLiteraciesNewRoute: LayoutInformationLiteraciesNewRoute,
   LayoutLibraryOrientationsNewRoute: LayoutLibraryOrientationsNewRoute,
+  LayoutInformationLiteraciesIndexRoute: LayoutInformationLiteraciesIndexRoute,
   LayoutLibraryOrientationsIndexRoute: LayoutLibraryOrientationsIndexRoute,
 }
 

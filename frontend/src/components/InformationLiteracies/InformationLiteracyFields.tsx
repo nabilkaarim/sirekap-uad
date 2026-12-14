@@ -32,12 +32,56 @@ const InformationLiteracyFields = ({
   form,
 }: InformationLiteracyFieldsProps) => {
   return (
-    <>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
+      <FormField
+        control={form.control}
+        name="training_title"
+        render={({ field }) => (
+          <FormItem className="sm:col-span-6">
+            <FormLabel>
+              Judul Pelatihan <span className="text-destructive">*</span>
+            </FormLabel>
+            <FormControl>
+              <Input
+                data-testid="training-title-input"
+                placeholder="Judul pelatihan literasi informasi"
+                type="text"
+                className={fieldControlClassName}
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
+        name="speaker_name"
+        render={({ field }) => (
+          <FormItem className="sm:col-span-6">
+            <FormLabel>
+              Pemateri <span className="text-destructive">*</span>
+            </FormLabel>
+            <FormControl>
+              <Input
+                data-testid="speaker-name-input"
+                placeholder="Nama pemateri"
+                type="text"
+                className={fieldControlClassName}
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
       <FormField
         control={form.control}
         name="implementation_date"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Tanggal Pelaksanaan <span className="text-destructive">*</span>
             </FormLabel>
@@ -58,7 +102,7 @@ const InformationLiteracyFields = ({
         control={form.control}
         name="training_type"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Jenis Pelatihan <span className="text-destructive">*</span>
             </FormLabel>
@@ -88,7 +132,7 @@ const InformationLiteracyFields = ({
         control={form.control}
         name="method"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Metode <span className="text-destructive">*</span>
             </FormLabel>
@@ -118,7 +162,7 @@ const InformationLiteracyFields = ({
         control={form.control}
         name="material_type"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-3">
             <FormLabel>
               Jenis Materi <span className="text-destructive">*</span>
             </FormLabel>
@@ -138,31 +182,9 @@ const InformationLiteracyFields = ({
 
       <FormField
         control={form.control}
-        name="speaker_name"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>
-              Pemateri <span className="text-destructive">*</span>
-            </FormLabel>
-            <FormControl>
-              <Input
-                data-testid="speaker-name-input"
-                placeholder="Nama pemateri"
-                type="text"
-                className={fieldControlClassName}
-                {...field}
-              />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-
-      <FormField
-        control={form.control}
         name="number_of_participants"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-3">
             <FormLabel>
               Jumlah Peserta <span className="text-destructive">*</span>
             </FormLabel>
@@ -181,29 +203,7 @@ const InformationLiteracyFields = ({
           </FormItem>
         )}
       />
-
-      <FormField
-        control={form.control}
-        name="training_title"
-        render={({ field }) => (
-          <FormItem className="sm:col-span-2">
-            <FormLabel>
-              Judul Pelatihan <span className="text-destructive">*</span>
-            </FormLabel>
-            <FormControl>
-              <Input
-                data-testid="training-title-input"
-                placeholder="Judul pelatihan literasi informasi"
-                type="text"
-                className={fieldControlClassName}
-                {...field}
-              />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-    </>
+    </div>
   )
 }
 
