@@ -34,7 +34,7 @@ const LibraryOrientationFields = ({ form }: LibraryOrientationFieldsProps) => {
         control={form.control}
         name="orientation_title"
         render={({ field }) => (
-          <FormItem className="sm:col-span-4">
+          <FormItem className="sm:col-span-6">
             <FormLabel>
               Judul Orientasi <span className="text-destructive">*</span>
             </FormLabel>
@@ -56,7 +56,7 @@ const LibraryOrientationFields = ({ form }: LibraryOrientationFieldsProps) => {
         control={form.control}
         name="speaker_name"
         render={({ field }) => (
-          <FormItem className="sm:col-span-2">
+          <FormItem className="sm:col-span-6">
             <FormLabel>
               Pembicara <span className="text-destructive">*</span>
             </FormLabel>
