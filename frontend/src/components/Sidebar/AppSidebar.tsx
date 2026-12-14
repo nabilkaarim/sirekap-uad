@@ -1,7 +1,6 @@
-import { Briefcase, GraduationCap, Home, Layers, Users } from "lucide-react"
-
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
+import { adminItem, baseItems } from "@/components/Sidebar/nav"
 import {
   Sidebar,
   SidebarContent,
@@ -9,38 +8,14 @@ import {
   SidebarHeader,
 } from "@/components/ui/sidebar"
 import useAuth from "@/hooks/useAuth"
-import { type Item, Main, type NavSubItem } from "./Main"
+import { Main } from "./Main"
 import { User } from "./User"
-
-const serviceItems: NavSubItem[] = [
-  { title: "Cek Similarity", path: "/similarity-checks" },
-  { title: "Repositori", path: "/repositories" },
-  { title: "Peminjaman Ruangan", path: "/room-reservations" },
-]
-
-const trainingItems: NavSubItem[] = [
-  { title: "Library Orientation", path: "/library-orientations" },
-  { title: "Literasi Informasi", path: "/information-literacies" },
-]
-
-const sdmItems: NavSubItem[] = [
-  { title: "Jabatan Fungsional", path: "/functional-positions" },
-  { title: "Pengembangan Kompetensi", path: "/competency-developments" },
-  { title: "Sertifikasi Pustakawan", path: "/librarian-certifications" },
-]
-
-const baseItems: Item[] = [
-  { icon: Home, title: "Dashboard", path: "/" },
-  { icon: Layers, title: "Layanan", children: serviceItems },
-  { icon: GraduationCap, title: "Pelatihan", children: trainingItems },
-  { icon: Briefcase, title: "SDM", children: sdmItems },
-]
 
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
 
   const items = currentUser?.is_superuser
-    ? [...baseItems, { icon: Users, title: "Admin", path: "/admin" }]
+    ? [...baseItems, adminItem]
     : baseItems
 
   return (
