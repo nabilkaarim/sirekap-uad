@@ -14,6 +14,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
+import { isActivePath } from "./nav"
 
 export type NavItem = {
   icon: LucideIcon
@@ -49,8 +50,8 @@ interface NavGroupItemProps {
 }
 
 function NavGroupItem({ item, currentPath, onNavigate }: NavGroupItemProps) {
-  const hasActiveChild = item.children.some(
-    (child) => currentPath === child.path,
+  const hasActiveChild = item.children.some((child) =>
+    isActivePath(currentPath, child.path),
   )
   const [open, setOpen] = useState(hasActiveChild)
 
@@ -77,7 +78,7 @@ function NavGroupItem({ item, currentPath, onNavigate }: NavGroupItemProps) {
             <SidebarMenuSubItem key={child.path}>
               <SidebarMenuSubButton
                 asChild
-                isActive={currentPath === child.path}
+                isActive={isActivePath(currentPath, child.path)}
               >
                 <RouterLink to={child.path} onClick={onNavigate}>
                   <span>{child.title}</span>
@@ -122,7 +123,7 @@ export function Main({ items }: MainProps) {
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
                   tooltip={item.title}
-                  isActive={currentPath === item.path}
+                  isActive={isActivePath(currentPath, item.path)}
                   asChild
                 >
                   <RouterLink to={item.path} onClick={handleMenuClick}>

@@ -39,14 +39,20 @@ export const baseItems: Item[] = [
 
 const isGroup = (item: Item): item is NavGroup => "children" in item
 
+export function isActivePath(pathname: string, path: string): boolean {
+  return pathname === path || pathname.startsWith(`${path}/`)
+}
+
 export function findBreadcrumb(pathname: string): string[] {
   for (const item of [...baseItems, adminItem]) {
     if (isGroup(item)) {
-      const child = item.children.find((entry) => entry.path === pathname)
+      const child = item.children.find((entry) =>
+        isActivePath(pathname, entry.path),
+      )
       if (child) {
         return [item.title, child.title]
       }
-    } else if (item.path === pathname) {
+    } else if (isActivePath(pathname, item.path)) {
       return [item.title]
     }
   }

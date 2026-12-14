@@ -29,33 +29,12 @@ const fieldControlClassName =
 
 const LibraryOrientationFields = ({ form }: LibraryOrientationFieldsProps) => {
   return (
-    <>
-      <FormField
-        control={form.control}
-        name="orientation_date"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>
-              Tanggal <span className="text-destructive">*</span>
-            </FormLabel>
-            <FormControl>
-              <Input
-                data-testid="orientation-date-input"
-                type="date"
-                className={fieldControlClassName}
-                {...field}
-              />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
       <FormField
         control={form.control}
         name="orientation_title"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-4">
             <FormLabel>
               Judul Orientasi <span className="text-destructive">*</span>
             </FormLabel>
@@ -75,9 +54,52 @@ const LibraryOrientationFields = ({ form }: LibraryOrientationFieldsProps) => {
 
       <FormField
         control={form.control}
+        name="speaker_name"
+        render={({ field }) => (
+          <FormItem className="sm:col-span-2">
+            <FormLabel>
+              Pembicara <span className="text-destructive">*</span>
+            </FormLabel>
+            <FormControl>
+              <Input
+                data-testid="speaker-name-input"
+                placeholder="Nama pembicara"
+                type="text"
+                className={fieldControlClassName}
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
+        name="orientation_date"
+        render={({ field }) => (
+          <FormItem className="sm:col-span-2">
+            <FormLabel>
+              Tanggal <span className="text-destructive">*</span>
+            </FormLabel>
+            <FormControl>
+              <Input
+                data-testid="orientation-date-input"
+                type="date"
+                className={fieldControlClassName}
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
         name="method"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Metode <span className="text-destructive">*</span>
             </FormLabel>
@@ -105,38 +127,16 @@ const LibraryOrientationFields = ({ form }: LibraryOrientationFieldsProps) => {
 
       <FormField
         control={form.control}
-        name="speaker_name"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>
-              Pembicara <span className="text-destructive">*</span>
-            </FormLabel>
-            <FormControl>
-              <Input
-                data-testid="speaker-name-input"
-                placeholder="Nama pembicara"
-                type="text"
-                className={fieldControlClassName}
-                {...field}
-              />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-
-      <FormField
-        control={form.control}
         name="number_of_participants"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Jumlah Peserta <span className="text-destructive">*</span>
             </FormLabel>
             <FormControl>
               <Input
                 data-testid="number-of-participants-input"
-                placeholder="Jumlah peserta"
+                placeholder="Contoh: 25"
                 type="number"
                 min={1}
                 className={fieldControlClassName}
@@ -148,7 +148,7 @@ const LibraryOrientationFields = ({ form }: LibraryOrientationFieldsProps) => {
           </FormItem>
         )}
       />
-    </>
+    </div>
   )
 }
 
