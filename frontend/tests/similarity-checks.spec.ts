@@ -32,9 +32,14 @@ test("Similarity checks page is accessible and shows correct title", async ({
   ).toBeVisible()
 })
 
-test("Add data button is visible", async ({ page }) => {
+test("Add data button opens the create page", async ({ page }) => {
   await page.goto("/similarity-checks")
-  await expect(page.getByRole("button", { name: "Tambah Data" })).toBeVisible()
+  await page.getByRole("link", { name: "Tambah Data" }).click()
+
+  await expect(page).toHaveURL(/\/similarity-checks\/new$/)
+  await expect(
+    page.getByRole("heading", { name: "Tambah Data Cek Similarity" }),
+  ).toBeVisible()
 })
 
 test.describe("Similarity checks management", () => {
@@ -56,7 +61,7 @@ test.describe("Similarity checks management", () => {
     const requesterName = randomRequesterName()
     const prodi = randomStudyProgram()
 
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await fillCheckForm(page, requesterName, prodi)
     await page.getByTestId("tool-select").click()
     await page.getByRole("option", { name: "Compilatio" }).click()
@@ -69,15 +74,18 @@ test.describe("Similarity checks management", () => {
   })
 
   test("Cancel similarity check creation", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page.getByTestId("requester-name-input").fill("Test Mahasiswa")
     await page.getByRole("button", { name: "Batal" }).click()
 
-    await expect(page.getByRole("dialog")).not.toBeVisible()
+    await expect(page).toHaveURL(/\/similarity-checks$/)
+    await expect(
+      page.getByRole("heading", { name: "Cek Similarity" }),
+    ).toBeVisible()
   })
 
   test("Requester name is required", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page.getByTestId("requester-name-input").fill("")
     await page.getByTestId("requester-name-input").blur()
 
@@ -90,13 +98,13 @@ test.describe("Similarity checks management", () => {
     test.beforeEach(async ({ page }) => {
       requesterName = randomRequesterName()
 
-      await page.getByRole("button", { name: "Tambah Data" }).click()
+      await page.getByRole("link", { name: "Tambah Data" }).click()
       await fillCheckForm(page, requesterName, randomStudyProgram())
       await page.getByRole("button", { name: "Simpan" }).click()
       await expect(
         page.getByText("Data cek similarity berhasil ditambahkan"),
       ).toBeVisible()
-      await expect(page.getByRole("dialog")).not.toBeVisible()
+      await expect(page).toHaveURL(/\/similarity-checks$/)
     })
 
     test("Edit a similarity check successfully", async ({ page }) => {

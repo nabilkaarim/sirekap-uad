@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
-import { createFileRoute } from "@tanstack/react-router"
-import { RotateCcw, Search } from "lucide-react"
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { Plus, RotateCcw, Search } from "lucide-react"
 import { type FormEvent, useState } from "react"
 
 import {
@@ -11,7 +11,6 @@ import {
 import { DataTable } from "@/components/Common/DataTable"
 import { DateFilterDialog } from "@/components/Common/DateFilterDialog"
 import { StudyProgramFilter } from "@/components/Common/StudyProgramFilter"
-import AddSimilarityCheck from "@/components/SimilarityChecks/AddSimilarityCheck"
 import { columns } from "@/components/SimilarityChecks/columns"
 import PendingSimilarityChecks from "@/components/SimilarityChecks/PendingSimilarityChecks"
 import { Button } from "@/components/ui/button"
@@ -25,7 +24,7 @@ import {
 } from "@/components/ui/select"
 import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 
-export const Route = createFileRoute("/_layout/similarity-checks")({
+export const Route = createFileRoute("/_layout/similarity-checks/")({
   component: SimilarityChecks,
   head: () => ({
     meta: [
@@ -133,7 +132,12 @@ function SimilarityChecks() {
             Rekap pengecekan similarity mahasiswa
           </p>
         </div>
-        <AddSimilarityCheck />
+        <Button asChild className="my-4">
+          <Link to="/similarity-checks/new">
+            <Plus className="mr-2" />
+            Tambah Data
+          </Link>
+        </Button>
       </div>
 
       <div className="rounded-lg border bg-card p-5 shadow-sm sm:p-6">

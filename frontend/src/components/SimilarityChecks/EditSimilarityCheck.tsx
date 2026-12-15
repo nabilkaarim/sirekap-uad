@@ -87,7 +87,10 @@ const EditSimilarityCheck = ({
         <Pencil />
         Edit
       </DropdownMenuItem>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent
+        closeLabel="Tutup"
+        className="sm:max-w-[min(720px,calc(100%-2rem))] max-h-[90vh] overflow-y-auto px-8"
+      >
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <DialogHeader>
@@ -96,22 +99,33 @@ const EditSimilarityCheck = ({
                 Perbarui detail pengecekan similarity.
               </DialogDescription>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
+            <div className="py-4">
               <SimilarityCheckFields
                 form={form}
                 studyPrograms={studyPrograms}
               />
             </div>
 
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline" disabled={mutation.isPending}>
-                  Batal
-                </Button>
-              </DialogClose>
-              <LoadingButton type="submit" loading={mutation.isPending}>
-                Simpan
-              </LoadingButton>
+            <DialogFooter className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-muted-foreground">* Wajib diisi</p>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <DialogClose asChild>
+                  <Button
+                    variant="outline"
+                    disabled={mutation.isPending}
+                    className="h-[46px] rounded-[10px] border-[#8a919c] bg-white text-slate-900 hover:bg-slate-50 dark:bg-white dark:text-slate-900"
+                  >
+                    Batal
+                  </Button>
+                </DialogClose>
+                <LoadingButton
+                  type="submit"
+                  loading={mutation.isPending}
+                  className="h-[46px] rounded-[10px] bg-[#00796b] text-white hover:bg-[#00695c]"
+                >
+                  Simpan
+                </LoadingButton>
+              </div>
             </DialogFooter>
           </form>
         </Form>

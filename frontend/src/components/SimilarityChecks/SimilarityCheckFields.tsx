@@ -22,33 +22,20 @@ interface SimilarityCheckFieldsProps {
   studyPrograms?: string[]
 }
 
+const fieldControlClassName =
+  "h-[46px] w-full rounded-[10px] border-[#8a919c] data-[size=default]:h-[46px]"
+
 const SimilarityCheckFields = ({
   form,
   studyPrograms = [],
 }: SimilarityCheckFieldsProps) => {
   return (
-    <>
-      <FormField
-        control={form.control}
-        name="check_date"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>
-              Tanggal Pengecekan <span className="text-destructive">*</span>
-            </FormLabel>
-            <FormControl>
-              <Input data-testid="check-date-input" type="date" {...field} />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
       <FormField
         control={form.control}
         name="requester_name"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-3">
             <FormLabel>
               Nama Pemohon <span className="text-destructive">*</span>
             </FormLabel>
@@ -57,6 +44,7 @@ const SimilarityCheckFields = ({
                 data-testid="requester-name-input"
                 placeholder="Nama mahasiswa"
                 type="text"
+                className={fieldControlClassName}
                 {...field}
               />
             </FormControl>
@@ -69,7 +57,7 @@ const SimilarityCheckFields = ({
         control={form.control}
         name="study_program"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-3">
             <FormLabel>
               Prodi <span className="text-destructive">*</span>
             </FormLabel>
@@ -79,6 +67,7 @@ const SimilarityCheckFields = ({
                 placeholder="Nama program studi"
                 type="text"
                 list="study-program-options"
+                className={fieldControlClassName}
                 {...field}
               />
             </FormControl>
@@ -94,15 +83,39 @@ const SimilarityCheckFields = ({
 
       <FormField
         control={form.control}
+        name="check_date"
+        render={({ field }) => (
+          <FormItem className="sm:col-span-2">
+            <FormLabel>
+              Tanggal Pengecekan <span className="text-destructive">*</span>
+            </FormLabel>
+            <FormControl>
+              <Input
+                data-testid="check-date-input"
+                type="date"
+                className={fieldControlClassName}
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
         name="tool"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Tools <span className="text-destructive">*</span>
             </FormLabel>
             <Select value={field.value} onValueChange={field.onChange}>
               <FormControl>
-                <SelectTrigger data-testid="tool-select">
+                <SelectTrigger
+                  data-testid="tool-select"
+                  className={fieldControlClassName}
+                >
                   <SelectValue placeholder="Pilih tools" />
                 </SelectTrigger>
               </FormControl>
@@ -123,7 +136,7 @@ const SimilarityCheckFields = ({
         control={form.control}
         name="similarity_percent"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Hasil Cek (%) <span className="text-destructive">*</span>
             </FormLabel>
@@ -135,6 +148,7 @@ const SimilarityCheckFields = ({
                 min={0}
                 max={100}
                 step={0.01}
+                className={fieldControlClassName}
                 {...field}
               />
             </FormControl>
@@ -142,7 +156,7 @@ const SimilarityCheckFields = ({
           </FormItem>
         )}
       />
-    </>
+    </div>
   )
 }
 
