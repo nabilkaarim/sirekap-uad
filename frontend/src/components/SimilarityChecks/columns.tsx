@@ -24,49 +24,59 @@ function percentClassName(percent: number) {
   return "text-green-600 font-semibold"
 }
 
+function centeredHeader(label: string) {
+  return () => <span className="block text-center">{label}</span>
+}
+
 export const columns: ColumnDef<DataTableFeatures, SimilarityCheckPublic>[] = [
   {
     accessorKey: "check_date",
-    header: "Tanggal",
+    header: centeredHeader("Tanggal"),
     cell: ({ row }) => (
-      <span className="whitespace-nowrap">
+      <span className="block text-center whitespace-nowrap">
         {formatDate(row.original.check_date)}
       </span>
     ),
   },
   {
     accessorKey: "title",
-    header: "Judul",
-    cell: ({ row }) => <span>{row.original.title}</span>,
+    header: centeredHeader("Judul"),
+    cell: ({ row }) => (
+      <span className="block text-center">{row.original.title}</span>
+    ),
   },
   {
     accessorKey: "requester_name",
-    header: "Nama Pemohon",
+    header: centeredHeader("Nama Pemohon"),
     cell: ({ row }) => (
-      <span className="font-medium">{row.original.requester_name}</span>
+      <span className="block text-center font-medium">
+        {row.original.requester_name}
+      </span>
     ),
   },
   {
     accessorKey: "study_program",
-    header: "Prodi",
+    header: centeredHeader("Prodi"),
     cell: ({ row }) => (
-      <span className="text-muted-foreground">
+      <span className="block text-center text-muted-foreground">
         {row.original.study_program}
       </span>
     ),
   },
   {
     accessorKey: "tool",
-    header: "Tools",
-    cell: ({ row }) => <span>{toolLabels[row.original.tool]}</span>,
+    header: centeredHeader("Tools"),
+    cell: ({ row }) => (
+      <span className="block text-center">{toolLabels[row.original.tool]}</span>
+    ),
   },
   {
     accessorKey: "similarity_percent",
-    header: "Hasil Cek",
+    header: centeredHeader("Hasil Cek"),
     cell: ({ row }) => (
       <span
         className={cn(
-          "whitespace-nowrap",
+          "block text-center whitespace-nowrap",
           percentClassName(row.original.similarity_percent),
         )}
       >
@@ -76,9 +86,9 @@ export const columns: ColumnDef<DataTableFeatures, SimilarityCheckPublic>[] = [
   },
   {
     accessorKey: "checker_name",
-    header: "Pengecek",
+    header: centeredHeader("Pengecek"),
     cell: ({ row }) => (
-      <span className="text-muted-foreground">
+      <span className="block text-center text-muted-foreground">
         {row.original.checker_name || "-"}
       </span>
     ),
@@ -87,7 +97,7 @@ export const columns: ColumnDef<DataTableFeatures, SimilarityCheckPublic>[] = [
     id: "actions",
     header: () => <span className="sr-only">Actions</span>,
     cell: ({ row }) => (
-      <div className="flex justify-end">
+      <div className="flex justify-center">
         <SimilarityCheckActionsMenu check={row.original} />
       </div>
     ),
