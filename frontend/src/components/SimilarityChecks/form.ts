@@ -7,6 +7,7 @@ export const toolOptions = [
 
 export const similarityCheckFormSchema = z.object({
   check_date: z.string().min(1, { message: "Tanggal pengecekan wajib diisi" }),
+  title: z.string().min(1, { message: "Judul wajib diisi" }),
   requester_name: z.string().min(1, { message: "Nama pemohon wajib diisi" }),
   study_program: z.string().min(1, { message: "Prodi wajib diisi" }),
   tool: z.enum(["turnitin", "compilatio"]),

@@ -15,6 +15,7 @@ const fillCheckForm = async (
   prodi: string,
 ) => {
   await page.getByTestId("check-date-input").fill("2026-02-01")
+  await page.getByTestId("title-input").fill("Cek Plagiarisme Skripsi")
   await page.getByTestId("requester-name-input").fill(requesterName)
   await page.getByTestId("study-program-input").fill(prodi)
   await page.getByTestId("similarity-percent-input").fill("12.5")
@@ -71,6 +72,9 @@ test.describe("Similarity checks management", () => {
       page.getByText("Data cek similarity berhasil ditambahkan"),
     ).toBeVisible()
     await expect(page.getByText(requesterName)).toBeVisible()
+    await expect(
+      page.getByRole("row").filter({ hasText: requesterName }),
+    ).toContainText("Cek Plagiarisme Skripsi")
   })
 
   test("Cancel similarity check creation", async ({ page }) => {

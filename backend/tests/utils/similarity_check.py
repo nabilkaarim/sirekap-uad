@@ -13,6 +13,7 @@ def create_random_similarity_check(db: Session) -> SimilarityCheck:
     user = create_random_user(db)
     check_in = SimilarityCheckCreate(
         check_date=date.today(),
+        title=random_lower_string(),
         requester_name=random_lower_string(),
         study_program=random_lower_string(),
         tool=random.choice(list(SimilarityTool)),

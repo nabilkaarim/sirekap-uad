@@ -33,6 +33,28 @@ const SimilarityCheckFields = ({
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
       <FormField
         control={form.control}
+        name="title"
+        render={({ field }) => (
+          <FormItem className="sm:col-span-6">
+            <FormLabel>
+              Judul <span className="text-destructive">*</span>
+            </FormLabel>
+            <FormControl>
+              <Input
+                data-testid="title-input"
+                placeholder="Judul dokumen yang dicek"
+                type="text"
+                className={fieldControlClassName}
+                {...field}
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
         name="requester_name"
         render={({ field }) => (
           <FormItem className="sm:col-span-3">

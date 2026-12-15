@@ -44,6 +44,7 @@ const EditSimilarityCheck = ({
     criteriaMode: "all",
     defaultValues: {
       check_date: check.check_date,
+      title: check.title,
       requester_name: check.requester_name,
       study_program: check.study_program,
       tool: check.tool,
@@ -57,6 +58,7 @@ const EditSimilarityCheck = ({
         path: { id: check.id },
         body: {
           check_date: data.check_date,
+          title: data.title,
           requester_name: data.requester_name,
           study_program: data.study_program,
           tool: data.tool,

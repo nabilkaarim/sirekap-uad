@@ -851,6 +851,10 @@ export type SimilarityCheckCreate = {
      */
     check_date: string;
     /**
+     * Title
+     */
+    title: string;
+    /**
      * Requester Name
      */
     requester_name: string;
@@ -873,6 +877,10 @@ export type SimilarityCheckPublic = {
      * Check Date
      */
     check_date: string;
+    /**
+     * Title
+     */
+    title: string;
     /**
      * Requester Name
      */
@@ -912,6 +920,10 @@ export type SimilarityCheckUpdate = {
      * Check Date
      */
     check_date?: string | null;
+    /**
+     * Title
+     */
+    title?: string | null;
     /**
      * Requester Name
      */

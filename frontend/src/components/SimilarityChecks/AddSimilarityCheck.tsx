@@ -20,6 +20,7 @@ import SimilarityCheckFields from "./SimilarityCheckFields"
 
 const defaultValues: SimilarityCheckFormData = {
   check_date: todayIsoDate(),
+  title: "",
   requester_name: "",
   study_program: "",
   tool: "turnitin",
@@ -44,6 +45,7 @@ const AddSimilarityCheck = () => {
       SimilarityChecksService.createSimilarityCheck({
         body: {
           check_date: data.check_date,
+          title: data.title,
           requester_name: data.requester_name,
           study_program: data.study_program,
           tool: data.tool,

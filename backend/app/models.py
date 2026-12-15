@@ -75,6 +75,7 @@ class SimilaritySearchField(StrEnum):
 # Shared properties
 class SimilarityCheckBase(SQLModel):
     check_date: date
+    title: str = Field(min_length=1, max_length=255)
     requester_name: str = Field(min_length=1, max_length=255)
     study_program: str = Field(min_length=1, max_length=255)
     tool: SimilarityTool
@@ -89,6 +90,7 @@ class SimilarityCheckCreate(SimilarityCheckBase):
 # Properties to receive on similarity check update
 class SimilarityCheckUpdate(SQLModel):
     check_date: date | None = None
+    title: str | None = Field(default=None, min_length=1, max_length=255)
     requester_name: str | None = Field(default=None, min_length=1, max_length=255)
     study_program: str | None = Field(default=None, min_length=1, max_length=255)
     tool: SimilarityTool | None = None

@@ -35,6 +35,11 @@ export const columns: ColumnDef<DataTableFeatures, SimilarityCheckPublic>[] = [
     ),
   },
   {
+    accessorKey: "title",
+    header: "Judul",
+    cell: ({ row }) => <span>{row.original.title}</span>,
+  },
+  {
     accessorKey: "requester_name",
     header: "Nama Pemohon",
     cell: ({ row }) => (

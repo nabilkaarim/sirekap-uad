@@ -14,6 +14,7 @@ def test_create_similarity_check(
 ) -> None:
     data = {
         "check_date": "2026-02-01",
+        "title": "Cek Plagiarisme Skripsi",
         "requester_name": "Budi Santoso",
         "study_program": "Teknik Informatika",
         "tool": "turnitin",
@@ -26,6 +27,7 @@ def test_create_similarity_check(
     )
     assert response.status_code == 200
     content = response.json()
+    assert content["title"] == data["title"]
     assert content["requester_name"] == data["requester_name"]
     assert content["study_program"] == data["study_program"]
     assert content["tool"] == data["tool"]
@@ -41,6 +43,7 @@ def test_create_similarity_check_invalid_percent(
 ) -> None:
     data = {
         "check_date": "2026-02-01",
+        "title": "Cek Plagiarisme Skripsi",
         "requester_name": "Budi Santoso",
         "study_program": "Teknik Informatika",
         "tool": "turnitin",
@@ -59,6 +62,7 @@ def test_create_similarity_check_invalid_tool(
 ) -> None:
     data = {
         "check_date": "2026-02-01",
+        "title": "Cek Plagiarisme Skripsi",
         "requester_name": "Budi Santoso",
         "study_program": "Teknik Informatika",
         "tool": "grammarly",
@@ -83,6 +87,7 @@ def test_read_similarity_check(
     assert response.status_code == 200
     content = response.json()
     assert content["id"] == str(check.id)
+    assert content["title"] == check.title
     assert content["requester_name"] == check.requester_name
     assert content["study_program"] == check.study_program
     tool_value = (
@@ -127,6 +132,7 @@ def test_read_similarity_checks_filter_by_tool(
             headers=superuser_token_headers,
             json={
                 "check_date": "2026-02-01",
+                "title": "Cek Plagiarisme",
                 "requester_name": "Budi Santoso",
                 "study_program": study_program,
                 "tool": tool,
@@ -155,6 +161,7 @@ def test_read_similarity_checks_filter_by_date(
             headers=superuser_token_headers,
             json={
                 "check_date": check_date,
+                "title": "Cek Plagiarisme",
                 "requester_name": "Budi Santoso",
                 "study_program": study_program,
                 "tool": "turnitin",
@@ -177,7 +184,11 @@ def test_update_similarity_check_by_normal_user(
     client: TestClient, normal_user_token_headers: dict[str, str], db: Session
 ) -> None:
     check = create_random_similarity_check(db)
-    data = {"requester_name": "Updated Name", "similarity_percent": 5.0}
+    data = {
+        "title": "Judul Baru",
+        "requester_name": "Updated Name",
+        "similarity_percent": 5.0,
+    }
     response = client.patch(
         f"{settings.API_V1_STR}/similarity-checks/{check.id}",
         headers=normal_user_token_headers,
@@ -185,6 +196,7 @@ def test_update_similarity_check_by_normal_user(
     )
     assert response.status_code == 200
     content = response.json()
+    assert content["title"] == data["title"]
     assert content["requester_name"] == data["requester_name"]
     assert content["similarity_percent"] == data["similarity_percent"]
     assert content["id"] == str(check.id)
