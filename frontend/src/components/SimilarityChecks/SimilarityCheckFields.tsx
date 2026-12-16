@@ -57,7 +57,7 @@ const SimilarityCheckFields = ({
         control={form.control}
         name="requester_name"
         render={({ field }) => (
-          <FormItem className="sm:col-span-3">
+          <FormItem className="sm:col-span-6">
             <FormLabel>
               Nama Pemohon <span className="text-destructive">*</span>
             </FormLabel>
@@ -79,7 +79,7 @@ const SimilarityCheckFields = ({
         control={form.control}
         name="study_program"
         render={({ field }) => (
-          <FormItem className="sm:col-span-3">
+          <FormItem className="sm:col-span-6">
             <FormLabel>
               Prodi <span className="text-destructive">*</span>
             </FormLabel>
