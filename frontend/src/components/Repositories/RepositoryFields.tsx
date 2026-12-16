@@ -39,7 +39,7 @@ const RepositoryFields = ({
         control={form.control}
         name="manuscript_title"
         render={({ field }) => (
-          <FormItem className="sm:col-span-2 repository-form-span-6">
+          <FormItem className="sm:col-span-2 repository-form-span-12">
             <FormLabel>
               Judul Naskah <span className="text-destructive">*</span>
             </FormLabel>
@@ -61,7 +61,7 @@ const RepositoryFields = ({
         control={form.control}
         name="author_name"
         render={({ field }) => (
-          <FormItem className="repository-form-span-3">
+          <FormItem className="sm:col-span-2 repository-form-span-12">
             <FormLabel>
               Nama Pengarang <span className="text-destructive">*</span>
             </FormLabel>
@@ -83,7 +83,7 @@ const RepositoryFields = ({
         control={form.control}
         name="study_program"
         render={({ field }) => (
-          <FormItem className="repository-form-span-3">
+          <FormItem className="sm:col-span-2 repository-form-span-12">
             <FormLabel>
               Program Studi <span className="text-destructive">*</span>
             </FormLabel>

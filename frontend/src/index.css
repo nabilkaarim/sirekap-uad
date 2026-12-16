@@ -129,6 +129,9 @@
   .repository-form-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+  .repository-form-span-12 {
+    grid-column: span 12 / span 12;
+  }
   .repository-form-span-6 {
     grid-column: span 6 / span 6;
   }
