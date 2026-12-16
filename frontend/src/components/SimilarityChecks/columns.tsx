@@ -10,12 +10,14 @@ const toolLabels: Record<SimilarityCheckPublic["tool"], string> = {
   compilatio: "Compilatio",
 }
 
+const dateFormatter = new Intl.DateTimeFormat("id-ID", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+})
+
 function formatDate(value: string) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString("id-ID", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  })
+  return dateFormatter.format(new Date(`${value}T00:00:00`))
 }
 
 function percentClassName(percent: number) {

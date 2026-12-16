@@ -76,6 +76,9 @@ test.describe("Similarity checks management", () => {
     await expect(
       page.getByRole("row").filter({ hasText: requesterName }),
     ).toContainText("Cek Plagiarisme Skripsi")
+    await expect(
+      page.getByRole("row").filter({ hasText: requesterName }),
+    ).toContainText("01/02/2026")
   })
 
   test("Cancel similarity check creation", async ({ page }) => {
