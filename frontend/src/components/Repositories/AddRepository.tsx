@@ -1,21 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Plus } from "lucide-react"
-import { useState } from "react"
+import { useNavigate } from "@tanstack/react-router"
+import { Check } from "lucide-react"
 import { useForm } from "react-hook-form"
 
 import { RepositoriesService } from "@/client"
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
@@ -29,7 +19,7 @@ import {
 import RepositoryFields from "./RepositoryFields"
 
 const AddRepository = () => {
-  const [isOpen, setIsOpen] = useState(false)
+  const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
   const { studyPrograms } = useStudyProgramSuggestions()
@@ -64,16 +54,7 @@ const AddRepository = () => {
       }),
     onSuccess: () => {
       showSuccessToast("Data repositori berhasil ditambahkan")
-      form.reset({
-        approval_date: todayIsoDate(),
-        manuscript_title: "",
-        author_name: "",
-        study_program: "",
-        manuscript_type: "skripsi",
-        status: "approve",
-        file_url: "",
-      })
-      setIsOpen(false)
+      navigate({ to: "/repositories" })
     },
     onError: handleError.bind(showErrorToast),
     onSettled: () => {
@@ -86,54 +67,40 @@ const AddRepository = () => {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button className="my-4">
-          <Plus className="mr-2" />
-          Tambah Data
-        </Button>
-      </DialogTrigger>
-      <DialogContent
-        closeLabel="Tutup"
-        className="sm:max-w-[min(1040px,calc(100%-2rem))] max-h-[90vh] overflow-y-auto px-8"
-      >
-        <DialogHeader>
-          <DialogTitle>Tambah Data Repositori</DialogTitle>
-          <DialogDescription>
-            Isi detail naskah yang telah disetujui.
-          </DialogDescription>
-        </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2 repository-form-grid">
+    <div className="rounded-lg border bg-card shadow-sm">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="p-5 sm:p-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 repository-form-grid">
               <RepositoryFields form={form} studyPrograms={studyPrograms} />
             </div>
+          </div>
 
-            <DialogFooter className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-muted-foreground">* Wajib diisi</p>
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <DialogClose asChild>
-                  <Button
-                    variant="outline"
-                    disabled={mutation.isPending}
-                    className="h-[46px] rounded-[10px] border-[#8a919c] bg-white text-slate-900 hover:bg-slate-50 dark:bg-white dark:text-slate-900"
-                  >
-                    Batal
-                  </Button>
-                </DialogClose>
-                <LoadingButton
-                  type="submit"
-                  loading={mutation.isPending}
-                  className="h-[46px] rounded-[10px] bg-[#00796b] text-white hover:bg-[#00695c]"
-                >
-                  Simpan
-                </LoadingButton>
-              </div>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogContent>
-    </Dialog>
+          <div className="flex flex-col gap-3 border-t px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="text-xs text-muted-foreground">* Wajib diisi</p>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={mutation.isPending}
+                onClick={() => navigate({ to: "/repositories" })}
+                className="h-[46px] rounded-[10px] border-[#8a919c] bg-white text-slate-900 hover:bg-slate-50 dark:bg-white dark:text-slate-900"
+              >
+                Batal
+              </Button>
+              <LoadingButton
+                type="submit"
+                loading={mutation.isPending}
+                className="h-[46px] rounded-[10px] bg-[#00796b] text-white hover:bg-[#00695c]"
+              >
+                <Check className="mr-2 size-4" />
+                Simpan
+              </LoadingButton>
+            </div>
+          </div>
+        </form>
+      </Form>
+    </div>
   )
 }
 

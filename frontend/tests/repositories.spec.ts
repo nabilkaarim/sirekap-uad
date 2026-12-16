@@ -29,9 +29,14 @@ test("Repositories page is accessible and shows correct title", async ({
   ).toBeVisible()
 })
 
-test("Add data button is visible", async ({ page }) => {
+test("Add data button opens the create page", async ({ page }) => {
   await page.goto("/repositories")
-  await expect(page.getByRole("button", { name: "Tambah Data" })).toBeVisible()
+  await page.getByRole("link", { name: "Tambah Data" }).click()
+
+  await expect(page).toHaveURL(/\/repositories\/new$/)
+  await expect(
+    page.getByRole("heading", { name: "Tambah Data Repositori" }),
+  ).toBeVisible()
 })
 
 test.describe("Repositories management", () => {
@@ -53,7 +58,7 @@ test.describe("Repositories management", () => {
     const title = randomManuscriptTitle()
     const prodi = randomStudyProgram()
 
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await fillRepositoryForm(page, title, prodi)
     await page.getByTestId("manuscript-type-select").click()
     await page.getByRole("option", { name: "Tesis" }).click()
@@ -72,17 +77,20 @@ test.describe("Repositories management", () => {
   })
 
   test("Cancel repository entry creation", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page
       .getByTestId("manuscript-title-input")
       .fill("Judul yang dibatalkan")
     await page.getByRole("button", { name: "Batal" }).click()
 
-    await expect(page.getByRole("dialog")).not.toBeVisible()
+    await expect(page).toHaveURL(/\/repositories$/)
+    await expect(
+      page.getByRole("heading", { name: "Repositori" }),
+    ).toBeVisible()
   })
 
   test("Manuscript title is required", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page.getByTestId("manuscript-title-input").fill("")
     await page.getByTestId("manuscript-title-input").blur()
 
@@ -90,7 +98,7 @@ test.describe("Repositories management", () => {
   })
 
   test("Author name is required", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page.getByTestId("author-name-input").fill("")
     await page.getByTestId("author-name-input").blur()
 
@@ -98,7 +106,7 @@ test.describe("Repositories management", () => {
   })
 
   test("File URL is required", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page.getByTestId("file-url-input").fill("")
     await page.getByTestId("file-url-input").blur()
 
@@ -111,13 +119,13 @@ test.describe("Repositories management", () => {
     test.beforeEach(async ({ page }) => {
       title = randomManuscriptTitle()
 
-      await page.getByRole("button", { name: "Tambah Data" }).click()
+      await page.getByRole("link", { name: "Tambah Data" }).click()
       await fillRepositoryForm(page, title, randomStudyProgram())
       await page.getByRole("button", { name: "Simpan" }).click()
       await expect(
         page.getByText("Data repositori berhasil ditambahkan"),
       ).toBeVisible()
-      await expect(page.getByRole("dialog")).not.toBeVisible()
+      await expect(page).toHaveURL(/\/repositories$/)
     })
 
     test("Edit a repository entry successfully", async ({ page }) => {
