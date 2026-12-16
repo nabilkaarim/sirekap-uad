@@ -1,5 +1,6 @@
 import type { UseFormReturn } from "react-hook-form"
 
+import { StudyProgramCombobox } from "@/components/Common/StudyProgramCombobox"
 import {
   FormControl,
   FormField,
@@ -83,23 +84,16 @@ const SimilarityCheckFields = ({ form }: SimilarityCheckFieldsProps) => {
             <FormLabel>
               Prodi <span className="text-destructive">*</span>
             </FormLabel>
-            <Select value={field.value ?? ""} onValueChange={field.onChange}>
-              <FormControl>
-                <SelectTrigger
-                  data-testid="study-program-select"
-                  className={fieldControlClassName}
-                >
-                  <SelectValue placeholder="Pilih prodi" />
-                </SelectTrigger>
-              </FormControl>
-              <SelectContent>
-                {studyProgramOptions.map((program) => (
-                  <SelectItem key={program} value={program}>
-                    {program}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <FormControl>
+              <StudyProgramCombobox
+                data-testid="study-program-select"
+                value={field.value ?? ""}
+                options={studyProgramOptions}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                className="h-[46px] w-full rounded-[10px] border-[#8a919c]"
+              />
+            </FormControl>
             <FormMessage />
           </FormItem>
         )}
