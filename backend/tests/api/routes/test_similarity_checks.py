@@ -4,9 +4,8 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session
 
 from app.core.config import settings
-from app.models import SimilarityTool
+from app.models import SimilarityTool, StudyProgram
 from tests.utils.similarity_check import create_random_similarity_check
-from tests.utils.utils import random_lower_string
 
 
 def test_create_similarity_check(
@@ -16,7 +15,7 @@ def test_create_similarity_check(
         "check_date": "2026-02-01",
         "title": "Cek Plagiarisme Skripsi",
         "requester_name": "Budi Santoso",
-        "study_program": "Teknik Informatika",
+        "study_program": "Informatika",
         "tool": "turnitin",
         "similarity_percent": 12.5,
     }
@@ -45,7 +44,7 @@ def test_create_similarity_check_invalid_percent(
         "check_date": "2026-02-01",
         "title": "Cek Plagiarisme Skripsi",
         "requester_name": "Budi Santoso",
-        "study_program": "Teknik Informatika",
+        "study_program": "Informatika",
         "tool": "turnitin",
         "similarity_percent": 150,
     }
@@ -64,8 +63,27 @@ def test_create_similarity_check_invalid_tool(
         "check_date": "2026-02-01",
         "title": "Cek Plagiarisme Skripsi",
         "requester_name": "Budi Santoso",
-        "study_program": "Teknik Informatika",
+        "study_program": "Informatika",
         "tool": "grammarly",
+        "similarity_percent": 12.5,
+    }
+    response = client.post(
+        f"{settings.API_V1_STR}/similarity-checks/",
+        headers=superuser_token_headers,
+        json=data,
+    )
+    assert response.status_code == 422
+
+
+def test_create_similarity_check_invalid_study_program(
+    client: TestClient, superuser_token_headers: dict[str, str]
+) -> None:
+    data = {
+        "check_date": "2026-02-01",
+        "title": "Cek Plagiarisme Skripsi",
+        "requester_name": "Budi Santoso",
+        "study_program": "Teknik Informatika",
+        "tool": "turnitin",
         "similarity_percent": 12.5,
     }
     response = client.post(
@@ -125,7 +143,7 @@ def test_read_similarity_checks(
 def test_read_similarity_checks_filter_by_tool(
     client: TestClient, superuser_token_headers: dict[str, str]
 ) -> None:
-    study_program = random_lower_string()
+    study_program = StudyProgram.hukum
     for tool in ("turnitin", "compilatio"):
         client.post(
             f"{settings.API_V1_STR}/similarity-checks/",
@@ -147,14 +165,17 @@ def test_read_similarity_checks_filter_by_tool(
     )
     assert response.status_code == 200
     content = response.json()
-    assert content["count"] == 1
-    assert content["data"][0]["tool"] == "turnitin"
+    assert content["count"] >= 1
+    assert all(item["tool"] == "turnitin" for item in content["data"])
+    assert all(
+        item["study_program"] == study_program for item in content["data"]
+    )
 
 
 def test_read_similarity_checks_filter_by_date(
     client: TestClient, superuser_token_headers: dict[str, str]
 ) -> None:
-    study_program = random_lower_string()
+    study_program = StudyProgram.psikologi
     for check_date in ("2026-01-15", "2026-03-15"):
         client.post(
             f"{settings.API_V1_STR}/similarity-checks/",
@@ -176,8 +197,13 @@ def test_read_similarity_checks_filter_by_date(
     )
     assert response.status_code == 200
     content = response.json()
-    assert content["count"] == 1
-    assert content["data"][0]["check_date"] == "2026-03-15"
+    assert content["count"] >= 1
+    assert all(
+        item["study_program"] == study_program for item in content["data"]
+    )
+    assert all(
+        item["check_date"] >= "2026-02-01" for item in content["data"]
+    )
 
 
 def test_update_similarity_check_by_normal_user(

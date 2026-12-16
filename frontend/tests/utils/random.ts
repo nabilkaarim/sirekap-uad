@@ -21,8 +21,16 @@ export const randomItemDescription = () =>
 export const randomRequesterName = () =>
   `Mahasiswa ${Math.random().toString(36).substring(7)}`
 
-export const randomStudyProgram = () =>
-  `Prodi ${Math.random().toString(36).substring(7)}`
+export const randomStudyProgram = () => {
+  const studyPrograms = [
+    "Informatika",
+    "Manajemen",
+    "Hukum",
+    "Gizi",
+    "Psikologi",
+  ]
+  return studyPrograms[Math.floor(Math.random() * studyPrograms.length)]
+}
 
 export const randomManuscriptTitle = () =>
   `Naskah ${Math.random().toString(36).substring(7)}`

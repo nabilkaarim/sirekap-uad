@@ -62,6 +62,52 @@ class UsersPublic(SQLModel):
     count: int
 
 
+class StudyProgram(StrEnum):
+    bahasa_dan_sastra_arab = "Bahasa dan Sastra Arab"
+    ilmu_hadis = "Ilmu Hadis"
+    pendidikan_agama_islam = "Pendidikan Agama Islam"
+    perbankan_syariah = "Perbankan Syariah"
+    sastra_inggris = "Sastra Inggris"
+    sastra_indonesia = "Sastra Indonesia"
+    ilmu_komunikasi = "Ilmu Komunikasi"
+    fisika = "Fisika"
+    biologi = "Biologi"
+    matematika = "Matematika"
+    sistem_informasi = "Sistem Informasi"
+    manajemen = "Manajemen"
+    ekonomi_pembangunan = "Ekonomi Pembangunan"
+    akuntansi = "Akuntansi"
+    bisnis_jasa_makanan = "Bisnis Jasa Makanan"
+    bimbingan_dan_konseling = "Bimbingan dan Konseling"
+    pendidikan_bahasa_dan_sastra_indonesia = "Pendidikan Bahasa dan Sastra Indonesia"
+    pendidikan_bahasa_inggris = "Pendidikan Bahasa Inggris"
+    pendidikan_matematika = "Pendidikan Matematika"
+    pendidikan_fisika = "Pendidikan Fisika"
+    pendidikan_biologi = "Pendidikan Biologi"
+    pendidikan_guru_sekolah_dasar = "Pendidikan Guru Sekolah Dasar"
+    pendidikan_guru_paud = "Pendidikan Guru PAUD"
+    pendidikan_pancasila_dan_kewarganegaraan = (
+        "Pendidikan Pancasila dan Kewarganegaraan"
+    )
+    pendidikan_vokasional_teknologi_otomotif = (
+        "Pendidikan Vokasional Teknologi Otomotif"
+    )
+    pendidikan_vokasional_teknik_elektronika = (
+        "Pendidikan Vokasional Teknik Elektronika"
+    )
+    informatika = "Informatika"
+    teknik_industri = "Teknik Industri"
+    teknik_elektro = "Teknik Elektro"
+    teknik_kimia = "Teknik Kimia"
+    teknologi_pangan = "Teknologi Pangan"
+    hukum = "Hukum"
+    psikologi = "Psikologi"
+    kesehatan_masyarakat = "Kesehatan Masyarakat"
+    gizi = "Gizi"
+    farmasi = "Farmasi"
+    kedokteran = "Kedokteran"
+
+
 class SimilarityTool(StrEnum):
     turnitin = "turnitin"
     compilatio = "compilatio"
@@ -77,7 +123,7 @@ class SimilarityCheckBase(SQLModel):
     check_date: date
     title: str = Field(min_length=1, max_length=255)
     requester_name: str = Field(min_length=1, max_length=255)
-    study_program: str = Field(min_length=1, max_length=255)
+    study_program: StudyProgram
     tool: SimilarityTool
     similarity_percent: float = Field(ge=0, le=100)
 
@@ -92,7 +138,7 @@ class SimilarityCheckUpdate(SQLModel):
     check_date: date | None = None
     title: str | None = Field(default=None, min_length=1, max_length=255)
     requester_name: str | None = Field(default=None, min_length=1, max_length=255)
-    study_program: str | None = Field(default=None, min_length=1, max_length=255)
+    study_program: StudyProgram | None = None
     tool: SimilarityTool | None = None
     similarity_percent: float | None = Field(default=None, ge=0, le=100)
 
@@ -102,6 +148,16 @@ class SimilarityCheck(SimilarityCheckBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     checker_id: uuid.UUID = Field(foreign_key="user.id", index=True)
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    study_program: StudyProgram = Field(
+        sa_column=Column(
+            SAEnum(
+                StudyProgram,
+                name="studyprogram",
+                values_callable=lambda enum_cls: [member.value for member in enum_cls],
+            ),
+            nullable=False,
+        )
+    )
 
 
 # Properties to return via API, id is always required

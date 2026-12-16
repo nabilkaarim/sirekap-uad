@@ -3,6 +3,7 @@ from datetime import date
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
+from sqlalchemy import String, cast
 from sqlmodel import col, func, select
 
 from app.api.deps import CurrentUser, SessionDep
@@ -47,13 +48,15 @@ def read_similarity_checks(
     filters: list[Any] = []
     if search:
         search_column = (
-            SimilarityCheck.study_program
+            cast(SimilarityCheck.study_program, String)
             if search_field is SimilaritySearchField.study_program
-            else SimilarityCheck.requester_name
+            else col(SimilarityCheck.requester_name)
         )
-        filters.append(col(search_column).ilike(f"%{search}%"))
+        filters.append(search_column.ilike(f"%{search}%"))
     if study_program:
-        filters.append(col(SimilarityCheck.study_program).ilike(f"%{study_program}%"))
+        filters.append(
+            cast(SimilarityCheck.study_program, String).ilike(f"%{study_program}%")
+        )
     if tool is not None:
         filters.append(SimilarityCheck.tool == tool)
     if date_from is not None:

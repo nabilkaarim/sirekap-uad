@@ -4,7 +4,12 @@ from datetime import date
 from sqlmodel import Session
 
 from app import crud
-from app.models import SimilarityCheck, SimilarityCheckCreate, SimilarityTool
+from app.models import (
+    SimilarityCheck,
+    SimilarityCheckCreate,
+    SimilarityTool,
+    StudyProgram,
+)
 from tests.utils.user import create_random_user
 from tests.utils.utils import random_lower_string
 
@@ -15,7 +20,7 @@ def create_random_similarity_check(db: Session) -> SimilarityCheck:
         check_date=date.today(),
         title=random_lower_string(),
         requester_name=random_lower_string(),
-        study_program=random_lower_string(),
+        study_program=StudyProgram.informatika,
         tool=random.choice(list(SimilarityTool)),
         similarity_percent=round(random.uniform(0, 100), 2),
     )

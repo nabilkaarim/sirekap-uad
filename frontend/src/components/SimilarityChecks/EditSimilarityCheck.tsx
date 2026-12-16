@@ -19,7 +19,6 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
-import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 import { handleError } from "@/utils"
 import { type SimilarityCheckFormData, similarityCheckFormSchema } from "./form"
 import SimilarityCheckFields from "./SimilarityCheckFields"
@@ -36,7 +35,6 @@ const EditSimilarityCheck = ({
   const [isOpen, setIsOpen] = useState(false)
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
-  const { studyPrograms } = useStudyProgramSuggestions()
 
   const form = useForm<SimilarityCheckFormData>({
     resolver: zodResolver(similarityCheckFormSchema),
@@ -102,10 +100,7 @@ const EditSimilarityCheck = ({
               </DialogDescription>
             </DialogHeader>
             <div className="py-4">
-              <SimilarityCheckFields
-                form={form}
-                studyPrograms={studyPrograms}
-              />
+              <SimilarityCheckFields form={form} />
             </div>
 
             <DialogFooter className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

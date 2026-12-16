@@ -2,14 +2,13 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import { Check } from "lucide-react"
-import { useForm } from "react-hook-form"
+import { type DefaultValues, useForm } from "react-hook-form"
 
 import { SimilarityChecksService } from "@/client"
 import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
-import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 import { handleError } from "@/utils"
 import {
   type SimilarityCheckFormData,
@@ -18,11 +17,10 @@ import {
 } from "./form"
 import SimilarityCheckFields from "./SimilarityCheckFields"
 
-const defaultValues: SimilarityCheckFormData = {
+const defaultValues: DefaultValues<SimilarityCheckFormData> = {
   check_date: todayIsoDate(),
   title: "",
   requester_name: "",
-  study_program: "",
   tool: "turnitin",
   similarity_percent: "",
 }
@@ -31,7 +29,6 @@ const AddSimilarityCheck = () => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
-  const { studyPrograms } = useStudyProgramSuggestions()
 
   const form = useForm<SimilarityCheckFormData>({
     resolver: zodResolver(similarityCheckFormSchema),
@@ -71,7 +68,7 @@ const AddSimilarityCheck = () => {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="p-5 sm:p-6">
-            <SimilarityCheckFields form={form} studyPrograms={studyPrograms} />
+            <SimilarityCheckFields form={form} />
           </div>
 
           <div className="flex justify-end gap-2 border-t px-5 py-4 sm:px-6">

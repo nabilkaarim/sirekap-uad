@@ -17,7 +17,8 @@ const fillCheckForm = async (
   await page.getByTestId("check-date-input").fill("2026-02-01")
   await page.getByTestId("title-input").fill("Cek Plagiarisme Skripsi")
   await page.getByTestId("requester-name-input").fill(requesterName)
-  await page.getByTestId("study-program-input").fill(prodi)
+  await page.getByTestId("study-program-select").click()
+  await page.getByRole("option", { name: prodi }).click()
   await page.getByTestId("similarity-percent-input").fill("12.5")
 }
 

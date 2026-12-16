@@ -858,10 +858,7 @@ export type SimilarityCheckCreate = {
      * Requester Name
      */
     requester_name: string;
-    /**
-     * Study Program
-     */
-    study_program: string;
+    study_program: StudyProgram;
     tool: SimilarityTool;
     /**
      * Similarity Percent
@@ -885,10 +882,7 @@ export type SimilarityCheckPublic = {
      * Requester Name
      */
     requester_name: string;
-    /**
-     * Study Program
-     */
-    study_program: string;
+    study_program: StudyProgram;
     tool: SimilarityTool;
     /**
      * Similarity Percent
@@ -928,10 +922,7 @@ export type SimilarityCheckUpdate = {
      * Requester Name
      */
     requester_name?: string | null;
-    /**
-     * Study Program
-     */
-    study_program?: string | null;
+    study_program?: StudyProgram | null;
     tool?: SimilarityTool | null;
     /**
      * Similarity Percent
@@ -962,6 +953,11 @@ export type SimilaritySearchField = 'requester' | 'study_program';
  * SimilarityTool
  */
 export type SimilarityTool = 'turnitin' | 'compilatio';
+
+/**
+ * StudyProgram
+ */
+export type StudyProgram = 'Bahasa dan Sastra Arab' | 'Ilmu Hadis' | 'Pendidikan Agama Islam' | 'Perbankan Syariah' | 'Sastra Inggris' | 'Sastra Indonesia' | 'Ilmu Komunikasi' | 'Fisika' | 'Biologi' | 'Matematika' | 'Sistem Informasi' | 'Manajemen' | 'Ekonomi Pembangunan' | 'Akuntansi' | 'Bisnis Jasa Makanan' | 'Bimbingan dan Konseling' | 'Pendidikan Bahasa dan Sastra Indonesia' | 'Pendidikan Bahasa Inggris' | 'Pendidikan Matematika' | 'Pendidikan Fisika' | 'Pendidikan Biologi' | 'Pendidikan Guru Sekolah Dasar' | 'Pendidikan Guru PAUD' | 'Pendidikan Pancasila dan Kewarganegaraan' | 'Pendidikan Vokasional Teknologi Otomotif' | 'Pendidikan Vokasional Teknik Elektronika' | 'Informatika' | 'Teknik Industri' | 'Teknik Elektro' | 'Teknik Kimia' | 'Teknologi Pangan' | 'Hukum' | 'Psikologi' | 'Kesehatan Masyarakat' | 'Gizi' | 'Farmasi' | 'Kedokteran';
 
 /**
  * Token

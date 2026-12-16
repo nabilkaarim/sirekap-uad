@@ -15,20 +15,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { type SimilarityCheckFormData, toolOptions } from "./form"
+import {
+  type SimilarityCheckFormData,
+  studyProgramOptions,
+  toolOptions,
+} from "./form"
 
 interface SimilarityCheckFieldsProps {
   form: UseFormReturn<SimilarityCheckFormData>
-  studyPrograms?: string[]
 }
 
 const fieldControlClassName =
   "h-[46px] w-full rounded-[10px] border-[#8a919c] data-[size=default]:h-[46px]"
 
-const SimilarityCheckFields = ({
-  form,
-  studyPrograms = [],
-}: SimilarityCheckFieldsProps) => {
+const SimilarityCheckFields = ({ form }: SimilarityCheckFieldsProps) => {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
       <FormField
@@ -83,21 +83,23 @@ const SimilarityCheckFields = ({
             <FormLabel>
               Prodi <span className="text-destructive">*</span>
             </FormLabel>
-            <FormControl>
-              <Input
-                data-testid="study-program-input"
-                placeholder="Nama program studi"
-                type="text"
-                list="study-program-options"
-                className={fieldControlClassName}
-                {...field}
-              />
-            </FormControl>
-            <datalist id="study-program-options">
-              {studyPrograms.map((program) => (
-                <option key={program} value={program} />
-              ))}
-            </datalist>
+            <Select value={field.value ?? ""} onValueChange={field.onChange}>
+              <FormControl>
+                <SelectTrigger
+                  data-testid="study-program-select"
+                  className={fieldControlClassName}
+                >
+                  <SelectValue placeholder="Pilih prodi" />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {studyProgramOptions.map((program) => (
+                  <SelectItem key={program} value={program}>
+                    {program}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <FormMessage />
           </FormItem>
         )}
