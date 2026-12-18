@@ -41,13 +41,6 @@ export const columns: ColumnDef<DataTableFeatures, SimilarityCheckPublic>[] = [
     ),
   },
   {
-    accessorKey: "title",
-    header: centeredHeader("Judul"),
-    cell: ({ row }) => (
-      <span className="block text-center">{row.original.title}</span>
-    ),
-  },
-  {
     accessorKey: "requester_name",
     header: centeredHeader("Nama Pemohon"),
     cell: ({ row }) => (
@@ -63,6 +56,13 @@ export const columns: ColumnDef<DataTableFeatures, SimilarityCheckPublic>[] = [
       <span className="block text-center text-muted-foreground">
         {row.original.study_program}
       </span>
+    ),
+  },
+  {
+    accessorKey: "title",
+    header: centeredHeader("Judul"),
+    cell: ({ row }) => (
+      <span className="block text-center">{row.original.title}</span>
     ),
   },
   {
@@ -83,15 +83,6 @@ export const columns: ColumnDef<DataTableFeatures, SimilarityCheckPublic>[] = [
         )}
       >
         {row.original.similarity_percent}%
-      </span>
-    ),
-  },
-  {
-    accessorKey: "checker_name",
-    header: centeredHeader("Pengecek"),
-    cell: ({ row }) => (
-      <span className="block text-center text-muted-foreground">
-        {row.original.checker_name || "-"}
       </span>
     ),
   },
