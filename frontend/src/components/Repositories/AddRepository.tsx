@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
-import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 import { handleError } from "@/utils"
 import {
   type RepositoryFormData,
@@ -22,7 +21,6 @@ const AddRepository = () => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
-  const { studyPrograms } = useStudyProgramSuggestions()
 
   const form = useForm<RepositoryFormData>({
     resolver: zodResolver(repositoryFormSchema),
@@ -72,7 +70,7 @@ const AddRepository = () => {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="p-5 sm:p-6">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 repository-form-grid">
-              <RepositoryFields form={form} studyPrograms={studyPrograms} />
+              <RepositoryFields form={form} />
             </div>
           </div>
 

@@ -14,6 +14,7 @@ const fillRepositoryForm = async (page: Page, title: string, prodi: string) => {
   await page.getByTestId("manuscript-title-input").fill(title)
   await page.getByTestId("author-name-input").fill("Penulis Test")
   await page.getByTestId("repository-study-program-input").fill(prodi)
+  await page.getByRole("option", { name: prodi, exact: true }).click()
   await page
     .getByTestId("file-url-input")
     .fill("https://example.com/naskah.pdf")

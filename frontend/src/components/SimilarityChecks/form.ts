@@ -1,51 +1,11 @@
 import { z } from "zod"
 
-import type { StudyProgram } from "@/client"
+import { studyProgramOptions } from "@/components/Common/studyPrograms"
 
 export const toolOptions = [
   { value: "turnitin", label: "Turnitin" },
   { value: "compilatio", label: "Compilatio" },
 ] as const
-
-export const studyProgramOptions = [
-  "Bahasa dan Sastra Arab",
-  "Ilmu Hadis",
-  "Pendidikan Agama Islam",
-  "Perbankan Syariah",
-  "Sastra Inggris",
-  "Sastra Indonesia",
-  "Ilmu Komunikasi",
-  "Fisika",
-  "Biologi",
-  "Matematika",
-  "Sistem Informasi",
-  "Manajemen",
-  "Ekonomi Pembangunan",
-  "Akuntansi",
-  "Bisnis Jasa Makanan",
-  "Bimbingan dan Konseling",
-  "Pendidikan Bahasa dan Sastra Indonesia",
-  "Pendidikan Bahasa Inggris",
-  "Pendidikan Matematika",
-  "Pendidikan Fisika",
-  "Pendidikan Biologi",
-  "Pendidikan Guru Sekolah Dasar",
-  "Pendidikan Guru PAUD",
-  "Pendidikan Pancasila dan Kewarganegaraan",
-  "Pendidikan Vokasional Teknologi Otomotif",
-  "Pendidikan Vokasional Teknik Elektronika",
-  "Informatika",
-  "Teknik Industri",
-  "Teknik Elektro",
-  "Teknik Kimia",
-  "Teknologi Pangan",
-  "Hukum",
-  "Psikologi",
-  "Kesehatan Masyarakat",
-  "Gizi",
-  "Farmasi",
-  "Kedokteran",
-] as const satisfies readonly StudyProgram[]
 
 export const similarityCheckFormSchema = z.object({
   check_date: z.string().min(1, { message: "Tanggal pengecekan wajib diisi" }),

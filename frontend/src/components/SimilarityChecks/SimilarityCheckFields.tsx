@@ -1,6 +1,7 @@
 import type { UseFormReturn } from "react-hook-form"
 
 import { StudyProgramCombobox } from "@/components/Common/StudyProgramCombobox"
+import { studyProgramOptions } from "@/components/Common/studyPrograms"
 import {
   FormControl,
   FormField,
@@ -16,11 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import {
-  type SimilarityCheckFormData,
-  studyProgramOptions,
-  toolOptions,
-} from "./form"
+import { type SimilarityCheckFormData, toolOptions } from "./form"
 
 interface SimilarityCheckFieldsProps {
   form: UseFormReturn<SimilarityCheckFormData>

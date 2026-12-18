@@ -19,7 +19,6 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { Form } from "@/components/ui/form"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
-import { useStudyProgramSuggestions } from "@/hooks/useStudyProgramSuggestions"
 import { handleError } from "@/utils"
 import { type RepositoryFormData, repositoryFormSchema } from "./form"
 import RepositoryFields from "./RepositoryFields"
@@ -33,7 +32,6 @@ const EditRepository = ({ entry, onSuccess }: EditRepositoryProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
-  const { studyPrograms } = useStudyProgramSuggestions()
 
   const form = useForm<RepositoryFormData>({
     resolver: zodResolver(repositoryFormSchema),
@@ -101,7 +99,7 @@ const EditRepository = ({ entry, onSuccess }: EditRepositoryProps) => {
               </DialogDescription>
             </DialogHeader>
             <div className="grid grid-cols-1 gap-4 py-4 sm:grid-cols-2 repository-form-grid">
-              <RepositoryFields form={form} studyPrograms={studyPrograms} />
+              <RepositoryFields form={form} />
             </div>
 
             <DialogFooter className="flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

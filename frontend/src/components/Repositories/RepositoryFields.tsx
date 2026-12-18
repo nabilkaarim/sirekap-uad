@@ -1,5 +1,7 @@
 import type { UseFormReturn } from "react-hook-form"
 
+import { StudyProgramCombobox } from "@/components/Common/StudyProgramCombobox"
+import { studyProgramOptions } from "@/components/Common/studyPrograms"
 import {
   FormControl,
   FormField,
@@ -23,40 +25,14 @@ import {
 
 interface RepositoryFieldsProps {
   form: UseFormReturn<RepositoryFormData>
-  studyPrograms?: string[]
 }
 
 const fieldControlClassName =
   "h-[46px] w-full rounded-[10px] border-[#8a919c] data-[size=default]:h-[46px]"
 
-const RepositoryFields = ({
-  form,
-  studyPrograms = [],
-}: RepositoryFieldsProps) => {
+const RepositoryFields = ({ form }: RepositoryFieldsProps) => {
   return (
     <>
-      <FormField
-        control={form.control}
-        name="manuscript_title"
-        render={({ field }) => (
-          <FormItem className="sm:col-span-2 repository-form-span-12">
-            <FormLabel>
-              Judul Naskah <span className="text-destructive">*</span>
-            </FormLabel>
-            <FormControl>
-              <Input
-                data-testid="manuscript-title-input"
-                placeholder="Judul naskah"
-                type="text"
-                className={fieldControlClassName}
-                {...field}
-              />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-
       <FormField
         control={form.control}
         name="author_name"
@@ -88,20 +64,37 @@ const RepositoryFields = ({
               Program Studi <span className="text-destructive">*</span>
             </FormLabel>
             <FormControl>
-              <Input
+              <StudyProgramCombobox
                 data-testid="repository-study-program-input"
-                placeholder="Program studi"
+                value={field.value ?? ""}
+                options={studyProgramOptions}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                className="h-[46px] w-full rounded-[10px] border-[#8a919c]"
+              />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
+        name="manuscript_title"
+        render={({ field }) => (
+          <FormItem className="sm:col-span-2 repository-form-span-12">
+            <FormLabel>
+              Judul Naskah <span className="text-destructive">*</span>
+            </FormLabel>
+            <FormControl>
+              <Input
+                data-testid="manuscript-title-input"
+                placeholder="Judul naskah"
                 type="text"
-                list="repository-study-program-options"
                 className={fieldControlClassName}
                 {...field}
               />
             </FormControl>
-            <datalist id="repository-study-program-options">
-              {studyPrograms.map((program) => (
-                <option key={program} value={program} />
-              ))}
-            </datalist>
             <FormMessage />
           </FormItem>
         )}

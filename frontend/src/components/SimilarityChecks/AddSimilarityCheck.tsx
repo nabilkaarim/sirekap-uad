@@ -71,24 +71,27 @@ const AddSimilarityCheck = () => {
             <SimilarityCheckFields form={form} />
           </div>
 
-          <div className="flex justify-end gap-2 border-t px-5 py-4 sm:px-6">
-            <Button
-              type="button"
-              variant="outline"
-              disabled={mutation.isPending}
-              onClick={() => navigate({ to: "/similarity-checks" })}
-              className="h-[46px] rounded-[10px] border-[#8a919c] bg-white text-slate-900 hover:bg-slate-50 dark:bg-white dark:text-slate-900"
-            >
-              Batal
-            </Button>
-            <LoadingButton
-              type="submit"
-              loading={mutation.isPending}
-              className="h-[46px] rounded-[10px] bg-[#00796b] text-white hover:bg-[#00695c]"
-            >
-              <Check className="mr-2 size-4" />
-              Simpan
-            </LoadingButton>
+          <div className="flex flex-col gap-3 border-t px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="text-xs text-muted-foreground">* Wajib diisi</p>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={mutation.isPending}
+                onClick={() => navigate({ to: "/similarity-checks" })}
+                className="h-[46px] rounded-[10px] border-[#8a919c] bg-white text-slate-900 hover:bg-slate-50 dark:bg-white dark:text-slate-900"
+              >
+                Batal
+              </Button>
+              <LoadingButton
+                type="submit"
+                loading={mutation.isPending}
+                className="h-[46px] rounded-[10px] bg-[#00796b] text-white hover:bg-[#00695c]"
+              >
+                <Check className="mr-2 size-4" />
+                Simpan
+              </LoadingButton>
+            </div>
           </div>
         </form>
       </Form>

@@ -35,7 +35,7 @@ const statusClassNames: Record<RepositoryStatus, string> = {
 function formatDate(value: string) {
   return new Date(`${value}T00:00:00`).toLocaleDateString("id-ID", {
     day: "2-digit",
-    month: "short",
+    month: "2-digit",
     year: "numeric",
   })
 }
@@ -55,15 +55,6 @@ export const columns: ColumnDef<DataTableFeatures, RepositoryPublic>[] = [
     ),
   },
   {
-    accessorKey: "manuscript_title",
-    header: centeredHeader("Judul Naskah"),
-    cell: ({ row }) => (
-      <span className="block text-center font-medium">
-        {row.original.manuscript_title}
-      </span>
-    ),
-  },
-  {
     accessorKey: "author_name",
     header: centeredHeader("Nama Pengarang"),
     cell: ({ row }) => (
@@ -78,6 +69,15 @@ export const columns: ColumnDef<DataTableFeatures, RepositoryPublic>[] = [
     cell: ({ row }) => (
       <span className="block text-center text-muted-foreground">
         {row.original.study_program}
+      </span>
+    ),
+  },
+  {
+    accessorKey: "manuscript_title",
+    header: centeredHeader("Judul Naskah"),
+    cell: ({ row }) => (
+      <span className="block text-center font-medium">
+        {row.original.manuscript_title}
       </span>
     ),
   },
