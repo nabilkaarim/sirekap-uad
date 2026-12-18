@@ -25,16 +25,21 @@ test("Room reservations page is accessible and shows correct title", async ({
 }) => {
   await page.goto("/room-reservations")
   await expect(
-    page.getByRole("heading", { name: "Reservasi Ruang" }),
+    page.getByRole("heading", { name: "Peminjaman Ruangan" }),
   ).toBeVisible()
   await expect(
     page.getByText("Rekap pemesanan ruang perpustakaan"),
   ).toBeVisible()
 })
 
-test("Add data button is visible", async ({ page }) => {
+test("Add data button opens the create page", async ({ page }) => {
   await page.goto("/room-reservations")
-  await expect(page.getByRole("button", { name: "Tambah Data" })).toBeVisible()
+  await page.getByRole("link", { name: "Tambah Data" }).click()
+
+  await expect(page).toHaveURL(/\/room-reservations\/new$/)
+  await expect(
+    page.getByRole("heading", { name: "Tambah Data Peminjaman Ruangan" }),
+  ).toBeVisible()
 })
 
 test.describe("Room reservations management", () => {
@@ -55,7 +60,7 @@ test.describe("Room reservations management", () => {
   test("Create a new room reservation successfully", async ({ page }) => {
     const reserverName = randomRequesterName()
 
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await fillReservationForm(page, reserverName, "BEM UAD")
     await page.getByTestId("room-name-select").click()
     await page.getByRole("option", { name: "Ruang Rapat" }).click()
@@ -64,19 +69,23 @@ test.describe("Room reservations management", () => {
     await expect(
       page.getByText("Data reservasi ruang berhasil ditambahkan"),
     ).toBeVisible()
+    await expect(page).toHaveURL(/\/room-reservations$/)
     await expect(page.getByText(reserverName)).toBeVisible()
   })
 
   test("Cancel room reservation creation", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page.getByTestId("reserver-name-input").fill("Test Mahasiswa")
     await page.getByRole("button", { name: "Batal" }).click()
 
-    await expect(page.getByRole("dialog")).not.toBeVisible()
+    await expect(page).toHaveURL(/\/room-reservations$/)
+    await expect(
+      page.getByRole("heading", { name: "Peminjaman Ruangan" }),
+    ).toBeVisible()
   })
 
   test("Reserver name is required", async ({ page }) => {
-    await page.getByRole("button", { name: "Tambah Data" }).click()
+    await page.getByRole("link", { name: "Tambah Data" }).click()
     await page.getByTestId("reserver-name-input").fill("")
     await page.getByTestId("reserver-name-input").blur()
 
@@ -89,13 +98,13 @@ test.describe("Room reservations management", () => {
     test.beforeEach(async ({ page }) => {
       reserverName = randomRequesterName()
 
-      await page.getByRole("button", { name: "Tambah Data" }).click()
+      await page.getByRole("link", { name: "Tambah Data" }).click()
       await fillReservationForm(page, reserverName, "BEM UAD")
       await page.getByRole("button", { name: "Simpan" }).click()
       await expect(
         page.getByText("Data reservasi ruang berhasil ditambahkan"),
       ).toBeVisible()
-      await expect(page.getByRole("dialog")).not.toBeVisible()
+      await expect(page).toHaveURL(/\/room-reservations$/)
     })
 
     test("Edit a room reservation successfully", async ({ page }) => {

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
-import { createFileRoute } from "@tanstack/react-router"
-import { RotateCcw, Search } from "lucide-react"
+import { createFileRoute, Link } from "@tanstack/react-router"
+import { Plus, RotateCcw, Search } from "lucide-react"
 import { type FormEvent, useState } from "react"
 
 import {
@@ -10,7 +10,6 @@ import {
 } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
 import { DateFilterDialog } from "@/components/Common/DateFilterDialog"
-import AddRoomReservation from "@/components/RoomReservations/AddRoomReservation"
 import { columns } from "@/components/RoomReservations/columns"
 import { roomNameOptions } from "@/components/RoomReservations/form"
 import PendingRoomReservations from "@/components/RoomReservations/PendingRoomReservations"
@@ -24,7 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-export const Route = createFileRoute("/_layout/room-reservations")({
+export const Route = createFileRoute("/_layout/room-reservations/")({
   component: RoomReservations,
   head: () => ({
     meta: [
@@ -130,7 +129,12 @@ function RoomReservations() {
             Rekap pemesanan ruang perpustakaan
           </p>
         </div>
-        <AddRoomReservation />
+        <Button asChild className="my-4">
+          <Link to="/room-reservations/new">
+            <Plus className="mr-2" />
+            Tambah Data
+          </Link>
+        </Button>
       </div>
 
       <div className="rounded-lg border bg-card p-5 shadow-sm sm:p-6">

@@ -26,12 +26,12 @@ const fieldControlClassName =
 
 const RoomReservationFields = ({ form }: RoomReservationFieldsProps) => {
   return (
-    <>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
       <FormField
         control={form.control}
         name="reserver_name"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-6">
             <FormLabel>
               Nama Pemesan <span className="text-destructive">*</span>
             </FormLabel>
@@ -53,7 +53,7 @@ const RoomReservationFields = ({ form }: RoomReservationFieldsProps) => {
         control={form.control}
         name="organization"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-6">
             <FormLabel>
               Organisasi <span className="text-destructive">*</span>
             </FormLabel>
@@ -75,7 +75,7 @@ const RoomReservationFields = ({ form }: RoomReservationFieldsProps) => {
         control={form.control}
         name="room_name"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-6">
             <FormLabel>
               Ruang <span className="text-destructive">*</span>
             </FormLabel>
@@ -105,7 +105,7 @@ const RoomReservationFields = ({ form }: RoomReservationFieldsProps) => {
         control={form.control}
         name="reservation_date"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Tanggal Reservasi <span className="text-destructive">*</span>
             </FormLabel>
@@ -126,7 +126,7 @@ const RoomReservationFields = ({ form }: RoomReservationFieldsProps) => {
         control={form.control}
         name="start_time"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Jam Mulai <span className="text-destructive">*</span>
             </FormLabel>
@@ -147,7 +147,7 @@ const RoomReservationFields = ({ form }: RoomReservationFieldsProps) => {
         control={form.control}
         name="end_time"
         render={({ field }) => (
-          <FormItem>
+          <FormItem className="sm:col-span-2">
             <FormLabel>
               Jam Selesai <span className="text-destructive">*</span>
             </FormLabel>
@@ -163,7 +163,7 @@ const RoomReservationFields = ({ form }: RoomReservationFieldsProps) => {
           </FormItem>
         )}
       />
-    </>
+    </div>
   )
 }
 
