@@ -6,27 +6,11 @@ import type {
   TrainingType,
 } from "@/client"
 import type { DataTableFeatures } from "@/components/Common/DataTable"
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
 import { InformationLiteracyActionsMenu } from "./InformationLiteracyActionsMenu"
-
-const trainingTypeClassNames: Record<TrainingType, string> = {
-  reguler:
-    "border-transparent bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  request:
-    "border-transparent bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-}
 
 const trainingTypeLabels: Record<TrainingType, string> = {
   reguler: "Reguler",
   request: "Request",
-}
-
-const methodClassNames: Record<OrientationMethod, string> = {
-  online:
-    "border-transparent bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
-  offline:
-    "border-transparent bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300",
 }
 
 const methodLabels: Record<OrientationMethod, string> = {
@@ -37,9 +21,13 @@ const methodLabels: Record<OrientationMethod, string> = {
 function formatDate(value: string) {
   return new Date(`${value}T00:00:00`).toLocaleDateString("id-ID", {
     day: "2-digit",
-    month: "short",
+    month: "2-digit",
     year: "numeric",
   })
+}
+
+function centeredHeader(label: string) {
+  return () => <span className="block text-center">{label}</span>
 }
 
 export const columns: ColumnDef<
@@ -48,64 +36,63 @@ export const columns: ColumnDef<
 >[] = [
   {
     accessorKey: "implementation_date",
-    header: "Tanggal",
+    header: centeredHeader("Tanggal"),
     cell: ({ row }) => (
-      <span className="whitespace-nowrap">
+      <span className="block text-center whitespace-nowrap">
         {formatDate(row.original.implementation_date)}
       </span>
     ),
   },
   {
     accessorKey: "training_title",
-    header: "Judul Pelatihan",
+    header: centeredHeader("Judul Pelatihan"),
     cell: ({ row }) => (
-      <span className="font-medium">{row.original.training_title}</span>
+      <span className="block text-center font-medium">
+        {row.original.training_title}
+      </span>
     ),
   },
   {
     accessorKey: "training_type",
-    header: "Jenis Pelatihan",
+    header: centeredHeader("Jenis Pelatihan"),
     cell: ({ row }) => (
-      <Badge
-        className={cn(
-          "border",
-          trainingTypeClassNames[row.original.training_type],
-        )}
-      >
+      <span className="block text-center">
         {trainingTypeLabels[row.original.training_type]}
-      </Badge>
+      </span>
     ),
   },
   {
     accessorKey: "method",
-    header: "Metode",
+    header: centeredHeader("Metode"),
     cell: ({ row }) => (
-      <Badge className={cn("border", methodClassNames[row.original.method])}>
+      <span className="block text-center">
         {methodLabels[row.original.method]}
-      </Badge>
+      </span>
     ),
   },
   {
     accessorKey: "material_type",
-    header: "Jenis Materi",
+    header: centeredHeader("Jenis Materi"),
     cell: ({ row }) => (
-      <span className="text-muted-foreground">
+      <span className="block text-center text-muted-foreground">
         {row.original.material_type}
       </span>
     ),
   },
   {
     accessorKey: "speaker_name",
-    header: "Pemateri",
+    header: centeredHeader("Pemateri"),
     cell: ({ row }) => (
-      <span className="text-muted-foreground">{row.original.speaker_name}</span>
+      <span className="block text-center text-muted-foreground">
+        {row.original.speaker_name}
+      </span>
     ),
   },
   {
     accessorKey: "number_of_participants",
-    header: "Jumlah Peserta",
+    header: centeredHeader("Jumlah Peserta"),
     cell: ({ row }) => (
-      <span className="whitespace-nowrap">
+      <span className="block text-center whitespace-nowrap">
         {row.original.number_of_participants}
       </span>
     ),
@@ -114,7 +101,7 @@ export const columns: ColumnDef<
     id: "actions",
     header: () => <span className="sr-only">Actions</span>,
     cell: ({ row }) => (
-      <div className="flex justify-end">
+      <div className="flex justify-center">
         <InformationLiteracyActionsMenu literacy={row.original} />
       </div>
     ),
