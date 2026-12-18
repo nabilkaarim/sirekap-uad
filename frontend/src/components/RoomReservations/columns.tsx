@@ -7,7 +7,7 @@ import { RoomReservationActionsMenu } from "./RoomReservationActionsMenu"
 function formatDate(value: string) {
   return new Date(`${value}T00:00:00`).toLocaleDateString("id-ID", {
     day: "2-digit",
-    month: "short",
+    month: "2-digit",
     year: "numeric",
   })
 }
@@ -21,6 +21,15 @@ function centeredHeader(label: string) {
 }
 
 export const columns: ColumnDef<DataTableFeatures, RoomReservationPublic>[] = [
+  {
+    accessorKey: "reservation_date",
+    header: centeredHeader("Tanggal Reservasi"),
+    cell: ({ row }) => (
+      <span className="block text-center whitespace-nowrap">
+        {formatDate(row.original.reservation_date)}
+      </span>
+    ),
+  },
   {
     accessorKey: "reserver_name",
     header: centeredHeader("Nama Pemesan"),
@@ -44,15 +53,6 @@ export const columns: ColumnDef<DataTableFeatures, RoomReservationPublic>[] = [
     header: centeredHeader("Ruang"),
     cell: ({ row }) => (
       <span className="block text-center">{row.original.room_name}</span>
-    ),
-  },
-  {
-    accessorKey: "reservation_date",
-    header: centeredHeader("Tanggal Reservasi"),
-    cell: ({ row }) => (
-      <span className="block text-center whitespace-nowrap">
-        {formatDate(row.original.reservation_date)}
-      </span>
     ),
   },
   {

@@ -2,16 +2,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 
 import type { LibraryOrientationPublic, OrientationMethod } from "@/client"
 import type { DataTableFeatures } from "@/components/Common/DataTable"
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
 import { LibraryOrientationActionsMenu } from "./LibraryOrientationActionsMenu"
-
-const methodClassNames: Record<OrientationMethod, string> = {
-  online:
-    "border-transparent bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
-  offline:
-    "border-transparent bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300",
-}
 
 const methodLabels: Record<OrientationMethod, string> = {
   online: "Online",
@@ -21,52 +12,58 @@ const methodLabels: Record<OrientationMethod, string> = {
 function formatDate(value: string) {
   return new Date(`${value}T00:00:00`).toLocaleDateString("id-ID", {
     day: "2-digit",
-    month: "short",
+    month: "2-digit",
     year: "numeric",
   })
+}
+
+function centeredHeader(label: string) {
+  return () => <span className="block text-center">{label}</span>
 }
 
 export const columns: ColumnDef<DataTableFeatures, LibraryOrientationPublic>[] =
   [
     {
       accessorKey: "orientation_date",
-      header: "Tanggal",
+      header: centeredHeader("Tanggal"),
       cell: ({ row }) => (
-        <span className="whitespace-nowrap">
+        <span className="block text-center whitespace-nowrap">
           {formatDate(row.original.orientation_date)}
         </span>
       ),
     },
     {
       accessorKey: "orientation_title",
-      header: "Judul Orientasi",
+      header: centeredHeader("Judul Orientasi"),
       cell: ({ row }) => (
-        <span className="font-medium">{row.original.orientation_title}</span>
+        <span className="block text-center font-medium">
+          {row.original.orientation_title}
+        </span>
       ),
     },
     {
       accessorKey: "method",
-      header: "Metode",
+      header: centeredHeader("Metode"),
       cell: ({ row }) => (
-        <Badge className={cn("border", methodClassNames[row.original.method])}>
+        <span className="block text-center">
           {methodLabels[row.original.method]}
-        </Badge>
+        </span>
       ),
     },
     {
       accessorKey: "speaker_name",
-      header: "Pembicara",
+      header: centeredHeader("Pembicara"),
       cell: ({ row }) => (
-        <span className="text-muted-foreground">
+        <span className="block text-center text-muted-foreground">
           {row.original.speaker_name}
         </span>
       ),
     },
     {
       accessorKey: "number_of_participants",
-      header: "Jumlah Peserta",
+      header: centeredHeader("Jumlah Peserta"),
       cell: ({ row }) => (
-        <span className="whitespace-nowrap">
+        <span className="block text-center whitespace-nowrap">
           {row.original.number_of_participants}
         </span>
       ),
@@ -75,7 +72,7 @@ export const columns: ColumnDef<DataTableFeatures, LibraryOrientationPublic>[] =
       id: "actions",
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => (
-        <div className="flex justify-end">
+        <div className="flex justify-center">
           <LibraryOrientationActionsMenu orientation={row.original} />
         </div>
       ),
